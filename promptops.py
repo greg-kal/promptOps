@@ -8,6 +8,7 @@ from collections import defaultdict, deque
 import gzip
 import hashlib
 import json
+import math
 import os
 import random
 import re
@@ -20,6 +21,7 @@ import urllib.request
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+from statistics import NormalDist
 
 
 OLLAMA_BASE_URL = "http://127.0.0.1:11434"
@@ -140,12 +142,23 @@ def command_sample(args) -> None:
     if args.output.exists():
         raise FileExistsError(f"refusing to overwrite {args.output}")
     tasks, dataset_hash = load_dataset(args.dataset)
+    excluded = set()
+    if args.exclude_manifest:
+        exclusion = json.loads(args.exclude_manifest.read_text(encoding="utf-8"))
+        if exclusion.get("dataset") != args.dataset or exclusion.get("dataset_hash") != dataset_hash:
+            raise ValueError("exclusion manifest must use the same dataset and hash")
+        excluded = set(exclusion.get("task_ids", []))
+        if missing := excluded - set(tasks):
+            raise ValueError(f"exclusion manifest contains unknown task IDs: {sorted(missing)}")
+    eligible = set(tasks) - excluded
     manifest = {
         "dataset": args.dataset,
         "dataset_hash": dataset_hash,
         "seed": args.seed,
-        "task_ids": stable_sample(tasks, args.count, args.seed),
+        "task_ids": stable_sample(eligible, args.count, args.seed),
     }
+    if args.exclude_manifest:
+        manifest["excluded_manifest"] = str(args.exclude_manifest)
     write_json(args.output, manifest)
     print(f"Wrote {len(manifest['task_ids'])} task IDs to {args.output}")
 
@@ -438,6 +451,116 @@ def canonical_records(records: list[dict], evaluation: dict | None = None, execu
     return canonical
 
 
+def paired_profile_likelihood_ci(improvements: int, regressions: int, total: int, confidence: float = 0.90):
+    if not 0 < confidence < 1 or min(improvements, regressions, total - improvements - regressions) < 0:
+        raise ValueError("invalid paired counts or confidence level")
+
+    def term(count, probability):
+        return 0.0 if count == 0 else count * math.log(probability) if probability > 0 else -math.inf
+
+    concordant = total - improvements - regressions
+    estimate = (improvements - regressions) / total
+    maximum = sum(term(count, count / total) for count in (improvements, regressions, concordant))
+    cutoff = NormalDist().inv_cdf((1 + confidence) / 2) ** 2
+
+    def profile(difference):
+        low, high = abs(difference), 1.0
+
+        def likelihood(discordance):
+            return (
+                term(improvements, (discordance + difference) / 2)
+                + term(regressions, (discordance - difference) / 2)
+                + term(concordant, 1 - discordance)
+            )
+
+        for _ in range(100):
+            left = low + (high - low) / 3
+            right = high - (high - low) / 3
+            if likelihood(left) < likelihood(right):
+                low = left
+            else:
+                high = right
+        return likelihood((low + high) / 2)
+
+    def included(difference):
+        return 2 * (maximum - profile(difference)) <= cutoff
+
+    def boundary(low, high, lower):
+        for _ in range(100):
+            middle = (low + high) / 2
+            if included(middle) == lower:
+                high = middle
+            else:
+                low = middle
+        return high if lower else low
+
+    lower = -1.0 if included(-1.0) else boundary(-1.0, estimate, True)
+    upper = 1.0 if included(1.0) else boundary(estimate, 1.0, False)
+    return estimate, lower, upper
+
+
+def exact_mcnemar_p(improvements: int, regressions: int) -> float:
+    discordant = improvements + regressions
+    if not discordant:
+        return 1.0
+    tail = sum(math.comb(discordant, k) for k in range(min(improvements, regressions) + 1)) / 2**discordant
+    return min(1.0, 2 * tail)
+
+
+def command_analyze(args) -> None:
+    if args.output.exists():
+        raise FileExistsError(f"refusing to overwrite {args.output}")
+    original_rows = read_jsonl(args.original)
+    normalized_rows = read_jsonl(args.normalized)
+    original = {row["task_id"]: row for row in original_rows}
+    normalized = {row["task_id"]: row for row in normalized_rows}
+    if len(original) != len(original_rows) or len(normalized) != len(normalized_rows):
+        raise ValueError("analysis inputs contain duplicate task IDs")
+    if original.keys() != normalized.keys() or not original:
+        raise ValueError("analysis inputs must contain the same non-empty task set")
+    pairs = [(original[task_id], normalized[task_id]) for task_id in sorted(original)]
+    if any(not isinstance(row.get("passed"), bool) for pair in pairs for row in pair):
+        raise ValueError("all paired rows must have a boolean passed result")
+
+    improvements = sum(not first["passed"] and second["passed"] for first, second in pairs)
+    regressions = sum(first["passed"] and not second["passed"] for first, second in pairs)
+    estimate, lower, upper = paired_profile_likelihood_ci(improvements, regressions, len(pairs))
+
+    def measure(field):
+        first = [row[field] for row, _ in pairs]
+        second = [row[field] for _, row in pairs]
+        return {
+            "original_total": sum(first),
+            "normalized_total": sum(second),
+            "difference_total": sum(second) - sum(first),
+            "original_mean": sum(first) / len(first),
+            "normalized_mean": sum(second) / len(second),
+        }
+
+    result = {
+        "method": "paired profile-likelihood risk-difference interval",
+        "alpha": 0.05,
+        "confidence_level": 0.90,
+        "margin": args.margin,
+        "tasks": len(pairs),
+        "original_passed": sum(row["passed"] for row, _ in pairs),
+        "normalized_passed": sum(row["passed"] for _, row in pairs),
+        "improvements": improvements,
+        "regressions": regressions,
+        "risk_difference": estimate,
+        "confidence_interval": [lower, upper],
+        "mcnemar_exact_p": exact_mcnemar_p(improvements, regressions),
+        "noninferiority_established": lower > -args.margin,
+        "equivalence_established": lower > -args.margin and upper < args.margin,
+        "input_tokens": measure("input_tokens"),
+        "output_tokens": measure("output_tokens"),
+        "total_tokens": measure("total_tokens"),
+        "latency_ms": measure("latency_ms"),
+    }
+    write_json(args.output, result)
+    print(json.dumps(result, indent=2))
+
+
 def write_dataset_subset(dataset_path: Path, samples_path: Path, output_path: Path) -> None:
     task_ids = {row.get("task_id") for row in read_jsonl(samples_path)}
     if not task_ids or None in task_ids:
@@ -548,6 +671,7 @@ def parser() -> argparse.ArgumentParser:
     sample.add_argument("--dataset", choices=("mbpp_plus", "humaneval_plus"), default="mbpp_plus")
     sample.add_argument("--count", type=int, default=20)
     sample.add_argument("--seed", type=int, default=0)
+    sample.add_argument("--exclude-manifest", type=Path)
     sample.add_argument("--output", type=Path, required=True)
     sample.set_defaults(run=command_sample)
 
@@ -585,6 +709,13 @@ def parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--output", type=Path, required=True)
     evaluate.add_argument("--image", default=DEFAULT_EVALPLUS_IMAGE)
     evaluate.set_defaults(run=command_evaluate)
+
+    analyze = commands.add_parser("analyze", help="compare paired canonical correctness and usage")
+    analyze.add_argument("--original", type=Path, required=True)
+    analyze.add_argument("--normalized", type=Path, required=True)
+    analyze.add_argument("--margin", type=float, default=0.10)
+    analyze.add_argument("--output", type=Path, required=True)
+    analyze.set_defaults(run=command_analyze)
     return root
 
 

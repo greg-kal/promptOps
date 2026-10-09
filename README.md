@@ -152,3 +152,17 @@ COFFE will use the sibling directory `/path/to/promptops-cache/coffe/`.
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+## Paired correctness analysis
+
+Compare completed canonical files with the predeclared 10-point margin:
+
+```bash
+promptops analyze \
+  --original runs/pilot-original-canonical.jsonl \
+  --normalized runs/pilot-normalized-canonical.jsonl \
+  --margin 0.10 \
+  --output runs/pilot-analysis.json
+```
+
+The analysis reports a paired 90% profile-likelihood interval for the pass-rate difference. Non-inferiority requires its lower bound to exceed `-0.10`; equivalence requires the entire interval to lie inside `[-0.10, 0.10]`. A nonsignificant McNemar test alone is not treated as evidence of equality.

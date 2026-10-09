@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "design": {
+    "estimand": "normalized minus original MBPP+ pass@1 risk difference",
+    "paired": true,
+    "alpha": 0.05,
+    "power_target": 0.8,
+    "noninferiority_margin": -0.1,
+    "equivalence_bounds": [-0.1, 0.1],
+    "confidence_interval": "90% paired profile-likelihood risk-difference interval",
+    "stopping_rule": "fixed sample; no interim testing"
+  },
+  "power_calculation": {
+    "pilot_improvement_rate": 0.1,
+    "pilot_regression_rate": 0.05,
+    "pilot_discordance_rate": 0.15,
+    "approximate_noninferiority_n": 41,
+    "approximate_equivalence_n": 365,
+    "available_fresh_mbpp_plus_tasks": 358,
+    "selected_mbpp_plus_n": 358,
+    "approximate_equivalence_power": 0.79
+  },
+  "datasets": {
+    "development": "MBPP+ v0.2.0 excluding the 20 inspected pilot tasks",
+    "held_out": "HumanEval+ v0.1.10 excluding the inspected smoke task"
+  },
+  "operator": "normalize_instruction_v1",
+  "models": [
+    {
+      "name": "qwen2.5-coder:14b",
+      "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+      "quantization": "Q4_K_M"
+    },
+    {
+      "name": "llama3.1:8b",
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "quantization": "Q4_K_M"
+    }
+  ],
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "max_output_tokens": 1024,
+    "variant_order_seeds": {
+      "mbpp_qwen": 314159,
+      "humaneval_qwen": 271828,
+      "mbpp_llama": 161803
+    }
+  }
+}

@@ -59,6 +59,13 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(promptops.stable_sample(task_ids, 5, 7), promptops.stable_sample(reversed(task_ids), 5, 7))
         self.assertNotEqual(promptops.stable_sample(task_ids, 5, 7), promptops.stable_sample(task_ids, 5, 8))
 
+    def test_paired_correctness_interval_and_mcnemar(self):
+        estimate, lower, upper = promptops.paired_profile_likelihood_ci(2, 1, 20)
+        self.assertAlmostEqual(estimate, 0.05)
+        self.assertAlmostEqual(lower, -0.1029, places=4)
+        self.assertAlmostEqual(upper, 0.2110, places=4)
+        self.assertEqual(promptops.exact_mcnemar_p(2, 1), 1.0)
+
     def test_seeded_shuffle_is_reproducible(self):
         rows = list(range(20))
         self.assertEqual(promptops.seeded_shuffle(rows, 42), promptops.seeded_shuffle(rows, 42))
@@ -168,6 +175,28 @@ class HarnessTests(unittest.TestCase):
                 with self.assertRaises(FileExistsError):
                     promptops.command_sample(args)
                 load_dataset.assert_not_called()
+
+    def test_sample_excludes_prior_manifest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            exclusion = root / "exclude.json"
+            exclusion.write_text(json.dumps({
+                "dataset": "mbpp_plus",
+                "dataset_hash": "dataset-hash",
+                "task_ids": ["Mbpp/1"],
+            }))
+            output = root / "manifest.json"
+            args = type("Args", (), {
+                "dataset": "mbpp_plus",
+                "count": 1,
+                "seed": 0,
+                "exclude_manifest": exclusion,
+                "output": output,
+            })()
+            tasks = {"Mbpp/1": {}, "Mbpp/2": {}}
+            with patch("promptops.load_dataset", return_value=(tasks, "dataset-hash")):
+                promptops.command_sample(args)
+            self.assertEqual(json.loads(output.read_text())["task_ids"], ["Mbpp/2"])
 
     def test_variants_reject_empty_file(self):
         with tempfile.TemporaryDirectory() as directory:

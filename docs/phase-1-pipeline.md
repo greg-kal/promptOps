@@ -125,3 +125,7 @@ runs/                 # ignored generated JSONL records
 ## Explicitly deferred
 
 No database, workflow framework, dashboard, parallel runner, retry policy, multi-provider abstraction, or full COFFE benchmark in Week 1. Add one only when a later milestone requires it.
+
+## Confirmatory correctness design
+
+`data/confirmatory_config.json` freezes the follow-up analysis before generation. It excludes the 20 inspected MBPP+ pilot tasks, uses all 358 remaining tasks with no interim testing, and excludes the inspected HumanEval+ smoke task from held-out confirmation. At alpha 0.05, non-inferiority requires the paired 90% interval's lower bound to exceed -10 percentage points; equivalence requires the whole interval to lie inside -10 to +10 points. The same fresh MBPP+ task set is repeated with a second model to test whether the result generalizes beyond Qwen.
