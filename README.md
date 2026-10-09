@@ -1,10 +1,46 @@
 # promptOps
-Kalman-Kemper Semantic Prompt Optimizations
 
-- [Phase 1 experiment pipeline](docs/phase-1-pipeline.md)
-- [Dataset and model research](docs/research.md)
+Local experiment harness for the Kalman–Kemper semantic prompt-optimization project. It samples pinned coding benchmarks, generates code through Ollama, evaluates untrusted code in Docker, and writes analysis-ready JSONL records.
 
-## Phase 1 quick start
+- [Phase 1 pipeline](docs/phase-1-pipeline.md)
+- [Dataset and model decisions](docs/research.md)
+
+## Path conventions
+
+Run every command from the repository root—the directory containing `promptops.py`. Paths passed to the CLI are interpreted relative to the current directory.
+
+```text
+promptOps/
+├── promptops.py                 # CLI and pipeline implementation
+├── data/                        # checked-in, reproducible experiment inputs
+│   ├── sample_manifest.json     # pinned 20-task MBPP+ sample
+│   ├── paired_variants.jsonl    # original and normalized prompts
+│   ├── humaneval_smoke_manifest.json
+│   └── coffe_smoke_manifest.json
+├── tests/
+│   ├── test_promptops.py
+│   └── fixtures/                # checked-in pass/fail/timeout inputs
+├── docs/                        # checked-in design and research notes
+├── runs/                        # ignored generated code and evaluation results
+└── .cache/                      # ignored downloaded benchmark data
+```
+
+Use `data/` for inputs that another contributor must receive after cloning or forking. Use `runs/` for generated outputs, local reports, and temporary smoke experiments. Both `runs/` and `.cache/` are created as needed and ignored by Git.
+
+The CLI refuses to overwrite output files or evaluation work directories. Choose a new run name when repeating an experiment, for example `runs/pilot-2.jsonl` instead of `runs/pilot.jsonl`.
+
+## What is outside the repository
+
+Ollama models and Docker images are managed by those applications, not stored under this project. A fork receives the code, manifests, variants, tests, and documentation, but not:
+
+- files under `runs/`;
+- downloaded files under `.cache/`;
+- the local Ollama model;
+- the EvalPlus Docker image.
+
+Each contributor must pull the model and image locally.
+
+## Setup
 
 ```bash
 python3 -m venv .venv
@@ -12,40 +48,102 @@ python3 -m venv .venv
 python -m pip install -e .
 
 ollama pull qwen2.5-coder:14b
-promptops variants --manifest data/sample_manifest.json --output data/paired_variants.jsonl
-promptops generate --manifest data/sample_manifest.json --variants data/paired_variants.jsonl --output runs/pilot.jsonl
+docker pull ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740
 ```
 
-Generated code is untrusted. Evaluate it only in the EvalPlus Docker image:
+The harness has no runtime Python dependencies. The virtual environment only installs the `promptops` command.
+
+## Run the checked-in MBPP+ pilot
+
+Generate code from the checked-in manifest and variants:
 
 ```bash
-docker pull ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740
+promptops generate \
+  --manifest data/sample_manifest.json \
+  --variants data/paired_variants.jsonl \
+  --model qwen2.5-coder:14b \
+  --output runs/pilot.jsonl
+```
+
+Evaluate each variant into a separate work directory and canonical result file:
+
+```bash
 promptops evaluate \
   --dataset mbpp_plus \
   --runs runs/pilot.jsonl \
   --variant-id original \
-  --work-dir runs/pilot-eval \
+  --work-dir runs/pilot-original-eval \
   --output runs/pilot-original-canonical.jsonl
+
+promptops evaluate \
+  --dataset mbpp_plus \
+  --runs runs/pilot.jsonl \
+  --variant-id normalize_instruction_v1 \
+  --work-dir runs/pilot-normalized-eval \
+  --output runs/pilot-normalized-canonical.jsonl
 ```
 
-The evaluator uses the pinned image above, refuses automatic pulls, disables networking, drops Linux capabilities, makes the container filesystem read-only except for temporary space, and exposes only the new evaluation work directory to generated code. It writes one canonical JSONL record per generation, including explicit execution failures. The image is AMD64 and runs through Docker's emulation on Apple Silicon.
+The generation file contains model responses and token metadata. Each canonical file preserves those fields and adds EvalPlus correctness and execution-error fields.
 
-The default local model is `qwen2.5-coder:14b`. Override it with `--model`, for example `--model qwen2.5-coder:7b` for a faster smoke run. No API key or paid inference service is required. Before creating a run, the harness verifies that the model is installed and records its Ollama digest, size, family, and quantization metadata.
+## How Docker paths work
 
-The repository includes the Phase 1 manifest. To create a different deterministic sample, choose a new output path explicitly:
+For an evaluation such as `--work-dir runs/pilot-original-eval`, the harness creates:
 
-```bash
-promptops sample --dataset mbpp_plus --count 20 --seed 1 --output data/sample_seed_1.json
+```text
+runs/pilot-original-eval/
+├── samples.jsonl
+├── samples_eval_results.json
+└── evalplus-cache/              # isolated copy of only the selected tasks
 ```
 
-Run the dependency-free tests with:
+Docker receives the absolute form of that work directory as `/app`. The isolated `evalplus-cache/` subdirectory is mounted at `/root/.cache/evalplus` inside the container. Generated code cannot see the rest of the repository. The container also has no network, a read-only base filesystem, dropped Linux capabilities, and CPU, memory, process, and temporary-storage limits.
+
+## Create other inputs
+
+Create a deterministic sample that should remain local:
 
 ```bash
-python -m unittest discover -s tests
+promptops sample \
+  --dataset mbpp_plus \
+  --count 20 \
+  --seed 1 \
+  --output runs/sample-seed-1.json
 ```
 
-Load one pinned COFFE function prompt and record the Week 4 environment contract without attempting instruction measurement on macOS:
+If the sample becomes a shared experiment input, move it into `data/` and commit it deliberately.
+
+Create paired original and normalized variants for a new manifest:
 
 ```bash
-promptops coffe-smoke --index 0 --output data/coffe_smoke_manifest.json
+promptops variants \
+  --manifest runs/sample-seed-1.json \
+  --output runs/variants-seed-1.jsonl
+```
+
+Load one pinned COFFE prompt without attempting instruction measurement on macOS:
+
+```bash
+promptops coffe-smoke --index 0 --output runs/coffe-smoke.json
+```
+
+COFFE instruction measurements require one consistent Linux host with Docker, Python 3.10+, and Linux perf-event access. The macOS command only verifies dataset loading and records the environment contract.
+
+## Dataset cache override
+
+By default, EvalPlus releases are cached under `.cache/evalplus/` and COFFE prompts under `.cache/coffe/`. To place both under another cache root, point `PROMPTOPS_CACHE_DIR` at its EvalPlus subdirectory:
+
+```bash
+PROMPTOPS_CACHE_DIR=/path/to/promptops-cache/evalplus promptops sample \
+  --dataset mbpp_plus \
+  --count 3 \
+  --seed 0 \
+  --output runs/sample-3.json
+```
+
+COFFE will use the sibling directory `/path/to/promptops-cache/coffe/`.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
 ```
