@@ -1,0 +1,27 @@
+{
+  "dataset": "mbpp_plus",
+  "dataset_hash": "ee43ecabebf20deef4bb776a405ac5b1",
+  "seed": 0,
+  "task_ids": [
+    "Mbpp/126",
+    "Mbpp/172",
+    "Mbpp/250",
+    "Mbpp/299",
+    "Mbpp/395",
+    "Mbpp/404",
+    "Mbpp/421",
+    "Mbpp/435",
+    "Mbpp/474",
+    "Mbpp/562",
+    "Mbpp/573",
+    "Mbpp/583",
+    "Mbpp/614",
+    "Mbpp/619",
+    "Mbpp/630",
+    "Mbpp/633",
+    "Mbpp/67",
+    "Mbpp/741",
+    "Mbpp/762",
+    "Mbpp/84"
+  ]
+}

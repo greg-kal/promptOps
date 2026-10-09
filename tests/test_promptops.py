@@ -1,0 +1,214 @@
+import io
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import promptops
+
+
+class FakeResponse(io.BytesIO):
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+
+class HarnessTests(unittest.TestCase):
+    def test_load_dataset_uses_cached_jsonl_without_evalplus(self):
+        with tempfile.TemporaryDirectory() as directory:
+            row = {"task_id": "Mbpp/1", "prompt": "write code"}
+            data = (json.dumps(row) + "\n").encode()
+            Path(directory, "fixture.jsonl").write_bytes(data)
+            with patch.dict(promptops.DATASETS, {"mbpp_plus": ("unused", "fixture.jsonl")}, clear=True):
+                with patch.dict("os.environ", {"PROMPTOPS_CACHE_DIR": directory}):
+                    tasks, digest = promptops.load_dataset("mbpp_plus")
+            self.assertEqual(tasks["Mbpp/1"]["prompt"], "write code")
+            self.assertEqual(digest, hashlib.md5(data).hexdigest())
+
+    def test_load_coffe_prompts_uses_pinned_cache(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory)
+            prompts = ["def example():\n    pass"]
+            path = cache / "coffe" / f"prompts-{promptops.COFFE_REVISION}.json"
+            path.parent.mkdir()
+            data = json.dumps(prompts).encode()
+            path.write_bytes(data)
+            with patch.dict("os.environ", {"PROMPTOPS_CACHE_DIR": str(cache / "evalplus")}):
+                loaded, digest = promptops.load_coffe_prompts()
+            self.assertEqual(loaded, prompts)
+            self.assertEqual(digest, hashlib.sha256(data).hexdigest())
+
+    def test_command_coffe_smoke_records_load_only_boundary(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "coffe.json"
+            args = type("Args", (), {"index": 0, "output": output})()
+            with patch("promptops.load_coffe_prompts", return_value=(["prompt"], "dataset-hash")):
+                promptops.command_coffe_smoke(args)
+            manifest = json.loads(output.read_text())
+            self.assertEqual(manifest["prompt_count"], 1)
+            self.assertEqual(manifest["measurement"]["mode"], "load_only")
+            self.assertFalse(manifest["measurement"]["instruction_measurement_attempted"])
+
+    def test_stable_sample(self):
+        task_ids = [f"Mbpp/{n}" for n in range(20)]
+        self.assertEqual(promptops.stable_sample(task_ids, 5, 7), promptops.stable_sample(reversed(task_ids), 5, 7))
+        self.assertNotEqual(promptops.stable_sample(task_ids, 5, 7), promptops.stable_sample(task_ids, 5, 8))
+
+    def test_extract_code_removes_markdown_fence(self):
+        self.assertEqual(promptops.extract_code("```python\ndef f():\n    return 1\n```"), "def f():\n    return 1")
+
+    def test_normalize_instruction_preserves_assertion(self):
+        prompt = '\"\"\"\nWrite a python function to find a value.\nassert value(2) == 4\n\"\"\"\n'
+        self.assertEqual(
+            promptops.normalize_instruction(prompt),
+            "Implement a function to find a value.\nExample: assert value(2) == 4",
+        )
+
+    def test_call_ollama_uses_reported_tokens(self):
+        body = {
+            "model": "qwen-test",
+            "response": "def f(): return 1",
+            "prompt_eval_count": 3,
+            "eval_count": 4,
+            "total_duration": 8_000_000,
+            "done_reason": "stop",
+        }
+
+        def opener(request, timeout):
+            self.assertEqual(request.full_url, promptops.OLLAMA_URL)
+            self.assertEqual(timeout, 600)
+            self.assertEqual(json.loads(request.data)["options"]["temperature"], 0)
+            return FakeResponse(json.dumps(body).encode())
+
+        result = promptops.call_ollama("write f", "qwen-test", 100, opener)
+        self.assertEqual(result["generated_code"], "def f(): return 1")
+        self.assertEqual(result["total_tokens"], 7)
+        self.assertEqual(result["provider_duration_ms"], 8)
+
+    def test_model_preflight_returns_immutable_digest(self):
+        body = {
+            "models": [
+                {
+                    "name": "qwen-test:14b",
+                    "digest": "abc123",
+                    "size": 42,
+                    "details": {"quantization_level": "Q4_K_M"},
+                }
+            ]
+        }
+
+        def opener(request, timeout):
+            self.assertEqual(request.full_url, promptops.OLLAMA_TAGS_URL)
+            self.assertEqual(timeout, 10)
+            return FakeResponse(json.dumps(body).encode())
+
+        self.assertEqual(promptops.ollama_model_info("qwen-test:14b", opener)["digest"], "abc123")
+
+    def test_model_preflight_accepts_implicit_latest_tag(self):
+        def opener(_request, timeout):
+            self.assertEqual(timeout, 10)
+            return FakeResponse(b'{"models": [{"name": "qwen-test:latest", "digest": "abc123"}]}')
+
+        self.assertEqual(promptops.ollama_model_info("qwen-test", opener)["digest"], "abc123")
+
+    def test_model_preflight_rejects_missing_model(self):
+        def opener(_request, timeout):
+            self.assertEqual(timeout, 10)
+            return FakeResponse(b'{"models": []}')
+
+        with self.assertRaisesRegex(RuntimeError, "ollama pull missing:model"):
+            promptops.ollama_model_info("missing:model", opener)
+
+    def test_sample_refuses_to_overwrite_manifest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "manifest.json"
+            output.write_text("keep me")
+            args = type("Args", (), {"dataset": "mbpp_plus", "count": 1, "seed": 0, "output": output})()
+            with patch("promptops.load_dataset") as load_dataset:
+                with self.assertRaises(FileExistsError):
+                    promptops.command_sample(args)
+                load_dataset.assert_not_called()
+
+    def test_variants_reject_empty_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            variants = Path(directory) / "variants.jsonl"
+            variants.touch()
+            with self.assertRaisesRegex(ValueError, "variants file is empty"):
+                promptops.load_variants(variants, {"task_ids": ["Mbpp/1"]}, {})
+
+    def test_export_filters_variant(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            runs = root / "runs.jsonl"
+            runs.write_text(
+                json.dumps({"task_id": "Mbpp/1", "variant_id": "original", "generated_code": "pass"}) + "\n"
+                + json.dumps({"task_id": "Mbpp/1", "variant_id": "rewrite", "generated_code": "raise Exception"}) + "\n"
+            )
+            output = root / "samples.jsonl"
+            promptops.command_export(type("Args", (), {"runs": runs, "variant_id": "original", "output": output})())
+            self.assertEqual(json.loads(output.read_text()), {"task_id": "Mbpp/1", "solution": "pass"})
+
+    def test_write_dataset_subset_keeps_only_sample_tasks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dataset = root / "dataset.jsonl"
+            samples = root / "samples.jsonl"
+            output = root / "subset.jsonl"
+            dataset.write_text('{"task_id":"Mbpp/1"}\n{"task_id":"Mbpp/2"}\n')
+            samples.write_text('{"task_id":"Mbpp/2","solution":"pass"}\n')
+            promptops.write_dataset_subset(dataset, samples, output)
+            self.assertEqual(promptops.read_jsonl(output), [{"task_id": "Mbpp/2"}])
+
+    def test_canonical_records_merge_results(self):
+        records = [{"task_id": "Mbpp/1", "generated_code": "pass"}]
+        evaluation = {"eval": {"Mbpp/1": [{
+            "base_status": "pass", "plus_status": "fail",
+            "base_fail_tests": [], "plus_fail_tests": [[2]],
+        }]}}
+        row = promptops.canonical_records(records, evaluation)[0]
+        self.assertEqual(row["base_status"], "pass")
+        self.assertEqual(row["plus_status"], "fail")
+        self.assertTrue(row["base_passed"])
+        self.assertFalse(row["passed"])
+        self.assertEqual(row["plus_fail_tests"], [[2]])
+        self.assertIsNone(row["timed_out"])
+        self.assertIsNone(row["execution_error_type"])
+
+    def test_canonical_records_preserve_execution_failure(self):
+        records = [{"task_id": "Mbpp/1", "generated_code": "pass"}]
+        row = promptops.canonical_records(records, execution_error="container failed")[0]
+        self.assertEqual(row["execution_error_type"], "DockerEvaluationError")
+        self.assertEqual(row["execution_error"], "container failed")
+        self.assertIsNone(row["passed"])
+
+    def test_canonical_records_preserve_generation_failure(self):
+        records = [{"task_id": "Mbpp/1", "generated_code": None, "error": "model failed"}]
+        row = promptops.canonical_records(records)[0]
+        self.assertEqual(row["execution_error_type"], "GenerationUnavailable")
+        self.assertEqual(row["execution_error"], "model failed")
+
+    def test_docker_evaluation_disables_network(self):
+        command = promptops.docker_eval_command("mbpp_plus", Path("runs/eval"), "evalplus:test")
+        self.assertIn("--network=none", command)
+        self.assertIn("--read-only", command)
+        self.assertIn(f"{(Path('runs/eval') / 'evalplus-cache').resolve()}:/root/.cache/evalplus", command)
+        self.assertIn("--cap-drop=ALL", command)
+        self.assertIn("--pull=never", command)
+        self.assertIn("--pids-limit=256", command)
+        self.assertEqual(command[-8:], [
+            "python", "-m", "evalplus.evaluate", "mbpp", "--samples", "/app/samples.jsonl",
+            "--parallel", "1",
+        ])
+
+    def test_docker_cli_falls_back_to_docker_desktop(self):
+        with patch("promptops.shutil.which", return_value=None):
+            with patch("promptops.Path.is_file", return_value=True):
+                self.assertTrue(promptops.docker_cli().endswith("/.docker/bin/docker"))
+
+
+if __name__ == "__main__":
+    unittest.main()

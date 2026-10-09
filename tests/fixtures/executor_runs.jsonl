@@ -1,0 +1,3 @@
+{"task_id":"Mbpp/404","variant_id":"executor_fixture","operator":"fixture_pass","generated_code":"def minimum(a, b):\n    return a if a < b else b","fixture_expected":"pass"}
+{"task_id":"Mbpp/404","variant_id":"executor_fixture","operator":"fixture_fail","generated_code":"def minimum(a, b):\n    return a if a > b else b","fixture_expected":"fail"}
+{"task_id":"Mbpp/404","variant_id":"executor_fixture","operator":"fixture_timeout","generated_code":"def minimum(a, b):\n    while True:\n        pass","fixture_expected":"timeout"}

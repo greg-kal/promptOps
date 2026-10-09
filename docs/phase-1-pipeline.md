@@ -1,0 +1,123 @@
+# Phase 1 pipeline: experiment harness
+
+Owner: Greg  
+Timeline: Week 1, October 5-11, 2026  
+Milestone: Sampling, execution, and token logging for MBPP+/HumanEval+; COFFE setup
+
+## Goal
+
+Build the smallest reproducible harness that can take an original or rewritten prompt, generate code, run the dataset tests safely, and save one analysis-ready record. Week 2 should only need to supply prompt variants; Week 3 should be able to compare correctness and token use without changing the harness.
+
+HumanEval+ stays available as a held-out evaluation set for Week 5. Phase 1 uses a deterministic MBPP+ pilot subset while proving that the same loader contract works for HumanEval+. MBPP+ does not publish a training split; use original MBPP IDs 601-974 if a true training split is required.
+
+## Pipeline
+
+```mermaid
+flowchart LR
+    A[MBPP+ pilot subset<br/>HumanEval+ smoke sample] --> B[Dataset adapter]
+    B --> C[Seeded sampler<br/>sample_manifest.json]
+    C --> D[Prompt variants JSONL]
+    X[Max: rewrite generator<br/>and equivalence judge] --> D
+    D --> E[Model runner<br/>fixed generation config]
+    E --> F[Token and latency logger]
+    E --> G[Isolated test executor<br/>no network + resource limits]
+    F --> H[One canonical JSONL record]
+    G --> H
+    H --> I[Week 2: MBPP+ pilot]
+    H --> J[Week 3: effect sizes<br/>token/runtime comparison]
+
+    K[COFFE adapter + one smoke task] --> L[Week 4: instruction-count<br/>runtime measurements]
+```
+
+## Minimal contracts
+
+### Prompt-variant input
+
+One JSON object per line:
+
+```json
+{
+  "task_id": "mbpp_123",
+  "variant_id": "original",
+  "operator": "original",
+  "prompt": "..."
+}
+```
+
+The harness joins tests and entry-point metadata from the pinned dataset by `task_id`; generated-code execution never trusts tests supplied by a prompt variant.
+
+### Run record
+
+Append one JSON object per model response:
+
+```json
+{
+  "run_id": "...",
+  "task_id": "mbpp_123",
+  "variant_id": "original",
+  "dataset": "mbpp_plus",
+  "dataset_version": "...",
+  "model": "...",
+  "model_digest": "...",
+  "seed": 0,
+  "generation_config": {},
+  "prompt_sha256": "...",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "latency_ms": 0,
+  "generated_code": "...",
+  "passed": false,
+  "tests_passed": 0,
+  "tests_total": 0,
+  "execution_ms": 0,
+  "timed_out": false,
+  "error_type": null
+}
+```
+
+Use JSONL as the source of truth. CSV tables and figures are derived artifacts, not another storage format the harness must keep synchronized.
+
+## Build order
+
+1. Pin dataset revisions and define a normalized task object: `task_id`, prompt, entry point, and trusted tests.
+2. Write a seeded sampler that emits a checked-in manifest of task IDs. Sampling must not depend on dataset iteration order.
+3. Accept the prompt-variant JSONL contract above. Start with `original`; Max's operators can use the same interface in Week 2.
+4. Add one model call path with fixed decoding parameters and provider-reported token counts. Preserve the raw response and exact model identifier.
+5. Execute generated code in a disposable environment with no network, a read-only base filesystem, wall-time and memory limits, and captured stdout/stderr.
+6. Append the canonical run record even when generation or execution fails.
+7. Add a COFFE loader and validate one smoke task. Defer full instruction-count measurement to Week 4.
+
+## Week 1 acceptance checks
+
+- The same seed and dataset revision produce the same sample manifest.
+- Every run records the installed Ollama model digest and quantization metadata.
+- One MBPP+ task completes end to end and writes a valid run record.
+- A known passing solution passes; a known failing solution fails; an infinite loop times out.
+- Generation failures and executor failures still produce records with distinct `error_type` values.
+- Token counts come from the provider response when available; the record says when they are unavailable rather than estimating silently.
+- The HumanEval+ adapter loads a smoke task, but no held-out evaluation results are used to tune operators.
+- The COFFE adapter loads a smoke task and records the metadata needed for Week 4.
+
+## Current repository shape
+
+```text
+promptops.py           # sample -> generate -> export -> Docker evaluation
+tests/
+  test_promptops.py    # dataset, model, validation, and Docker command checks
+data/
+  sample_manifest.json
+  humaneval_smoke_manifest.json
+runs/                 # ignored generated JSONL records
+```
+
+## Decisions to freeze before the pilot
+
+- The MBPP+ pilot sample size. The harness defaults to 20 tasks with seed 0.
+- The primary model is local `qwen2.5-coder:14b` through Ollama, with temperature 0 and seed 0. Pilot runs should record the installed digest and set the output limit explicitly.
+- Whether "total tokens" means provider-billed tokens or tokenizer-recounted tokens; record both only if the study needs both.
+- The executor boundary available on the development machine (container or equivalent sandbox).
+- COFFE measurements will run on one consistent Linux host with Docker and Linux perf-event access. The macOS adapter is load-only; EvalPerf is an explicit fallback, not an automatic substitution.
+
+## Explicitly deferred
+
+No database, workflow framework, dashboard, parallel runner, retry policy, multi-provider abstraction, or full COFFE benchmark in Week 1. Add one only when a later milestone requires it.

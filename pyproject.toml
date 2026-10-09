@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptops"
+version = "0.1.0"
+description = "Semantic prompt optimization experiment harness"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+promptops = "promptops:main"
+
+[tool.setuptools]
+py-modules = ["promptops"]

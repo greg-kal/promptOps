@@ -1,0 +1,8 @@
+{
+  "dataset": "humaneval_plus",
+  "dataset_hash": "fe585eb4df8c88d844eeb463ea4d0302",
+  "seed": 0,
+  "task_ids": [
+    "HumanEval/4"
+  ]
+}

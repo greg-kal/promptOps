@@ -1,0 +1,22 @@
+{
+  "benchmark": "coffe_function",
+  "revision": "7979acb4f2b11cba6c81f3149f64f14a7931955f",
+  "source_url": "https://raw.githubusercontent.com/JohnnyPeng18/Coffe/7979acb4f2b11cba6c81f3149f64f14a7931955f/datasets/function/prompts.json",
+  "dataset_sha256": "0b6715162711aefa2cdae4cd7a878b8140a21a8a044b1eff379080eeb26fab40",
+  "prompt_count": 398,
+  "smoke_task_id": "coffe_function/0",
+  "prompt_sha256": "b1ff059f78c9b9ca75c725fd3dccd542129ecc61344bb4a44596e13f4623fcf1",
+  "prompt": "FIX = \"\"\"\nAdd more test cases.\n\"\"\"\n\ndef vowels_count(s):\n    \"\"\"Write a function vowels_count which takes a string representing\n    a word as input and returns the number of vowels in the string.\n    Vowels in this case are 'a', 'e', 'i', 'o', 'u'. Here, 'y' is also a\n    vowel, but only when it is at the end of the given word.\n\n    Example:\n    >>> vowels_count(\"abcde\")\n    2\n    >>> vowels_count(\"ACEDY\")\n    3\n    \"\"\"",
+  "measurement": {
+    "mode": "load_only",
+    "metric": "instruction_count",
+    "required_host": "Linux",
+    "required_tools": [
+      "Docker",
+      "Python >=3.10",
+      "Linux perf-event access"
+    ],
+    "current_host": "darwin",
+    "instruction_measurement_attempted": false
+  }
+}
