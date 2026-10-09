@@ -14,6 +14,7 @@ promptOps/
 ├── promptops.py                 # CLI and pipeline implementation
 ├── data/                        # checked-in, reproducible experiment inputs
 │   ├── sample_manifest.json     # pinned 20-task MBPP+ sample
+│   ├── pilot_config.json        # frozen Phase 1 experiment settings
 │   ├── paired_variants.jsonl    # original and normalized prompts
 │   ├── humaneval_smoke_manifest.json
 │   └── coffe_smoke_manifest.json
@@ -62,7 +63,10 @@ promptops generate \
   --manifest data/sample_manifest.json \
   --variants data/paired_variants.jsonl \
   --model qwen2.5-coder:14b \
-  --output runs/pilot.jsonl
+  --expected-model-digest 9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849 \
+  --max-output-tokens 1024 \
+  --order-seed 42 \
+  --output runs/pilot-qwen14b.jsonl
 ```
 
 Evaluate each variant into a separate work directory and canonical result file:
@@ -70,20 +74,21 @@ Evaluate each variant into a separate work directory and canonical result file:
 ```bash
 promptops evaluate \
   --dataset mbpp_plus \
-  --runs runs/pilot.jsonl \
+  --runs runs/pilot-qwen14b.jsonl \
   --variant-id original \
   --work-dir runs/pilot-original-eval \
   --output runs/pilot-original-canonical.jsonl
 
 promptops evaluate \
   --dataset mbpp_plus \
-  --runs runs/pilot.jsonl \
+  --runs runs/pilot-qwen14b.jsonl \
   --variant-id normalize_instruction_v1 \
   --work-dir runs/pilot-normalized-eval \
   --output runs/pilot-normalized-canonical.jsonl
 ```
 
 The generation file contains model responses and token metadata. Each canonical file preserves those fields and adds EvalPlus correctness and execution-error fields.
+Generation prints `XX% complete | X/X failed` after each model response. Evaluation streams EvalPlus progress and prints the same summary when results are available.
 
 ## How Docker paths work
 

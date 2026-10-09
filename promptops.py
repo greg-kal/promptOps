@@ -93,6 +93,17 @@ def stable_sample(task_ids, count: int, seed: int) -> list[str]:
     return sorted(random.Random(seed).sample(ids, count))
 
 
+def seeded_shuffle(rows, seed: int) -> list:
+    rows = list(rows)
+    random.Random(seed).shuffle(rows)
+    return rows
+
+
+def print_progress(completed: int, total: int, failed: int) -> None:
+    percent = round(completed / total * 100)
+    print(f"\r{percent}% complete | {failed}/{total} failed", end="\n" if completed == total else "", flush=True)
+
+
 def write_json(path: Path, value) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
@@ -309,12 +320,20 @@ def command_generate(args) -> None:
     if missing_tasks:
         raise ValueError(f"manifest contains unknown task IDs: {sorted(missing_tasks)}")
     model_info = ollama_model_info(args.model)
+    if args.expected_model_digest and model_info["digest"] != args.expected_model_digest:
+        raise RuntimeError(
+            f"model digest changed: expected {args.expected_model_digest}, got {model_info['digest']}"
+        )
     variants = load_variants(args.variants, manifest, tasks)
+    if args.order_seed is not None:
+        variants = seeded_shuffle(variants, args.order_seed)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
 
     with args.output.open("x", encoding="utf-8") as stream:
-        for variant in variants:
+        failures = 0
+        print_progress(0, len(variants), failures)
+        for completed, variant in enumerate(variants, 1):
             started = time.monotonic()
             record = {
                 "run_id": run_id,
@@ -327,6 +346,7 @@ def command_generate(args) -> None:
                 "model_digest": model_info["digest"],
                 "model_size_bytes": model_info.get("size"),
                 "model_details": model_info.get("details"),
+                "variant_order_seed": args.order_seed,
                 "generation_config": {
                     "system": INSTRUCTIONS,
                     "num_predict": args.max_output_tokens,
@@ -346,9 +366,11 @@ def command_generate(args) -> None:
             except Exception as exc:  # Preserve failed calls as analysis rows.
                 record["error_type"] = type(exc).__name__
                 record["error"] = str(exc)
+                failures += 1
             record["latency_ms"] = round((time.monotonic() - started) * 1000)
             stream.write(json.dumps(record) + "\n")
             stream.flush()
+            print_progress(completed, len(variants), failures)
     print(f"Wrote {len(variants)} generation records to {args.output}")
 
 
@@ -487,17 +509,22 @@ def command_evaluate(args) -> None:
     run_cache = args.work_dir / "evalplus-cache"
     run_cache.mkdir()
     write_dataset_subset(dataset_path, samples_path, run_cache / dataset_filename)
-    completed = subprocess.run(
+    print_progress(0, len(records), 0)
+    print()
+    process = subprocess.Popen(
         docker_eval_command(args.dataset, args.work_dir, args.image, docker),
-        capture_output=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
         text=True,
     )
-    if completed.stdout:
-        print(completed.stdout, end="")
-    if completed.stderr:
-        print(completed.stderr, end="", file=sys.stderr)
-    if completed.returncode:
-        error = completed.stderr.strip() or f"Docker exited with status {completed.returncode}"
+    output = []
+    assert process.stdout is not None
+    while chunk := process.stdout.read(1):
+        print(chunk, end="", flush=True)
+        output.append(chunk)
+    returncode = process.wait()
+    if returncode:
+        error = "".join(output).strip() or f"Docker exited with status {returncode}"
         write_jsonl(args.output, canonical_records(records, execution_error=error))
         raise RuntimeError(error)
 
@@ -507,7 +534,9 @@ def command_evaluate(args) -> None:
         write_jsonl(args.output, canonical_records(records, execution_error=error))
         raise RuntimeError(error)
     evaluation = json.loads(result_path.read_text(encoding="utf-8"))
-    write_jsonl(args.output, canonical_records(records, evaluation=evaluation))
+    canonical = canonical_records(records, evaluation=evaluation)
+    write_jsonl(args.output, canonical)
+    print_progress(len(canonical), len(canonical), sum(row["passed"] is not True for row in canonical))
     print(f"Wrote {len(records)} canonical records to {args.output}")
 
 
@@ -536,6 +565,8 @@ def parser() -> argparse.ArgumentParser:
     generate.add_argument("--manifest", type=Path, required=True)
     generate.add_argument("--variants", type=Path)
     generate.add_argument("--model", default=DEFAULT_MODEL)
+    generate.add_argument("--expected-model-digest")
+    generate.add_argument("--order-seed", type=int)
     generate.add_argument("--max-output-tokens", type=int, default=4096)
     generate.add_argument("--output", type=Path, required=True)
     generate.set_defaults(run=command_generate)

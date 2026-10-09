@@ -106,16 +106,20 @@ tests/
   test_promptops.py    # dataset, model, validation, and Docker command checks
 data/
   sample_manifest.json
+  pilot_config.json
   humaneval_smoke_manifest.json
 runs/                 # ignored generated JSONL records
 ```
 
-## Decisions to freeze before the pilot
+## Frozen pilot configuration
 
-- The MBPP+ pilot sample size. The harness defaults to 20 tasks with seed 0.
-- The primary model is local `qwen2.5-coder:14b` through Ollama, with temperature 0 and seed 0. Pilot runs should record the installed digest and set the output limit explicitly.
-- Whether "total tokens" means provider-billed tokens or tokenizer-recounted tokens; record both only if the study needs both.
-- The executor boundary available on the development machine (container or equivalent sandbox).
+- The checked-in source of truth is `data/pilot_config.json`.
+- Use 20 pinned MBPP+ tasks sampled with seed 0.
+- Use local `qwen2.5-coder:14b`, digest `9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849`, Q4_K_M quantization, temperature 0, generation seed 0, and a 1024-token output limit.
+- Shuffle prompt-variant generation order with seed 42. The run record stores this seed.
+- Use Ollama's provider-reported input and output token counts.
+- Use MBPP+ pass@1 as the primary correctness measure with a paired 10-percentage-point non-inferiority margin selected before the run.
+- Use the digest-pinned EvalPlus Docker image recorded in the pilot configuration.
 - COFFE measurements will run on one consistent Linux host with Docker and Linux perf-event access. The macOS adapter is load-only; EvalPerf is an explicit fallback, not an automatic substitution.
 
 ## Explicitly deferred

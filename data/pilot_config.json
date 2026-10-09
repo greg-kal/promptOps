@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "name": "mbpp_plus",
+    "hash": "ee43ecabebf20deef4bb776a405ac5b1",
+    "manifest": "data/sample_manifest.json",
+    "sample_size": 20,
+    "sample_seed": 0
+  },
+  "variants": {
+    "path": "data/paired_variants.jsonl",
+    "order": "seeded_shuffle",
+    "order_seed": 42
+  },
+  "model": {
+    "name": "qwen2.5-coder:14b",
+    "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+    "quantization": "Q4_K_M"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "max_output_tokens": 1024,
+    "token_definition": "Ollama provider-reported prompt_eval_count and eval_count"
+  },
+  "evaluation": {
+    "image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+    "primary_metric": "MBPP+ pass@1"
+  },
+  "analysis": {
+    "design": "paired non-inferiority",
+    "correctness_margin": 0.1
+  }
+}

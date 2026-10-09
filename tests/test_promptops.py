@@ -3,6 +3,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -57,6 +58,18 @@ class HarnessTests(unittest.TestCase):
         task_ids = [f"Mbpp/{n}" for n in range(20)]
         self.assertEqual(promptops.stable_sample(task_ids, 5, 7), promptops.stable_sample(reversed(task_ids), 5, 7))
         self.assertNotEqual(promptops.stable_sample(task_ids, 5, 7), promptops.stable_sample(task_ids, 5, 8))
+
+    def test_seeded_shuffle_is_reproducible(self):
+        rows = list(range(20))
+        self.assertEqual(promptops.seeded_shuffle(rows, 42), promptops.seeded_shuffle(rows, 42))
+        self.assertNotEqual(promptops.seeded_shuffle(rows, 42), promptops.seeded_shuffle(rows, 43))
+        self.assertEqual(sorted(promptops.seeded_shuffle(rows, 42)), rows)
+
+    def test_progress_format(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            promptops.print_progress(10, 20, 2)
+        self.assertEqual(output.getvalue(), "\r50% complete | 2/20 failed")
 
     def test_extract_code_removes_markdown_fence(self):
         self.assertEqual(promptops.extract_code("```python\ndef f():\n    return 1\n```"), "def f():\n    return 1")
@@ -122,6 +135,29 @@ class HarnessTests(unittest.TestCase):
 
         with self.assertRaisesRegex(RuntimeError, "ollama pull missing:model"):
             promptops.ollama_model_info("missing:model", opener)
+
+    def test_generate_rejects_changed_model_digest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({
+                "dataset": "mbpp_plus",
+                "dataset_hash": "dataset-hash",
+                "task_ids": ["Mbpp/1"],
+            }))
+            args = type("Args", (), {
+                "manifest": manifest,
+                "variants": None,
+                "model": "qwen-test:14b",
+                "expected_model_digest": "expected",
+                "order_seed": 42,
+                "max_output_tokens": 1024,
+                "output": root / "run.jsonl",
+            })()
+            with patch("promptops.load_dataset", return_value=({"Mbpp/1": {"prompt": "prompt"}}, "dataset-hash")):
+                with patch("promptops.ollama_model_info", return_value={"digest": "different"}):
+                    with self.assertRaisesRegex(RuntimeError, "model digest changed"):
+                        promptops.command_generate(args)
 
     def test_sample_refuses_to_overwrite_manifest(self):
         with tempfile.TemporaryDirectory() as directory:
