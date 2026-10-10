@@ -46,5 +46,10 @@
       "humaneval_qwen": 271828,
       "mbpp_llama": 161803
     }
+  },
+  "evaluation": {
+    "memory": "4g",
+    "pids_limit": 512,
+    "reason": "full MBPP+ expected-output cache exceeded the 2g/256-process pilot limits"
   }
 }

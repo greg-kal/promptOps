@@ -256,14 +256,29 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(row["execution_error_type"], "GenerationUnavailable")
         self.assertEqual(row["execution_error"], "model failed")
 
+    def test_evaluate_parser_accepts_singleton_batches(self):
+        args = promptops.parser().parse_args([
+            "evaluate", "--dataset", "mbpp_plus", "--runs", "runs.jsonl",
+            "--work-dir", "work", "--output", "out.jsonl", "--batch-size", "1",
+        ])
+        self.assertEqual(args.batch_size, 1)
+
+    def test_bisect_batch_preserves_order(self):
+        first, second = promptops.bisect_batch(list(range(7)))
+        self.assertEqual(first, [0, 1, 2])
+        self.assertEqual(second, [3, 4, 5, 6])
+
     def test_docker_evaluation_disables_network(self):
-        command = promptops.docker_eval_command("mbpp_plus", Path("runs/eval"), "evalplus:test")
+        command = promptops.docker_eval_command(
+            "mbpp_plus", Path("runs/eval"), "evalplus:test", memory="4g", pids_limit=512
+        )
         self.assertIn("--network=none", command)
         self.assertIn("--read-only", command)
         self.assertIn(f"{(Path('runs/eval') / 'evalplus-cache').resolve()}:/root/.cache/evalplus", command)
         self.assertIn("--cap-drop=ALL", command)
         self.assertIn("--pull=never", command)
-        self.assertIn("--pids-limit=256", command)
+        self.assertIn("--memory=4g", command)
+        self.assertIn("--pids-limit=512", command)
         self.assertEqual(command[-8:], [
             "python", "-m", "evalplus.evaluate", "mbpp", "--samples", "/app/samples.jsonl",
             "--parallel", "1",

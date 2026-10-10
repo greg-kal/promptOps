@@ -90,6 +90,8 @@ promptops evaluate \
 The generation file contains model responses and token metadata. Each canonical file preserves those fields and adds EvalPlus correctness and execution-error fields.
 Generation prints `XX% complete | X/X failed` after each model response. Evaluation streams EvalPlus progress and prints the same summary when results are available.
 
+For large or adversarial runs, add `--batch-size 50`. If generated code terminates an EvalPlus worker, the harness recursively splits only that batch until it isolates and records the crashing program as one failed task.
+
 ## How Docker paths work
 
 For an evaluation such as `--work-dir runs/pilot-original-eval`, the harness creates:

@@ -584,19 +584,31 @@ def docker_cli() -> str:
     raise RuntimeError("Docker Desktop is required for isolated execution")
 
 
-def docker_eval_command(dataset: str, work_dir: Path, image: str, docker: str = "docker") -> list[str]:
+def docker_eval_command(
+    dataset: str,
+    work_dir: Path,
+    image: str,
+    docker: str = "docker",
+    memory: str = "2g",
+    pids_limit: int = 256,
+) -> list[str]:
     evalplus_name = {"mbpp_plus": "mbpp", "humaneval_plus": "humaneval"}[dataset]
     return [
         docker, "run", "--rm", "--pull=never", "--platform=linux/amd64",
         "--network=none", "--read-only", "--tmpfs", "/tmp:rw,nosuid,size=512m",
         "--cap-drop=ALL", "--security-opt=no-new-privileges",
-        "--memory=2g", "--cpus=1", "--pids-limit=256",
+        f"--memory={memory}", "--cpus=1", f"--pids-limit={pids_limit}",
         "-v", f"{work_dir.resolve()}:/app",
         "-v", f"{(work_dir / 'evalplus-cache').resolve()}:/root/.cache/evalplus",
         image,
         "python", "-m", "evalplus.evaluate", evalplus_name, "--samples", "/app/samples.jsonl",
         "--parallel", "1",
     ]
+
+
+def bisect_batch(batch):
+    middle = len(batch) // 2
+    return batch[:middle], batch[middle:]
 
 
 def command_evaluate(args) -> None:
@@ -627,39 +639,83 @@ def command_evaluate(args) -> None:
     _, dataset_filename = DATASETS[args.dataset]
     dataset_path = Path(os.environ.get("PROMPTOPS_CACHE_DIR", ".cache/evalplus")) / dataset_filename
     args.work_dir.mkdir(parents=True, exist_ok=False)
-    samples_path = args.work_dir / "samples.jsonl"
-    write_jsonl(samples_path, samples)
-    run_cache = args.work_dir / "evalplus-cache"
-    run_cache.mkdir()
-    write_dataset_subset(dataset_path, samples_path, run_cache / dataset_filename)
+    batch_size = args.batch_size or len(records)
+    if batch_size < 1:
+        raise ValueError("batch size must be positive")
+    batches = [records[index:index + batch_size] for index in range(0, len(records), batch_size)]
+    pending = deque((batch, f"{number:04d}") for number, batch in enumerate(batches, 1))
+    batched = args.batch_size is not None
+    canonical = []
     print_progress(0, len(records), 0)
     print()
-    process = subprocess.Popen(
-        docker_eval_command(args.dataset, args.work_dir, args.image, docker),
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-    )
-    output = []
-    assert process.stdout is not None
-    while chunk := process.stdout.read(1):
-        print(chunk, end="", flush=True)
-        output.append(chunk)
-    returncode = process.wait()
-    if returncode:
-        error = "".join(output).strip() or f"Docker exited with status {returncode}"
-        write_jsonl(args.output, canonical_records(records, execution_error=error))
-        raise RuntimeError(error)
 
-    result_path = args.work_dir / "samples_eval_results.json"
-    if not result_path.is_file():
-        error = f"EvalPlus did not create {result_path.name}"
-        write_jsonl(args.output, canonical_records(records, execution_error=error))
-        raise RuntimeError(error)
-    evaluation = json.loads(result_path.read_text(encoding="utf-8"))
-    canonical = canonical_records(records, evaluation=evaluation)
+    while pending:
+        batch, batch_label = pending.popleft()
+        batch_dir = args.work_dir if not batched else args.work_dir / f"batch-{batch_label}"
+        if batched:
+            batch_dir.mkdir()
+        batch_samples = [
+            {"task_id": row["task_id"], "solution": row["generated_code"]}
+            for row in batch if row.get("generated_code")
+        ]
+        if not batch_samples:
+            canonical.extend(canonical_records(batch))
+            print_progress(len(canonical), len(records), sum(row["passed"] is not True for row in canonical))
+            continue
+        samples_path = batch_dir / "samples.jsonl"
+        write_jsonl(samples_path, batch_samples)
+        run_cache = batch_dir / "evalplus-cache"
+        run_cache.mkdir()
+        write_dataset_subset(dataset_path, samples_path, run_cache / dataset_filename)
+        process = subprocess.Popen(
+            docker_eval_command(args.dataset, batch_dir, args.image, docker, args.memory, args.pids_limit),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+        process_output = []
+        assert process.stdout is not None
+        while chunk := process.stdout.read(1):
+            if not batched:
+                print(chunk, end="", flush=True)
+            process_output.append(chunk)
+        returncode = process.wait()
+        error = "".join(process_output).strip()
+        if returncode:
+            error = error or f"Docker exited with status {returncode}"
+            worker_crash = "BrokenProcessPool" in error or returncode in (137, 139)
+            if worker_crash and len(batch) > 1:
+                shutil.rmtree(batch_dir)
+                first, second = bisect_batch(batch)
+                pending.appendleft((second, batch_label + "b"))
+                pending.appendleft((first, batch_label + "a"))
+                print(f"Evaluator worker crashed; splitting {len(batch)} tasks into {len(first)} and {len(second)}")
+                continue
+            if worker_crash:
+                failed = canonical_records(batch, execution_error=error)
+                failed[0].update({
+                    "base_passed": False,
+                    "passed": False,
+                    "execution_error_type": "EvaluatorWorkerCrash",
+                })
+                canonical.extend(failed)
+                print(f"Evaluator worker crashed for {batch[0]['task_id']}; counted as failed", file=sys.stderr)
+            else:
+                remaining = batch + [row for remaining_batch, _ in pending for row in remaining_batch]
+                write_jsonl(args.output, canonical + canonical_records(remaining, execution_error=error))
+                raise RuntimeError(error)
+        else:
+            result_path = batch_dir / "samples_eval_results.json"
+            if not result_path.is_file():
+                error = f"EvalPlus did not create {result_path.name}"
+                remaining = batch + [row for remaining_batch, _ in pending for row in remaining_batch]
+                write_jsonl(args.output, canonical + canonical_records(remaining, execution_error=error))
+                raise RuntimeError(error)
+            evaluation = json.loads(result_path.read_text(encoding="utf-8"))
+            canonical.extend(canonical_records(batch, evaluation=evaluation))
+        print_progress(len(canonical), len(records), sum(row["passed"] is not True for row in canonical))
+
     write_jsonl(args.output, canonical)
-    print_progress(len(canonical), len(canonical), sum(row["passed"] is not True for row in canonical))
     print(f"Wrote {len(records)} canonical records to {args.output}")
 
 
@@ -708,6 +764,9 @@ def parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--work-dir", type=Path, required=True)
     evaluate.add_argument("--output", type=Path, required=True)
     evaluate.add_argument("--image", default=DEFAULT_EVALPLUS_IMAGE)
+    evaluate.add_argument("--memory", default="2g")
+    evaluate.add_argument("--pids-limit", type=int, default=256)
+    evaluate.add_argument("--batch-size", type=int)
     evaluate.set_defaults(run=command_evaluate)
 
     analyze = commands.add_parser("analyze", help="compare paired canonical correctness and usage")
