@@ -1,0 +1,40 @@
+{
+  "label_pairs": 3,
+  "predicted_pairs": 3,
+  "missing_predictions": 0,
+  "human_binary_labels_total": 0,
+  "human_binary_labels_evaluated": 0,
+  "human_uncertain_labels": 3,
+  "unlabeled_pairs": 0,
+  "coverage": null,
+  "conditional_accuracy": null,
+  "accuracy_counting_abstentions_as_incorrect": null,
+  "equivalence_precision": null,
+  "equivalence_recall": null,
+  "equivalence_f1": null,
+  "false_acceptance_rate_among_changed": null,
+  "confusion": {
+    "true_equivalent": 0,
+    "true_changed": 0,
+    "false_equivalent": 0,
+    "false_changed": 0
+  },
+  "abstentions_on_labeled_pairs": 0,
+  "prediction_errors": 0,
+  "speed": {
+    "mean_ms": 2614.779916339709,
+    "p50_ms": 1684.067791007692,
+    "p95_ms": 4447.364529114566,
+    "by_method": {
+      "ollama": {
+        "n": 3,
+        "mean_ms": 2614.779916339709,
+        "p50_ms": 1684.067791007692,
+        "p95_ms": 4447.364529114566
+      }
+    },
+    "note": "Saved per-pair latency; includes model load on the first live call. Shortcuts are separate."
+  },
+  "sample_kinds": {},
+  "limitations": "Null accuracy means no human-labeled decisions. Synthetic controls do not establish accuracy on real rewrites."
+}
