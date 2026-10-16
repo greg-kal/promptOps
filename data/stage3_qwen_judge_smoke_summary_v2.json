@@ -1,0 +1,64 @@
+{
+  "cases": 7,
+  "live_calls": 5,
+  "shortcuts": 2,
+  "response_errors": 0,
+  "input_tokens": 2082,
+  "output_tokens": 301,
+  "model_digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+  "template": "equivalence-v2",
+  "accuracy": null,
+  "accuracy_reason": "No definite human gold labels; this is an execution smoke test.",
+  "cases_detail": [
+    {
+      "case": "prior_human_uncertain_1",
+      "method": "ollama",
+      "verdict": "changed",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "case": "prior_human_uncertain_2",
+      "method": "ollama",
+      "verdict": "equivalent",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "case": "prior_human_uncertain_3",
+      "method": "ollama",
+      "verdict": "equivalent",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "case": "identity_shortcut",
+      "method": "identity",
+      "verdict": "equivalent",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "case": "forced_identity_model_call",
+      "method": "ollama",
+      "verdict": "equivalent",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "case": "structural_rejection",
+      "method": "structural",
+      "verdict": "changed",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "case": "underspecified_added_empty_convention",
+      "method": "ollama",
+      "verdict": "changed",
+      "accepted": false,
+      "error": null
+    }
+  ],
+  "human_labels_file_sha256": "87c5a150d439427f5a69973cc19e216e010f5fc311e1668cd95a106b3941c4ad"
+}

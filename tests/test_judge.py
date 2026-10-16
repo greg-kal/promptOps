@@ -108,3 +108,28 @@ class JudgeTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class JudgeFailureEvidenceTests(unittest.TestCase):
+    def test_malformed_response_keeps_raw_usage_and_rejects(self):
+        import io
+        from unittest.mock import patch
+        original='Write a function to add two numbers.\nassert add(1,2)==3\n'
+        rewritten=original.replace('Write a function to add','Add')
+        body={'response':'not JSON','prompt_eval_count':22,'eval_count':3,'done_reason':'stop'}
+        with judge.capture_calls() as calls, patch('judge.urllib.request.urlopen',return_value=io.BytesIO(json.dumps(body).encode())):
+            decision=judge.judge_pair(original,rewritten,'mbpp')
+        self.assertFalse(decision['accepted'])
+        self.assertEqual(decision['verdict'],'uncertain')
+        self.assertIsNotNone(decision['error'])
+        self.assertEqual(calls[0]['response']['prompt_eval_count'],22)
+
+    def test_network_failure_keeps_error_and_rejects(self):
+        from unittest.mock import patch
+        import urllib.error
+        original='Write a function to add two numbers.\nassert add(1,2)==3\n'
+        with judge.capture_calls() as calls, patch('judge.urllib.request.urlopen',side_effect=urllib.error.URLError('offline')):
+            decision=judge.judge_pair(original,original.replace('Write a function to add','Add'),'mbpp')
+        self.assertFalse(decision['accepted'])
+        self.assertEqual(decision['verdict'],'uncertain')
+        self.assertIn('offline',calls[0]['error'])

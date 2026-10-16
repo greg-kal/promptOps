@@ -1,0 +1,12 @@
+{
+  "observed_during": "stage3-generation-v1",
+  "command": "ollama ps",
+  "model": "qwen2.5-coder:14b",
+  "id_prefix": "9ec8897f747e",
+  "reported_size": "9.5 GB",
+  "processor": "100% GPU",
+  "active_context_tokens": 4096,
+  "runner": "llamacpp",
+  "settings_changed": false,
+  "note": "Point-in-time runtime observation; Greg active context/hardware not confirmed. Model metadata context_length is capacity, not this active allocation."
+}

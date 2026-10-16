@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "verified_date": "2026-10-15",
+  "source_commit": "97bd78b6d875999410fbd5d8bb01efd67e028b89",
+  "source_files": [
+    "data/pilot_config.json",
+    "data/confirmatory_config.json",
+    "promptops.py"
+  ],
+  "model": {
+    "name": "qwen2.5-coder:14b",
+    "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+    "quantization": "Q4_K_M"
+  },
+  "dataset": {
+    "name": "mbpp_plus",
+    "hash": "ee43ecabebf20deef4bb776a405ac5b1",
+    "manifest": "data/sample_manifest.json",
+    "sample_size": 20,
+    "sample_seed": 0
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "max_output_tokens": 1024,
+    "token_definition": "Ollama provider-reported prompt_eval_count and eval_count",
+    "system": "Return only complete Python code that satisfies the requested function and tests."
+  },
+  "operator_model": "qwen2.5-coder:14b",
+  "judge_model": "qwen2.5-coder:14b",
+  "notes": [
+    "Model digest must be checked against local installation before live runs.",
+    "1024 is Greg\u2019s saved experiment budget; the harness CLI default is 4096.",
+    "Rewrite and judge system prompts intentionally differ from code generation.",
+    "Rewrites and judge calibration are not validated by setting model defaults.",
+    "New eight-operator design differs from Greg\u2019s normalize_instruction_v1 experiment; this is model/settings alignment, not replication of his experiment.",
+    "Stage 2 and Stage 3 must pin this digest and record full settings in their outputs."
+  ],
+  "local_verification": {
+    "evidence": "data/stage1_model_verification.json",
+    "digest_matches": true,
+    "quantization_matches": true,
+    "ollama_version": "0.40.3",
+    "availability_call_input_tokens": 44,
+    "availability_call_output_tokens": 91
+  }
+}

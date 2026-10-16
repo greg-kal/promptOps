@@ -1,0 +1,105 @@
+{
+  "source": "data/week1_qwen_screened_v3.jsonl",
+  "records": 160,
+  "unique_tasks": 20,
+  "model_digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+  "template_version": "operators-v3",
+  "by_operator": {
+    "drop_filler": {
+      "records": 20,
+      "changed": 0,
+      "unchanged": 20,
+      "errors": 0,
+      "structural_failures": 0,
+      "rejected_without_candidate": 0,
+      "live_calls": 0,
+      "rewrite_input_tokens": 0,
+      "rewrite_output_tokens": 0
+    },
+    "to_imperative": {
+      "records": 20,
+      "changed": 0,
+      "unchanged": 20,
+      "errors": 0,
+      "structural_failures": 0,
+      "rejected_without_candidate": 0,
+      "live_calls": 0,
+      "rewrite_input_tokens": 0,
+      "rewrite_output_tokens": 0
+    },
+    "compress_doc": {
+      "records": 20,
+      "changed": 20,
+      "unchanged": 0,
+      "errors": 0,
+      "structural_failures": 0,
+      "rejected_without_candidate": 0,
+      "live_calls": 20,
+      "rewrite_input_tokens": 5816,
+      "rewrite_output_tokens": 254
+    },
+    "io_spec": {
+      "records": 20,
+      "changed": 20,
+      "unchanged": 0,
+      "errors": 0,
+      "structural_failures": 0,
+      "rejected_without_candidate": 0,
+      "live_calls": 20,
+      "rewrite_input_tokens": 7236,
+      "rewrite_output_tokens": 472
+    },
+    "edge_cases": {
+      "records": 20,
+      "changed": 8,
+      "unchanged": 10,
+      "errors": 2,
+      "structural_failures": 0,
+      "rejected_without_candidate": 2,
+      "live_calls": 20,
+      "rewrite_input_tokens": 6816,
+      "rewrite_output_tokens": 527
+    },
+    "scope_limit": {
+      "records": 20,
+      "changed": 20,
+      "unchanged": 0,
+      "errors": 0,
+      "structural_failures": 0,
+      "rejected_without_candidate": 0,
+      "live_calls": 0,
+      "rewrite_input_tokens": 0,
+      "rewrite_output_tokens": 0
+    },
+    "complexity_hint": {
+      "records": 20,
+      "changed": 18,
+      "unchanged": 1,
+      "errors": 1,
+      "structural_failures": 0,
+      "rejected_without_candidate": 1,
+      "live_calls": 19,
+      "rewrite_input_tokens": 6642,
+      "rewrite_output_tokens": 1435
+    },
+    "identity": {
+      "records": 20,
+      "changed": 0,
+      "unchanged": 20,
+      "errors": 0,
+      "structural_failures": 0,
+      "rejected_without_candidate": 0,
+      "live_calls": 0,
+      "rewrite_input_tokens": 0,
+      "rewrite_output_tokens": 0
+    }
+  },
+  "unchanged_review_verdicts": {
+    "justified": 45,
+    "uncertain": 6
+  },
+  "screened_candidates": 144,
+  "screened_exclusions": 16,
+  "generation_usage": "not measured; Stage 3",
+  "semantic_equivalence": "not established; inspect review flags"
+}

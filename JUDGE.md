@@ -9,7 +9,7 @@ The Week 1 implementation now includes operator definitions, a rewrite generator
 1. Invalid inputs are uncertain and rejected.
 2. Changed protected code, imports, signatures, stubs, or examples are rejected without calling the model.
 3. Byte-identical prompts are accepted without a model call by default.
-4. Other structurally safe pairs go through local Ollama `llama3.1`, temperature 0, seed 0, with versioned constants and a JSON output schema.
+4. Other structurally safe pairs now go through local Ollama `qwen2.5-coder:14b`, temperature 0, seed 0, with versioned constants and a JSON output schema.
 5. Only `equivalent` plus a successful structural check is accepted. Uncertain, malformed/truncated responses, and connection errors are rejected for manual review. Errors are saved instead of becoming successful results.
 
 `--force-llm` sends identical pairs through Ollama as well, so calibration speed/accuracy cannot be artificially improved by the identity shortcut. Signature violations still stop at the structural gate. No generated code is executed. Response-scope instructions are treated as separate from required function behavior; new mandatory runtime constraints can change the specification.
@@ -23,7 +23,7 @@ The Week 1 implementation now includes operator definitions, a rewrite generator
 Run from the repository root with Python 3.10+. The three judge scripts use the standard library plus the existing local modules, with no additional Python runtime dependencies.
 
 ```bash
-ollama pull llama3.1
+ollama pull qwen2.5-coder:14b
 # Start ollama serve if the local server is not already running.
 python make_label_set.py --variants data/variants.jsonl \
   --limit 20 --controls 5 --seed 0 --out runs/judge-review.jsonl
@@ -78,3 +78,25 @@ The template was adjusted using this smoke set, so even definite labels on these
 The 20-pair v2 review run also completed with no response errors. It returned 14 equivalent and six changed verdicts. Warm-model mean latency was 2.459 seconds; median 2.188 seconds; interpolated p95 3.772 seconds. All five synthetic controls were rejected. One observed scope-limit pair (Mbpp/630) was also labeled changed despite the template's response-scope policy; this is a concrete reason to calibrate against human judgments before trusting acceptance decisions. These verdict counts are not accuracy. All 20 review labels remain null. The saved report is `data/judge_review_v2_report.json`, and full predictions are in the ignored `runs/judge-review-v2-results.jsonl`.
 
 Verification: all 45 repository tests pass, including nine new judge/label-set/evaluation tests. An offline file-pipeline smoke check also verified identity acceptance, structural rejection, and invalid-row recording. Existing source files have not been modified.
+
+## Qwen execution smoke test on October 15, 2026
+
+The default now matches Greg's Qwen 14B model. Stage 3 verified the full pinned
+digest in `data/week1_alignment_config.json` before five actual judge calls.
+Seven smoke cases completed: the prior three human-uncertain pairs, an identity
+shortcut, a forced model judgment on identity, a structural rejection, and an
+added empty-input convention. Actual model verdicts were changed for sum/product
+and the new empty convention; equivalent for scope, imperative paraphrase and
+forced identity. There were no response errors. These observations are not
+accuracy measurements and do not alter any human labels.
+
+The five calls used 2,082 input and 301 output provider-reported tokens. Exact
+requests, raw responses and timings are in
+`data/stage3_qwen_judge_smoke_v2.jsonl`. `capture_calls()` retains raw responses
+even when semantic JSON parsing fails, so usage evidence is not lost by schema
+rejection. Automated tests separately simulate malformed JSON and connection
+errors and verify uncertain/rejected outcomes with retained diagnostic evidence.
+Historical Llama measurements above remain Llama measurements.
+
+See `STAGE3_REPRODUCE.md` for the fixed generation-measurement design. The judge
+was smoke-tested, not run as a calibrated filter over the candidate dataset.
