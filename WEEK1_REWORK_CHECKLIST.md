@@ -61,10 +61,15 @@ Qwen rewrite + rule result, export and saved history after restart. All 69 tests
 pass. New exploratory usage was 289 input + 8 output tokens. No generated code
 was executed, and no automated test labels were saved to real review data.
 
-## Stage 5 — verification, PR and meeting brief (in progress)
+## Stage 5 — verification, PR and meeting brief (complete, 2026-10-15)
 - [x] Verify deliverables, tests, live evidence, settings, coverage, exclusions and reproducibility.
-- [ ] Update allowed documentation and stale draft PR #1 description.
-- [ ] Ensure Greg can access artifacts; ignored files are not on GitHub.
-- [ ] Show status/branch before push; use max_work and PR, never main. Do not merge or message Greg without authorization.
+- [x] Update allowed documentation and stale draft PR #1 description.
+- [x] Ensure Greg can access artifacts; ignored files are not on GitHub.
+- [x] Show status/branch before push; use max_work and PR, never main. Do not merge or message Greg without authorization.
 - [x] Prepare meeting brief with actual work/runs/findings, model alignment, locations, unresolved issues/questions, and limits. Do not send automatically.
-- [ ] Report completion only for stages supported by saved evidence.
+- [x] Report completion only for stages supported by saved evidence.
+
+Evidence: STAGE5_REPORT.md, MEETING_BRIEF.md, verify_week1.py and updated draft
+PR #1. Content commit f7fcb91 was pushed to max_work and verified on GitHub.
+Clean-archive checks passed; protected files and historical labels remain
+unchanged. No merge or message to Greg. Research validation remains pending.
