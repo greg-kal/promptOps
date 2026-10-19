@@ -13,13 +13,6 @@ Python packages, Node setup, Docker, or hosting account are required. Reading
 saved benchmark results does not call Ollama. New custom rewrites require Ollama
 and the pinned `qwen2.5-coder:14b` installation from Stage 1.
 
-If you need the full folder command:
-
-```sh
-cd "/Users/homefolder2/Desktop/Black Hole/PRESENT/STANFORD/Year 1/Fall Quarter 2026/CS329M - Machine Programming/Final Project/promptOps"
-python3 review_gui.py
-```
-
 To stop, finish any active rewrite run, then press Ctrl+C in that terminal. If
 the port is already used, run `python3 review_gui.py --port 8766` and open the
 address printed by the server. Do not publish or bind the app to a public host.

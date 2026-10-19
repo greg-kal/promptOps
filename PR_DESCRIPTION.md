@@ -33,7 +33,7 @@ Open http://127.0.0.1:8765 and select **How to use**. New custom rewrites requir
 
 ## Verification
 
-- 69 automated tests pass, plus JavaScript syntax and diff-whitespace checks.
+- 71 automated tests pass, plus JavaScript syntax and diff-whitespace checks.
 - Offline verification confirms task/operator coverage, exact originals, protected content, exclusions, actual requests/counts, paired arithmetic, identity reuse, model settings and artifact hashes.
 - Browser checks cover real saved results, exclusions, filters, partial blinding, persistent reviews in an isolated temporary instance, a real custom Qwen rewrite, export and reopened history.
 - Protected `promptops.py`, `tests/test_promptops.py`, README and historical input/label files are unchanged. `.DS_Store` remains uncommitted.

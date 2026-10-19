@@ -1,11 +1,21 @@
 import io
 import json
+from argparse import Namespace
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 import stage3_generation as generation
+import stage3_judge_smoke as judge_smoke
 
 
 class GenerationTests(unittest.TestCase):
+    def test_system_instruction_mismatch_is_rejected(self):
+        args=Namespace(variants=Path('data/week1_qwen_candidates_v3.jsonl'),out=Path('unused'),max_calls=1)
+        with patch.object(generation.promptops,'INSTRUCTIONS','mismatched'):
+            with self.assertRaisesRegex(ValueError,'system instruction'):
+                generation.run(args)
+
     def test_exact_prompt_reuse_and_pilot_pair(self):
         original='Write a function.\nassert f()==1\n'
         changed='Return one.\nassert f()==1\n'
@@ -33,6 +43,18 @@ class GenerationTests(unittest.TestCase):
             result=generation.generate({'measurement_id':'id','prompt':'task','uses':[]},'m',1024)
         self.assertIsNotNone(result['error']);self.assertFalse(result['complete'])
         self.assertIsNone(result['input_tokens'])
+
+
+class JudgeSmokeTests(unittest.TestCase):
+    def test_model_digest_mismatch_is_rejected(self):
+        config=Path('data/week1_alignment_config.json')
+        with tempfile.TemporaryDirectory() as directory:
+            out=Path(directory)/'smoke.jsonl'
+            paths={'data/stage3_qwen_judge_smoke_v2.jsonl':out,'data/week1_alignment_config.json':config}
+            with patch.object(judge_smoke,'Path',side_effect=lambda value: paths[str(value)]), \
+                 patch.object(judge_smoke.promptops,'ollama_model_info',return_value={'digest':'mismatched'}):
+                with self.assertRaisesRegex(ValueError,'model digest'):
+                    judge_smoke.run()
 
 
 class ComparisonTests(unittest.TestCase):

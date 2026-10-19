@@ -11,7 +11,8 @@ def run():
     if out.exists():raise FileExistsError(out)
     config=json.loads(Path('data/week1_alignment_config.json').read_text())
     info=promptops.ollama_model_info(judge.MODEL)
-    assert info['digest']==config['model']['digest']
+    if info['digest'] != config['model']['digest']:
+        raise ValueError('pinned model digest mismatch')
     labels=promptops.read_jsonl(Path('data/judge_smoke_labels.jsonl'))
     cases=[{**row,'case':f'prior_human_uncertain_{i+1}','force_llm':False} for i,row in enumerate(labels)]
     original=labels[0]['original']

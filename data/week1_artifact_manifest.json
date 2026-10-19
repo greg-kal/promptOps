@@ -265,13 +265,13 @@
     },
     {
       "path": "stage3_generation.py",
-      "sha256": "1839f18b9dce9fcc0747ddce3ed45a72bd098c17f77c8fa64bffbb0c103e2e79",
-      "bytes": 6685
+      "sha256": "9b90a720d5974aebe578bcd59d71dd1cfe00a39244591a92dbfbcb97ffd31c97",
+      "bytes": 6765
     },
     {
       "path": "stage3_judge_smoke.py",
-      "sha256": "2b327b229c09612f282adb15ff6a6ba5c806e645fa60b8aa4b5ab9c1f9c3190d",
-      "bytes": 1882
+      "sha256": "7d2f959ef20151ee4c52bddb9ef3135bb6805f9864a006b14a22e41a9e1f4e6a",
+      "bytes": 1938
     },
     {
       "path": "stage3_report.py",
@@ -310,8 +310,8 @@
     },
     {
       "path": "tests/test_stage3_generation.py",
-      "sha256": "0888f17a3ef93086882dca6fb08a7ef3b7e0efa94c4274280f59396c99a0b369",
-      "bytes": 2764
+      "sha256": "dbf741e9e323061d4933b03b573a5aeb5cdc5e159bb113238686dc27d979221d",
+      "bytes": 3915
     },
     {
       "path": "verify_week1.py",

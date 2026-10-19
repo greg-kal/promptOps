@@ -87,7 +87,8 @@ def run(args):
     rows=load(args.variants)
     if not rows:raise ValueError('empty variants')
     model=config['model']['name'];budget=config['generation']['max_output_tokens']
-    assert promptops.INSTRUCTIONS==config['generation']['system']
+    if promptops.INSTRUCTIONS != config['generation']['system']:
+        raise ValueError('system instruction differs from pinned configuration')
     info=promptops.ollama_model_info(model)
     if info['digest']!=config['model']['digest']:raise ValueError('pinned model digest mismatch')
     tasks,dataset_hash=promptops.load_dataset(config['dataset']['name'])
