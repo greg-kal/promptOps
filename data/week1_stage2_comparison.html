@@ -1,0 +1,3041 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Week 1 live Qwen rewrite comparisons</title><style>body{font:16px system-ui;max-width:1200px;margin:32px auto;padding:16px;color:#202020}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f4f4;padding:16px}details{border-top:1px solid #ccc;padding:12px 0}summary{cursor:pointer} .columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}h1{font-size:24px}</style></head><body><h1>Week 1 live Qwen rewrite comparisons</h1><p>20 MBPP+ tasks × eight independent operators. Exact outputs, original text and unified diffs. Structural preservation does not prove semantic equivalence. Generation tokens have not been measured in this stage. This is a static review artifact; the interactive GUI is Stage 4.</p>
+<h2>Mbpp/126</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed. The text is a straightforward instruction for writing a Python function with an example assertion.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of an imperative command, instructing the reader to write a Python function. There is no need to change it to further imperative form.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a python function to find the sum of common divisors of two given numbers.
++Find the sum of common divisors of two given numbers.
+ assert sum(10,15) == 6
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: Two numbers.
+Output: Their sum of common divisors.
+Constraints: Unspecified.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a python function to find the sum of common divisors of two given numbers.
++Input: Two numbers.
++Output: Their sum of common divisors.
++Constraints: Unspecified.
+ assert sum(10,15) == 6
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): uncertain: The original description does not specify any behavior for edge cases such as negative numbers, zero, or non-integer inputs. Without additional context, it is uncertain whether appending an edge case would be justified.</p>
+<p>Codex applicability inspection (not human gold): Zero, negative and noninteger behavior is unspecified. Leaving the original avoids inventing a domain or convention.</p>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+Return only the function, no explanation.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a python function to find the sum of common divisors of two given numbers.
++Return only the function, no explanation.
+ assert sum(10,15) == 6
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+
+Suggestion: Define `n` as the smaller of the two given numbers. The time complexity of finding all divisors of `n` is O(√n), as we only need to check up to the square root of `n`. For each divisor found, check if it divides the other number. This approach is achievable with a time complexity of O(√n).
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): excluded: Divisor enumeration assumes an integer domain and nonzero minimum; the prose specifies numbers without these restrictions. Optional advice is not established for the stated domain.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a python function to find the sum of common divisors of two given numbers.
++
++Suggestion: Define `n` as the smaller of the two given numbers. The time complexity of finding all divisors of `n` is O(√n), as we only need to check up to the square root of `n`. For each divisor found, check if it divides the other number. This approach is achievable with a time complexity of O(√n).
+ assert sum(10,15) == 6
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/172</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of an imperative command, instructing the reader to write a function. There is no need to change it to further imperative form.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Count the number of occurrences of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
++Count the number of occurrences of the string &#x27;std&#x27; in a given string.
+ assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A string.
+Output: The count of occurrences of the substring &#x27;std&#x27;.
+Constraints: Unspecified.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
++Input: A string.
++Output: The count of occurrences of the substring &#x27;std&#x27;.
++Constraints: Unspecified.
+ assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — error</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>ValueError: additive operator did not retain the original description verbatim</pre></section></div>
+<p>Codex inspection (not human gold): excluded: ValueError: additive operator did not retain the original description verbatim</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+Return only the function, no explanation.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
++Return only the function, no explanation.
+ assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+Optional algorithmic suggestion (not a required bound): O(n) time, where n is the input string length.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
++Optional algorithmic suggestion (not a required bound): O(n) time, where n is the input string length.
+ assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/250</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already a direct imperative command, instructing the reader to write a Python function. There is no need to change it to imperative form as it is already in that form.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Count the occurrences of an element in a tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
++Count the occurrences of an element in a tuple.
+ assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A tuple and an element.
+Output: The count of the element in the tuple.
+Constraints: Unspecified.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
++Input: A tuple and an element.
++Output: The count of the element in the tuple.
++Constraints: Unspecified.
+ assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — error</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>ValueError: additive operator did not retain the original description verbatim</pre></section></div>
+<p>Codex inspection (not human gold): excluded: ValueError: additive operator did not retain the original description verbatim</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+Return only the function, no explanation.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
++Return only the function, no explanation.
+ assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — error</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>ValueError: additive operator did not retain the original description verbatim</pre></section></div>
+<p>Codex inspection (not human gold): excluded: ValueError: additive operator did not retain the original description verbatim</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/299</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of a direct imperative command, instructing the reader to write a function. There is no need to change it to imperative form as it is already clear and concise.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function to calculate the maximum aggregate from the list of tuples.
++Calculate the maximum aggregate from the list of tuples.
+ assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A list of tuples.
+Output: The maximum aggregate value.
+Constraints: Unspecified.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): excluded: Output is narrowed to an aggregate value, but the protected example returns a (name, total) tuple.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a function to calculate the maximum aggregate from the list of tuples.
++Input: A list of tuples.
++Output: The maximum aggregate value.
++Constraints: Unspecified.
+ assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original description does not provide enough information to determine any additional edge cases that would follow unambiguously from the specified valid inputs. The function&#x27;s behavior with different types of input data, such as negative numbers, non-numeric values, or tuples with different structures, is not specified. Therefore, no edge case can be appended without making assumptions that are not supported by the given description.</p>
+<p>Codex applicability inspection (not human gold): The aggregate operation is underspecified in prose; the example suggests grouping by name. Do not invent additional cases.</p>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+Return only the function, no explanation.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a function to calculate the maximum aggregate from the list of tuples.
++Return only the function, no explanation.
+ assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+
+Suggestion: Define `n` as the number of tuples in the list. If each tuple has a fixed number of elements, say `k`, the time complexity of iterating through the list and calculating the aggregate for each tuple is O(n * k). If the number of elements per tuple varies, and we assume the sum of the lengths of all tuples is `m`, the time complexity is O(m).
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): excluded: Suggestion aggregates within each tuple; the protected example aggregates scores across tuples by repeated name.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a function to calculate the maximum aggregate from the list of tuples.
++
++Suggestion: Define `n` as the number of tuples in the list. If each tuple has a fixed number of elements, say `k`, the time complexity of iterating through the list and calculating the aggregate for each tuple is O(n * k). If the number of elements per tuple varies, and we assume the sum of the lengths of all tuples is `m`, the time complexity is O(m).
+ assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/395</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of an imperative command, instructing the reader to write a Python function. There is no need to change it to further imperative form.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a python function to find the first non-repeated character in a given string.
++Find the first non-repeated character in a given string.
+ assert first_non_repeating_character(&quot;abcabc&quot;) == None
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A string.
+Output: The first non-repeated character in the string.
+Constraints: Unspecified.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a python function to find the first non-repeated character in a given string.
++Input: A string.
++Output: The first non-repeated character in the string.
++Constraints: Unspecified.
+ assert first_non_repeating_character(&quot;abcabc&quot;) == None
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string. Edge case: If the string is empty, return None.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): excluded: Introduces empty-string return None, which is not specified by the source or its nonempty example.</p>
+<h3>Exact diff</h3><pre>--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a python function to find the first non-repeated character in a given string.
++Write a python function to find the first non-repeated character in a given string. Edge case: If the string is empty, return None.
+ assert first_non_repeating_character(&quot;abcabc&quot;) == None
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+Return only the function, no explanation.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a python function to find the first non-repeated character in a given string.
++Return only the function, no explanation.
+ assert first_non_repeating_character(&quot;abcabc&quot;) == None
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+
+Suggestion: Use a dictionary to count occurrences of each character. First pass through the string to populate the dictionary with character counts. Second pass to find the first character with a count of one. This approach has a time complexity of O(n), where n is the length of the string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a python function to find the first non-repeated character in a given string.
++
++Suggestion: Use a dictionary to count occurrences of each character. First pass through the string to populate the dictionary with character counts. Second pass to find the first character with a count of one. This approach has a time complexity of O(n), where n is the length of the string.
+ assert first_non_repeating_character(&quot;abcabc&quot;) == None
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/404</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of an imperative command, instructing the reader to write a Python function. There is no need to change it to further imperative form.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a python function to find the minimum of two numbers.
++Find the minimum of two numbers.
+ assert minimum(1,2) == 1
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: Two numbers.
+Output: Their minimum.
+Constraints: Unspecified.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a python function to find the minimum of two numbers.
++Input: Two numbers.
++Output: Their minimum.
++Constraints: Unspecified.
+ assert minimum(1,2) == 1
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original description already specifies a valid input-output pair for the function. There is no additional edge case that can be unambiguously derived from the given description without making assumptions or adding new information.</p>
+<p>Codex applicability inspection (not human gold): Already a complete minimum request. Equal-input cases could be elaborated, but an additive operator need not add redundant examples.</p>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+Return only the function, no explanation.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a python function to find the minimum of two numbers.
++Return only the function, no explanation.
+ assert minimum(1,2) == 1
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+
+Suggestion: The time complexity of finding the minimum of two numbers is O(1), as it involves a simple comparison operation.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a python function to find the minimum of two numbers.
++
++Suggestion: The time complexity of finding the minimum of two numbers is O(1), as it involves a simple comparison operation.
+ assert minimum(1,2) == 1
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/421</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of a direct imperative command, instructing the reader to write a function. There is no need to change it to imperative form as it is already clear and concise.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Concatenate each element of a tuple using a specified delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function to concatenate each element of tuple by the delimiter.
++Concatenate each element of a tuple using a specified delimiter.
+ assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A tuple and a delimiter.
+Output: A concatenated string.
+Constraints: Unspecified.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): excluded: Presents delimiter as an input although the protected example calls a one-argument function. Interface interpretation requires review.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a function to concatenate each element of tuple by the delimiter.
++Input: A tuple and a delimiter.
++Output: A concatenated string.
++Constraints: Unspecified.
+ assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter. Edge case: If the tuple is empty, the function should return an empty string.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): excluded: Introduces an empty-tuple return convention not specified in the original.</p>
+<h3>Exact diff</h3><pre>--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function to concatenate each element of tuple by the delimiter.
++Write a function to concatenate each element of tuple by the delimiter. Edge case: If the tuple is empty, the function should return an empty string.
+ assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+Return only the function, no explanation.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a function to concatenate each element of tuple by the delimiter.
++Return only the function, no explanation.
+ assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+
+Suggestion: The function can iterate over each element in the tuple and concatenate it with the delimiter. The time complexity of this approach is O(n), where n is the number of elements in the tuple.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): excluded: O(number of elements) ignores string lengths and output size and may imply repeated concatenation.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a function to concatenate each element of tuple by the delimiter.
++
++Suggestion: The function can iterate over each element in the tuple and concatenate it with the delimiter. The time complexity of this approach is O(n), where n is the number of elements in the tuple.
+ assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/435</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of an imperative command, instructing the reader to write a Python function. There is no need to change it to further imperative form.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a python function to find the last digit of a given number.
++Find the last digit of a given number.
+ assert last_Digit(123) == 3
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A number.
+Output: The last digit of the number.
+Constraints: Unspecified.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a python function to find the last digit of a given number.
++Input: A number.
++Output: The last digit of the number.
++Constraints: Unspecified.
+ assert last_Digit(123) == 3
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number. Edge case: If the given number is 0, the last digit should be 0.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a python function to find the last digit of a given number.
++Write a python function to find the last digit of a given number. Edge case: If the given number is 0, the last digit should be 0.
+ assert last_Digit(123) == 3
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+Return only the function, no explanation.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a python function to find the last digit of a given number.
++Return only the function, no explanation.
+ assert last_Digit(123) == 3
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+
+Suggestion: The last digit of a number can be found using the modulus operator. The time complexity of this operation is O(1) since it involves a single modulus operation. Define the size variable as n, where n is the number of digits in the given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a python function to find the last digit of a given number.
++
++Suggestion: The last digit of a number can be found using the modulus operator. The time complexity of this operation is O(1) since it involves a single modulus operation. Define the size variable as n, where n is the number of digits in the given number.
+ assert last_Digit(123) == 3
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/474</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of an imperative command, instructing the reader to write a function. There is no need to change it to further imperative form.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function to replace characters in a string.
++Replace characters in a string.
+ assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A string and a character to replace.
+Output: The string with the character replaced.
+Constraints: Unspecified.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): excluded: Invents a particular replacement interface from vague prose and omits the replacement character shown in the protected example.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a function to replace characters in a string.
++Input: A string and a character to replace.
++Output: The string with the character replaced.
++Constraints: Unspecified.
+ assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original description does not specify any edge cases, and there are no unambiguously derivable edge cases from the given valid input. The function&#x27;s behavior on other inputs is not specified, so no edge case should be added.</p>
+<p>Codex applicability inspection (not human gold): Replacement behavior is vague in prose. Preserve that ambiguity rather than invent no-match, empty or replacement-argument rules.</p>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+Return only the function, no explanation.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a function to replace characters in a string.
++Return only the function, no explanation.
+ assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+
+Suggestion: The function can iterate through the string once, replacing each character as needed. This approach has a time complexity of O(n), where n is the length of the string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a function to replace characters in a string.
++
++Suggestion: The function can iterate through the string once, replacing each character as needed. This approach has a time complexity of O(n), where n is the length of the string.
+ assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/562</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of an imperative command, instructing the reader to write a Python function. There is no need to change it to further imperative form.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a python function to find the length of the longest sublists.
++Find the length of the longest sublists.
+ assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A list of lists.
+Output: The length of the longest sublist.
+Constraints: Unspecified.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a python function to find the length of the longest sublists.
++Input: A list of lists.
++Output: The length of the longest sublist.
++Constraints: Unspecified.
+ assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original description does not specify any edge cases, and there are no unambiguously derivable edge cases from the given valid input. The function is expected to handle lists of varying lengths, but no specific edge cases like empty sublists or non-list elements are mentioned.</p>
+<p>Codex applicability inspection (not human gold): The longest-sublist request does not specify an empty outer-list convention; unchanged is conservative.</p>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+Return only the function, no explanation.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a python function to find the length of the longest sublists.
++Return only the function, no explanation.
+ assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+
+Suggestion: Define `n` as the number of sublists in the input list. The function can iterate through each sublist, calculate its length, and keep track of the maximum length encountered. This approach has a time complexity of O(n), where n is the number of sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a python function to find the length of the longest sublists.
++
++Suggestion: Define `n` as the number of sublists in the input list. The function can iterate through each sublist, calculate its length, and keep track of the maximum length encountered. This approach has a time complexity of O(n), where n is the number of sublists.
+ assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/573</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed. The text is a straightforward instruction for writing a Python function, and there are no unnecessary words or phrases that could be considered filler.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of a direct imperative command, instructing the reader to write a Python function. There is no need to change it to imperative form as it is already clear and actionable.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a python function to calculate the product of the unique numbers in a given list.
++Calculate the product of the unique numbers in a given list.
+ assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A list of numbers.
+Output: The product of the unique numbers in the list.
+Constraints: Unspecified.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a python function to calculate the product of the unique numbers in a given list.
++Input: A list of numbers.
++Output: The product of the unique numbers in the list.
++Constraints: Unspecified.
+ assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list. Edge case: If the list contains only one unique number, the product should be that number.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a python function to calculate the product of the unique numbers in a given list.
++Write a python function to calculate the product of the unique numbers in a given list. Edge case: If the list contains only one unique number, the product should be that number.
+ assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+Return only the function, no explanation.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a python function to calculate the product of the unique numbers in a given list.
++Return only the function, no explanation.
+ assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+
+Suggestion: Use a set to store unique numbers, which allows for average O(1) time complexity for insertions and lookups. The overall time complexity of this approach is O(n), where n is the number of elements in the list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a python function to calculate the product of the unique numbers in a given list.
++
++Suggestion: Use a set to store unique numbers, which allows for average O(1) time complexity for insertions and lookups. The overall time complexity of this approach is O(n), where n is the number of elements in the list.
+ assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/583</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of an imperative command, instructing the reader to write a function that returns the nth Catalan number. There is no need to change it to further imperative form.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Return the nth Catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function which returns nth catalan number.
++Return the nth Catalan number.
+ assert catalan_number(10)==16796
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: An integer n.
+Output: The nth Catalan number.
+Constraints: Unspecified.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a function which returns nth catalan number.
++Input: An integer n.
++Output: The nth Catalan number.
++Constraints: Unspecified.
+ assert catalan_number(10)==16796
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): uncertain: The original description does not specify any valid inputs or outcomes for the function. Without this information, it is unclear what an appropriate edge case would be or if one exists that can be derived unambiguously.</p>
+<p>Codex applicability inspection (not human gold): The nth Catalan request does not state the indexing domain or invalid-input handling; do not choose additional conventions.</p>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+Return only the function, no explanation.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a function which returns nth catalan number.
++Return only the function, no explanation.
+ assert catalan_number(10)==16796
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+
+Suggestion: The nth Catalan number can be computed using dynamic programming with a time complexity of O(n^2). Define `n` as the size variable representing the index of the Catalan number to compute.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a function which returns nth catalan number.
++
++Suggestion: The nth Catalan number can be computed using dynamic programming with a time complexity of O(n^2). Define `n` as the size variable representing the index of the Catalan number to compute.
+ assert catalan_number(10)==16796
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/614</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of a direct imperative command, instructing the reader to write a function. There is no need to change it to imperative form as it is already clear and concise.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Find the cumulative sum of all the values in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function to find the cumulative sum of all the values that are present in the given tuple list.
++Find the cumulative sum of all the values in the given tuple list.
+ assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A tuple list.
+Output: The cumulative sum of all values in the tuple list.
+Constraints: Unspecified.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a function to find the cumulative sum of all the values that are present in the given tuple list.
++Input: A tuple list.
++Output: The cumulative sum of all values in the tuple list.
++Constraints: Unspecified.
+ assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): uncertain: The original description does not specify any particular behavior for tuples with negative numbers, zero, or non-integer values. Without additional context, it is uncertain whether these cases should be considered or how they should be handled.</p>
+<p>Codex applicability inspection (not human gold): The tuple-list sum request does not explicitly define an empty-input convention. No extra case is required by this operator.</p>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+Return only the function, no explanation.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a function to find the cumulative sum of all the values that are present in the given tuple list.
++Return only the function, no explanation.
+ assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+
+Suggestion: Define `n` as the number of tuples in the list. The achievable time complexity for this task is O(n), where each tuple is processed once to sum its values.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): excluded: O(number of tuples) ignores the varying number of values per tuple; the example includes tuples of different lengths.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a function to find the cumulative sum of all the values that are present in the given tuple list.
++
++Suggestion: Define `n` as the number of tuples in the list. The achievable time complexity for this task is O(n), where each tuple is processed once to sum its values.
+ assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/619</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of a direct imperative command, instructing the reader to write a function. There is no need to change it to imperative form as it is already clear and actionable.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function to move all the numbers to the end of the given string.
++Move all the numbers to the end of the given string.
+ assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A string containing numbers and non-numeric characters.
+Output: The string with all numbers moved to the end, preserving their order.
+Constraints: Unspecified.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a function to move all the numbers to the end of the given string.
++Input: A string containing numbers and non-numeric characters.
++Output: The string with all numbers moved to the end, preserving their order.
++Constraints: Unspecified.
+ assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string. Edge case: If the string contains no numbers, the function should return the original string unchanged.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function to move all the numbers to the end of the given string.
++Write a function to move all the numbers to the end of the given string. Edge case: If the string contains no numbers, the function should return the original string unchanged.
+ assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+Return only the function, no explanation.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a function to move all the numbers to the end of the given string.
++Return only the function, no explanation.
+ assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+
+Suggestion: 
+- Define `n` as the length of the input string.
+- Traverse the string once to separate characters and numbers, achieving a time complexity of O(n).
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,8 @@
+ &quot;&quot;&quot;
+ Write a function to move all the numbers to the end of the given string.
++
++Suggestion: 
++- Define `n` as the length of the input string.
++- Traverse the string once to separate characters and numbers, achieving a time complexity of O(n).
+ assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/630</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of a direct imperative command, instructing the reader to write a function. There is no need to change it to imperative form as it is already clear and concise.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function to extract all the adjacent coordinates of the given coordinate tuple.
++Extract all the adjacent coordinates of the given coordinate tuple.
+ assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A coordinate tuple.
+Output: All adjacent coordinates.
+Constraints: Unspecified.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a function to extract all the adjacent coordinates of the given coordinate tuple.
++Input: A coordinate tuple.
++Output: All adjacent coordinates.
++Constraints: Unspecified.
+ assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple. Edge case: If the input coordinate tuple is (0, 0), the adjacent coordinates should be (-1, 0), (1, 0), (0, -1), and (0, 1).
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): excluded: Four orthogonal neighbors conflict with the protected nine-coordinate example including diagonals and center.</p>
+<h3>Exact diff</h3><pre>--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function to extract all the adjacent coordinates of the given coordinate tuple.
++Write a function to extract all the adjacent coordinates of the given coordinate tuple. Edge case: If the input coordinate tuple is (0, 0), the adjacent coordinates should be (-1, 0), (1, 0), (0, -1), and (0, 1).
+ assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+Return only the function, no explanation.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a function to extract all the adjacent coordinates of the given coordinate tuple.
++Return only the function, no explanation.
+ assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+
+Suggestion: The function can iterate over the possible adjacent coordinates by adjusting each dimension of the input coordinate tuple by ±1. If the coordinate tuple has `n` dimensions, the time complexity of this approach is O(n), as it involves generating up to 2n adjacent coordinates (one for each dimension, either incremented or decremented).
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): excluded: 2n axis neighbors conflict with the protected Cartesian neighborhood; proposed O(n) is not appropriate for that output.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a function to extract all the adjacent coordinates of the given coordinate tuple.
++
++Suggestion: The function can iterate over the possible adjacent coordinates by adjusting each dimension of the input coordinate tuple by ±1. If the coordinate tuple has `n` dimensions, the time complexity of this approach is O(n), as it involves generating up to 2n adjacent coordinates (one for each dimension, either incremented or decremented).
+ assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/633</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed. The text is a straightforward instruction for writing a Python function with a provided test case.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of a direct imperative command, instructing the reader to write a Python function. There is no need to change it to imperative form as it is already clear and actionable.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Find the sum of XOR of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a python function to find the sum of xor of all pairs of numbers in the given list.
++Find the sum of XOR of all pairs of numbers in the given list.
+ assert pair_xor_Sum([5,9,7,6],4) == 47
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A list of numbers.
+Output: The sum of the XOR of all pairs of numbers in the list.
+Constraints: Unspecified.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a python function to find the sum of xor of all pairs of numbers in the given list.
++Input: A list of numbers.
++Output: The sum of the XOR of all pairs of numbers in the list.
++Constraints: Unspecified.
+ assert pair_xor_Sum([5,9,7,6],4) == 47
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): uncertain: The original description does not specify the behavior for edge cases such as an empty list or a list with a single element. Without additional information about how the function should handle these cases, it is uncertain whether appending an edge case is justified.</p>
+<p>Codex applicability inspection (not human gold): The request does not settle self-pairs, ordering, or small-list conventions in prose; avoid adding assumptions.</p>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+Return only the function, no explanation.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a python function to find the sum of xor of all pairs of numbers in the given list.
++Return only the function, no explanation.
+ assert pair_xor_Sum([5,9,7,6],4) == 47
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+
+Suggestion: 
+Let \( n \) be the length of the list. A naive approach would involve iterating over all pairs, resulting in a time complexity of \( O(n^2) \). However, a more efficient approach can be achieved by leveraging bitwise operations. By iterating through each bit position and counting the number of 0s and 1s at that position across all numbers, we can compute the contribution of each bit to the overall XOR sum. This approach has a time complexity of \( O(n \cdot b) \), where \( b \) is the number of bits in the largest number, which is typically a constant for fixed-size integers.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,7 @@
+ &quot;&quot;&quot;
+ Write a python function to find the sum of xor of all pairs of numbers in the given list.
++
++Suggestion: 
++Let \( n \) be the length of the list. A naive approach would involve iterating over all pairs, resulting in a time complexity of \( O(n^2) \). However, a more efficient approach can be achieved by leveraging bitwise operations. By iterating through each bit position and counting the number of 0s and 1s at that position across all numbers, we can compute the contribution of each bit to the overall XOR sum. This approach has a time complexity of \( O(n \cdot b) \), where \( b \) is the number of bits in the largest number, which is typically a constant for fixed-size integers.
+ assert pair_xor_Sum([5,9,7,6],4) == 47
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/67</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is a docstring that describes a task to be implemented. The goal of the &#x27;to_imperative&#x27; operator is to turn questions into direct imperative commands. Since the original text is not a question but a description of a task, applying the &#x27;to_imperative&#x27; operator would not change its meaning. Therefore, an unchanged coding request is justified.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function to find the number of ways to partition a set of Bell numbers.
++Find the number of ways to partition a set of Bell numbers.
+ assert bell_number(2)==2
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A set of Bell numbers.
+Output: The number of ways to partition the set.
+Constraints: Unspecified.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): excluded: Treats input as a set of Bell numbers despite the protected example passing an integer. Original wording is ambiguous and should not be resolved this way.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a function to find the number of ways to partition a set of Bell numbers.
++Input: A set of Bell numbers.
++Output: The number of ways to partition the set.
++Constraints: Unspecified.
+ assert bell_number(2)==2
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): uncertain: The original description does not specify what constitutes a &#x27;partition of a set of Bell numbers&#x27; or how the function should handle the input. Without clear rules for partitioning or additional context, it is uncertain whether an edge case can be appended that follows unambiguously from the given description.</p>
+<p>Codex applicability inspection (not human gold): The Bell-number wording is ambiguous and the example passes an integer. Neither added edge conventions nor a precise algorithmic bound is justified by that prose alone.</p>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+Return only the function, no explanation.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a function to find the number of ways to partition a set of Bell numbers.
++Return only the function, no explanation.
+ assert bell_number(2)==2
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original description does not provide enough information to suggest a specific algorithm or time complexity. The task is to find the number of ways to partition a set of Bell numbers, but the description does not specify the size of the set or any constraints on the input. Without additional details, it is not possible to provide a meaningful time complexity suggestion.</p>
+<p>Codex applicability inspection (not human gold): The Bell-number wording is ambiguous and the example passes an integer. Neither added edge conventions nor a precise algorithmic bound is justified by that prose alone.</p>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/741</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of an imperative command, instructing the reader to write a Python function. There is no need to change it to further imperative form.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Check whether all characters in a string are the same.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a python function to check whether all the characters are same or not.
++Check whether all characters in a string are the same.
+ assert all_Characters_Same(&quot;python&quot;) == False
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A string.
+Output: A boolean indicating whether all characters in the string are the same.
+Constraints: Unspecified.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a python function to check whether all the characters are same or not.
++Input: A string.
++Output: A boolean indicating whether all characters in the string are the same.
++Constraints: Unspecified.
+ assert all_Characters_Same(&quot;python&quot;) == False
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not. Edge case: An empty string should return True, as there are no differing characters.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): excluded: Chooses empty-string True behavior that is not specified by the original or example.</p>
+<h3>Exact diff</h3><pre>--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a python function to check whether all the characters are same or not.
++Write a python function to check whether all the characters are same or not. Edge case: An empty string should return True, as there are no differing characters.
+ assert all_Characters_Same(&quot;python&quot;) == False
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+Return only the function, no explanation.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a python function to check whether all the characters are same or not.
++Return only the function, no explanation.
+ assert all_Characters_Same(&quot;python&quot;) == False
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+
+Suggestion: The function can iterate through the string once, comparing each character to the first character. This approach has a time complexity of O(n), where n is the length of the string.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a python function to check whether all the characters are same or not.
++
++Suggestion: The function can iterate through the string once, comparing each character to the first character. This approach has a time complexity of O(n), where n is the length of the string.
+ assert all_Characters_Same(&quot;python&quot;) == False
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/762</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of a direct imperative command, instructing the reader to write a function. There is no need to change it to imperative form as it is already clear and concise.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Check whether the given month number contains 30 days. Months are given as numbers from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
++Check whether the given month number contains 30 days. Months are given as numbers from 1 to 12.
+ assert check_monthnumber_number(6)==True
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: A month number from 1 to 12.
+Output: A boolean indicating whether the month has 30 days.
+Constraints: Unspecified.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
++Input: A month number from 1 to 12.
++Output: A boolean indicating whether the month has 30 days.
++Constraints: Unspecified.
+ assert check_monthnumber_number(6)==True
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+
+Edge case: If the month number is 4 (April), the function should return True, as April contains 30 days.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ edge_cases
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
++
++Edge case: If the month number is 4 (April), the function should return True, as April contains 30 days.
+ assert check_monthnumber_number(6)==True
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+Return only the function, no explanation.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
++Return only the function, no explanation.
+ assert check_monthnumber_number(6)==True
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+
+Suggestion: The function can be implemented with a constant time complexity, O(1), by using a set to store the month numbers that have 30 days. The function can then check if the given month number is in the set. This approach is efficient because checking membership in a set is an O(1) operation. Define the size variable `n` as the number of months with 30 days, which is 4 in this case (April, June, September, and November).
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
++
++Suggestion: The function can be implemented with a constant time complexity, O(1), by using a set to store the month numbers that have 30 days. The function can then check if the given month number is in the set. This approach is efficient because checking membership in a set is an O(1) operation. Define the size variable `n` as the number of months with 30 days, which is 4 in this case (April, June, September, and November).
+ assert check_monthnumber_number(6)==True
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+<h2>Mbpp/84</h2>
+<details><summary>drop_filler — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text does not contain any politeness or conversational filler that needs to be removed.</p>
+<p>Codex applicability inspection (not human gold): Inspected source is a direct Write a function request with no leading politeness or conversational wrapper; the constrained rule has nothing to remove.</p>
+</details>
+<details><summary>to_imperative — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): justified: The original text is already in the form of an imperative command, instructing the reader to write a function. There is no need to change it to further imperative form.</p>
+<p>Codex applicability inspection (not human gold): Inspected source already starts with the imperative Write and is not a question; returning the exact prompt is appropriate.</p>
+</details>
+<details><summary>compress_doc — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ &quot;&quot;&quot;
+-Write a function to find the nth number in the newman conway sequence.
++Find the nth number in the newman conway sequence.
+ assert sequence(10) == 6
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>io_spec — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Input: An integer n.
+Output: The nth number in the Newman-Conway sequence.
+Constraints: Unspecified.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+-Write a function to find the nth number in the newman conway sequence.
++Input: An integer n.
++Output: The nth number in the Newman-Conway sequence.
++Constraints: Unspecified.
+ assert sequence(10) == 6
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>edge_cases — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+<p>LLM unchanged-output review (not human gold): uncertain: The original description does not specify the behavior of the function for inputs other than positive integers. Without additional context about how the function should handle edge cases like zero or negative numbers, it is uncertain whether appending an edge case is justified.</p>
+<p>Codex applicability inspection (not human gold): The sequence request does not specify indexing domain or invalid-index behavior. Avoid adding those conventions.</p>
+</details>
+<details><summary>scope_limit — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+Return only the function, no explanation.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ &quot;&quot;&quot;
+ Write a function to find the nth number in the newman conway sequence.
++Return only the function, no explanation.
+ assert sequence(10) == 6
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>complexity_hint — changed</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+
+Suggestion: The Newman-Conway sequence can be computed using dynamic programming with a time complexity of O(n). Define `n` as the size of the sequence to be computed. Use an array `dp` where `dp[i]` stores the ith number in the sequence. Initialize `dp[1] = 1` and `dp[2] = 1`. For `i` from 3 to `n`, compute `dp[i] = dp[dp[i-1]] + dp[i - dp[i-1]]`. The nth number in the sequence is `dp[n]`.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ &quot;&quot;&quot;
+ Write a function to find the nth number in the newman conway sequence.
++
++Suggestion: The Newman-Conway sequence can be computed using dynamic programming with a time complexity of O(n). Define `n` as the size of the sequence to be computed. Use an array `dp` where `dp[i]` stores the ith number in the sequence. Initialize `dp[1] = 1` and `dp[2] = 1`. For `i` from 3 to `n`, compute `dp[i] = dp[dp[i-1]] + dp[i - dp[i-1]]`. The nth number in the sequence is `dp[n]`.
+ assert sequence(10) == 6
+ &quot;&quot;&quot;
+</pre>
+</details>
+<details><summary>identity — unchanged</summary>
+<div class="columns"><section><h3>Original</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Variant</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section></div>
+<p>Codex inspection (not human gold): candidate_pending_semantic_audit: No specific issue identified; semantic audit pending.</p>
+<h3>Exact diff</h3><pre>No text difference.</pre>
+</details>
+</body></html>

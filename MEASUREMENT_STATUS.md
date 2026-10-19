@@ -1,0 +1,112 @@
+# Alignment and measurement status
+
+Defaults now use Greg's harness model name, qwen2.5-coder:14b, for rewriting,
+judging, prompt counting, and code generation. Historical Llama and cl100k_base
+outputs remain historical; changing defaults does not rerun them or validate
+Qwen rewriting/judging. Exact alignment also requires checking Greg's model
+digest, output budget, dataset hash, system instruction, and run settings.
+
+## Evidence required before reporting completion
+
+- Full operator run: 20 original MBPP+ tasks, each independently processed by
+  eight operators, producing 160 records with errors explicitly accounted for.
+- Comparison artifact: original and rewritten text, exact diffs, and per-operator
+  changed/unchanged/error counts. Identity is expected to remain unchanged.
+- Live generation measurement: actual Qwen completions for both sides, provider
+  input/output counts, model digest and settings, plus saved generated code.
+- Correctness: separate EvalPlus execution; a completed generation is not proof
+  that the generated code is correct.
+- Total pipeline savings: include rewrite and judge usage as well as generation.
+  compare_usage.py measures generation only and must not be reported as total
+  pipeline savings.
+- Judge accuracy: definite human labels and comparison against predictions.
+
+## Current evidence
+
+The earlier committed variants contain 80 records from four operators, with
+cl100k_base prompt-text estimates. They contain no measured Qwen completions.
+The previous Llama judge smoke runs do not establish Qwen judge accuracy.
+Stage 1 completed on 2026-10-15. Qwen was downloaded (approximately 9 GB),
+and the exact digest and Q4_K_M quantization match Greg's current committed
+configuration. Ollama version is 0.40.3. A real availability check completed
+with 44 input and 91 output tokens (135 total), done_reason=stop. The raw request,
+response, model metadata and counts are in data/stage1_model_verification.json.
+This was one simple generation, not an original-versus-rewrite comparison.
+Stage 2 subsequently completed on 2026-10-15: 160 outcomes, 79 live rewrite
+calls, 51 separate unchanged-output reviews, exact diffs, and screened exports.
+See STAGE2_REPORT.md. Stage 3 has since completed its Qwen judge execution smoke test and paired
+generation collection; see STAGE3_REPORT.md. Judge accuracy and code correctness
+remain unvalidated. Stage 4 has since delivered the local GUI; see STAGE4_REPORT.md. Stage 5 has completed the verified draft-PR and meeting handoff; see STAGE5_REPORT.md.
+
+## Current reproduction commands
+
+The completed Stage 3 collection uses the screened eight-operator dataset and
+exact-text measurement reuse:
+
+    python3 stage3_generation.py
+    python3 stage3_report.py
+
+The collector resumes existing records without repeating saved calls. The
+report refuses incomplete generation coverage. See STAGE3_REPRODUCE.md for the
+fixed design and STAGE3_REPORT.md for actual results.
+
+The older compare_usage.py remains an independent-pair utility for separate
+experiments. Its default budget is 1024, matching Greg's saved configurations;
+it is not the collector used for the completed Stage 3 dataset.
+
+## Stage 1 verification
+
+Fetched origin on 2026-10-15; origin/main remains
+97bd78b6d875999410fbd5d8bb01efd67e028b89. Read pilot_config.json and
+confirmatory_config.json from that remote commit. Historical 20 task IDs match
+data/sample_manifest.json; dataset hash is ee43ecabebf20deef4bb776a405ac5b1.
+49 automated tests passed; git diff --check passed. No protected harness files
+were modified. No commit, push, merge or PR change was made.
+
+The 23.682-second live request includes cold model load; it is not a benchmark
+latency result. Greg's Ollama runtime version/hardware and effective unspecified
+runtime options are not confirmed; no claim of matching those is made.
+
+## Stage 2 measured usage
+
+Final v3 rewrite calls: 26,510 input and 2,688 output tokens (79 calls).
+Unchanged-output applicability reviews: 8,744 input and 2,664 output tokens
+(51 calls). Total for these final-stage calls: 40,606 tokens. This excludes
+the earlier diagnostic trial, the three-call v3 pilot, and an interrupted
+trial request without returned counts. It is not total pipeline usage or a
+savings result. No new code-generation comparisons occurred in Stage 2.
+
+## Stage 3 live measurements (2026-10-15)
+
+93 actual generations completed normally, covering 20 original prompts and 73
+changed texts. Actual usage: 7,426 input + 10,039 output = 17,465 tokens.
+All 144 candidate pairs have valid measurements; 71 unchanged pairs explicitly
+reuse their original's completion. Across 73 changed-text paired comparisons,
+generation totals were 13,598 original versus 13,661 rewritten (+63, +0.46%).
+These paired totals reference some originals repeatedly and are not actual
+experiment cost. No overall generation reduction or pipeline savings is claimed.
+The judge execution smoke test used five real calls and two shortcuts, with no
+errors; provider usage was 2,082 input + 301 output. Definite gold accuracy
+remains unmeasured, and no generated code was executed. All 64 automated tests
+pass. At that checkpoint, Stage 4 and Stage 5 had not started. Stage 4 is now complete; Stage 5 is now complete.
+
+## Stage 4 local GUI (2026-10-15)
+
+The benchmark GUI reads saved Stage 2/3 results without rerunning models. Its
+custom-prompt smoke test made one new Qwen rewrite call: 289 input + 8 output
+tokens, separate from benchmarks and generation usage. Rule output used no
+model call. Browser and persistence checks passed; 69 automated tests pass.
+See GUI_GUIDE.md and STAGE4_REPORT.md. No correctness, judge-accuracy or total
+pipeline-savings result was added. Stage 5 has since completed the PR/meeting handoff.
+
+## Stage 5 handoff (2026-10-15)
+
+Verified and pushed content commit f7fcb91 to origin/max_work. Draft PR #1 now
+describes the real measured work and limitations and was reported mergeable
+with no GitHub CI checks configured/reported. All 69 tests, offline evidence
+verification and JavaScript checks also passed from a clean Git archive.
+MEETING_BRIEF.md is prepared but was not sent. The real GUI smoke evidence is
+shared under data/stage4_gui_smoke_run.json; local personal review state remains
+ignored. No protected harness files or historical labels were changed, no push
+to main or merge occurred, and .DS_Store remains uncommitted. This completes
+the Week 1 rework handoff, not research validation or later weekly tasks.

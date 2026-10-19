@@ -1,0 +1,1139 @@
+# Mbpp/126 drop_filler
+UNCHANGED
+
+# Mbpp/126 to_imperative
+UNCHANGED
+
+# Mbpp/126 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a python function to find the sum of common divisors of two given numbers.
++Find the sum of common divisors of two given numbers.
+ assert sum(10,15) == 6
+ """
+
+# Mbpp/126 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a python function to find the sum of common divisors of two given numbers.
++Input: Two numbers.
++Output: Their sum of common divisors.
++Constraints: Unspecified.
+ assert sum(10,15) == 6
+ """
+
+# Mbpp/126 edge_cases
+UNCHANGED
+
+# Mbpp/126 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a python function to find the sum of common divisors of two given numbers.
++Return only the function, no explanation.
+ assert sum(10,15) == 6
+ """
+
+# Mbpp/126 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a python function to find the sum of common divisors of two given numbers.
++
++Suggestion: Define `n` as the smaller of the two given numbers. The time complexity of finding all divisors of `n` is O(√n), as we only need to check up to the square root of `n`. For each divisor found, check if it divides the other number. This approach is achievable with a time complexity of O(√n).
+ assert sum(10,15) == 6
+ """
+
+# Mbpp/126 identity
+UNCHANGED
+
+# Mbpp/172 drop_filler
+UNCHANGED
+
+# Mbpp/172 to_imperative
+UNCHANGED
+
+# Mbpp/172 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a function to count the number of occurence of the string 'std' in a given string.
++Count the number of occurrences of the string 'std' in a given string.
+ assert count_occurance("letstdlenstdporstd") == 3
+ """
+
+# Mbpp/172 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a function to count the number of occurence of the string 'std' in a given string.
++Input: A string.
++Output: The count of occurrences of the substring 'std'.
++Constraints: Unspecified.
+ assert count_occurance("letstdlenstdporstd") == 3
+ """
+
+# Mbpp/172 edge_cases
+ERROR: ValueError: additive operator did not retain the original description verbatim
+# Mbpp/172 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a function to count the number of occurence of the string 'std' in a given string.
++Return only the function, no explanation.
+ assert count_occurance("letstdlenstdporstd") == 3
+ """
+
+# Mbpp/172 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,5 @@
+ """
+ Write a function to count the number of occurence of the string 'std' in a given string.
++Optional algorithmic suggestion (not a required bound): O(n) time, where n is the input string length.
+ assert count_occurance("letstdlenstdporstd") == 3
+ """
+
+# Mbpp/172 identity
+UNCHANGED
+
+# Mbpp/250 drop_filler
+UNCHANGED
+
+# Mbpp/250 to_imperative
+UNCHANGED
+
+# Mbpp/250 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
++Count the occurrences of an element in a tuple.
+ assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+ """
+
+# Mbpp/250 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
++Input: A tuple and an element.
++Output: The count of the element in the tuple.
++Constraints: Unspecified.
+ assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+ """
+
+# Mbpp/250 edge_cases
+ERROR: ValueError: additive operator did not retain the original description verbatim
+# Mbpp/250 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
++Return only the function, no explanation.
+ assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+ """
+
+# Mbpp/250 complexity_hint
+ERROR: ValueError: additive operator did not retain the original description verbatim
+# Mbpp/250 identity
+UNCHANGED
+
+# Mbpp/299 drop_filler
+UNCHANGED
+
+# Mbpp/299 to_imperative
+UNCHANGED
+
+# Mbpp/299 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a function to calculate the maximum aggregate from the list of tuples.
++Calculate the maximum aggregate from the list of tuples.
+ assert max_aggregate([('Juan Whelan',90),('Sabah Colley',88),('Peter Nichols',7),('Juan Whelan',122),('Sabah Colley',84)])==('Juan Whelan', 212)
+ """
+
+# Mbpp/299 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a function to calculate the maximum aggregate from the list of tuples.
++Input: A list of tuples.
++Output: The maximum aggregate value.
++Constraints: Unspecified.
+ assert max_aggregate([('Juan Whelan',90),('Sabah Colley',88),('Peter Nichols',7),('Juan Whelan',122),('Sabah Colley',84)])==('Juan Whelan', 212)
+ """
+
+# Mbpp/299 edge_cases
+UNCHANGED
+
+# Mbpp/299 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a function to calculate the maximum aggregate from the list of tuples.
++Return only the function, no explanation.
+ assert max_aggregate([('Juan Whelan',90),('Sabah Colley',88),('Peter Nichols',7),('Juan Whelan',122),('Sabah Colley',84)])==('Juan Whelan', 212)
+ """
+
+# Mbpp/299 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a function to calculate the maximum aggregate from the list of tuples.
++
++Suggestion: Define `n` as the number of tuples in the list. If each tuple has a fixed number of elements, say `k`, the time complexity of iterating through the list and calculating the aggregate for each tuple is O(n * k). If the number of elements per tuple varies, and we assume the sum of the lengths of all tuples is `m`, the time complexity is O(m).
+ assert max_aggregate([('Juan Whelan',90),('Sabah Colley',88),('Peter Nichols',7),('Juan Whelan',122),('Sabah Colley',84)])==('Juan Whelan', 212)
+ """
+
+# Mbpp/299 identity
+UNCHANGED
+
+# Mbpp/395 drop_filler
+UNCHANGED
+
+# Mbpp/395 to_imperative
+UNCHANGED
+
+# Mbpp/395 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a python function to find the first non-repeated character in a given string.
++Find the first non-repeated character in a given string.
+ assert first_non_repeating_character("abcabc") == None
+ """
+
+# Mbpp/395 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a python function to find the first non-repeated character in a given string.
++Input: A string.
++Output: The first non-repeated character in the string.
++Constraints: Unspecified.
+ assert first_non_repeating_character("abcabc") == None
+ """
+
+# Mbpp/395 edge_cases
+--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ """
+-Write a python function to find the first non-repeated character in a given string.
++Write a python function to find the first non-repeated character in a given string. Edge case: If the string is empty, return None.
+ assert first_non_repeating_character("abcabc") == None
+ """
+
+# Mbpp/395 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a python function to find the first non-repeated character in a given string.
++Return only the function, no explanation.
+ assert first_non_repeating_character("abcabc") == None
+ """
+
+# Mbpp/395 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a python function to find the first non-repeated character in a given string.
++
++Suggestion: Use a dictionary to count occurrences of each character. First pass through the string to populate the dictionary with character counts. Second pass to find the first character with a count of one. This approach has a time complexity of O(n), where n is the length of the string.
+ assert first_non_repeating_character("abcabc") == None
+ """
+
+# Mbpp/395 identity
+UNCHANGED
+
+# Mbpp/404 drop_filler
+UNCHANGED
+
+# Mbpp/404 to_imperative
+UNCHANGED
+
+# Mbpp/404 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a python function to find the minimum of two numbers.
++Find the minimum of two numbers.
+ assert minimum(1,2) == 1
+ """
+
+# Mbpp/404 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a python function to find the minimum of two numbers.
++Input: Two numbers.
++Output: Their minimum.
++Constraints: Unspecified.
+ assert minimum(1,2) == 1
+ """
+
+# Mbpp/404 edge_cases
+UNCHANGED
+
+# Mbpp/404 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a python function to find the minimum of two numbers.
++Return only the function, no explanation.
+ assert minimum(1,2) == 1
+ """
+
+# Mbpp/404 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a python function to find the minimum of two numbers.
++
++Suggestion: The time complexity of finding the minimum of two numbers is O(1), as it involves a simple comparison operation.
+ assert minimum(1,2) == 1
+ """
+
+# Mbpp/404 identity
+UNCHANGED
+
+# Mbpp/421 drop_filler
+UNCHANGED
+
+# Mbpp/421 to_imperative
+UNCHANGED
+
+# Mbpp/421 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a function to concatenate each element of tuple by the delimiter.
++Concatenate each element of a tuple using a specified delimiter.
+ assert concatenate_tuple(("ID", "is", 4, "UTS") ) == 'ID-is-4-UTS'
+ """
+
+# Mbpp/421 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a function to concatenate each element of tuple by the delimiter.
++Input: A tuple and a delimiter.
++Output: A concatenated string.
++Constraints: Unspecified.
+ assert concatenate_tuple(("ID", "is", 4, "UTS") ) == 'ID-is-4-UTS'
+ """
+
+# Mbpp/421 edge_cases
+--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ """
+-Write a function to concatenate each element of tuple by the delimiter.
++Write a function to concatenate each element of tuple by the delimiter. Edge case: If the tuple is empty, the function should return an empty string.
+ assert concatenate_tuple(("ID", "is", 4, "UTS") ) == 'ID-is-4-UTS'
+ """
+
+# Mbpp/421 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a function to concatenate each element of tuple by the delimiter.
++Return only the function, no explanation.
+ assert concatenate_tuple(("ID", "is", 4, "UTS") ) == 'ID-is-4-UTS'
+ """
+
+# Mbpp/421 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a function to concatenate each element of tuple by the delimiter.
++
++Suggestion: The function can iterate over each element in the tuple and concatenate it with the delimiter. The time complexity of this approach is O(n), where n is the number of elements in the tuple.
+ assert concatenate_tuple(("ID", "is", 4, "UTS") ) == 'ID-is-4-UTS'
+ """
+
+# Mbpp/421 identity
+UNCHANGED
+
+# Mbpp/435 drop_filler
+UNCHANGED
+
+# Mbpp/435 to_imperative
+UNCHANGED
+
+# Mbpp/435 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a python function to find the last digit of a given number.
++Find the last digit of a given number.
+ assert last_Digit(123) == 3
+ """
+
+# Mbpp/435 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a python function to find the last digit of a given number.
++Input: A number.
++Output: The last digit of the number.
++Constraints: Unspecified.
+ assert last_Digit(123) == 3
+ """
+
+# Mbpp/435 edge_cases
+--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ """
+-Write a python function to find the last digit of a given number.
++Write a python function to find the last digit of a given number. Edge case: If the given number is 0, the last digit should be 0.
+ assert last_Digit(123) == 3
+ """
+
+# Mbpp/435 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a python function to find the last digit of a given number.
++Return only the function, no explanation.
+ assert last_Digit(123) == 3
+ """
+
+# Mbpp/435 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a python function to find the last digit of a given number.
++
++Suggestion: The last digit of a number can be found using the modulus operator. The time complexity of this operation is O(1) since it involves a single modulus operation. Define the size variable as n, where n is the number of digits in the given number.
+ assert last_Digit(123) == 3
+ """
+
+# Mbpp/435 identity
+UNCHANGED
+
+# Mbpp/474 drop_filler
+UNCHANGED
+
+# Mbpp/474 to_imperative
+UNCHANGED
+
+# Mbpp/474 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a function to replace characters in a string.
++Replace characters in a string.
+ assert replace_char("polygon",'y','l')==("pollgon")
+ """
+
+# Mbpp/474 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a function to replace characters in a string.
++Input: A string and a character to replace.
++Output: The string with the character replaced.
++Constraints: Unspecified.
+ assert replace_char("polygon",'y','l')==("pollgon")
+ """
+
+# Mbpp/474 edge_cases
+UNCHANGED
+
+# Mbpp/474 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a function to replace characters in a string.
++Return only the function, no explanation.
+ assert replace_char("polygon",'y','l')==("pollgon")
+ """
+
+# Mbpp/474 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a function to replace characters in a string.
++
++Suggestion: The function can iterate through the string once, replacing each character as needed. This approach has a time complexity of O(n), where n is the length of the string.
+ assert replace_char("polygon",'y','l')==("pollgon")
+ """
+
+# Mbpp/474 identity
+UNCHANGED
+
+# Mbpp/562 drop_filler
+UNCHANGED
+
+# Mbpp/562 to_imperative
+UNCHANGED
+
+# Mbpp/562 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a python function to find the length of the longest sublists.
++Find the length of the longest sublists.
+ assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+ """
+
+# Mbpp/562 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a python function to find the length of the longest sublists.
++Input: A list of lists.
++Output: The length of the longest sublist.
++Constraints: Unspecified.
+ assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+ """
+
+# Mbpp/562 edge_cases
+UNCHANGED
+
+# Mbpp/562 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a python function to find the length of the longest sublists.
++Return only the function, no explanation.
+ assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+ """
+
+# Mbpp/562 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a python function to find the length of the longest sublists.
++
++Suggestion: Define `n` as the number of sublists in the input list. The function can iterate through each sublist, calculate its length, and keep track of the maximum length encountered. This approach has a time complexity of O(n), where n is the number of sublists.
+ assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+ """
+
+# Mbpp/562 identity
+UNCHANGED
+
+# Mbpp/573 drop_filler
+UNCHANGED
+
+# Mbpp/573 to_imperative
+UNCHANGED
+
+# Mbpp/573 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a python function to calculate the product of the unique numbers in a given list.
++Calculate the product of the unique numbers in a given list.
+ assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+ """
+
+# Mbpp/573 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a python function to calculate the product of the unique numbers in a given list.
++Input: A list of numbers.
++Output: The product of the unique numbers in the list.
++Constraints: Unspecified.
+ assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+ """
+
+# Mbpp/573 edge_cases
+--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ """
+-Write a python function to calculate the product of the unique numbers in a given list.
++Write a python function to calculate the product of the unique numbers in a given list. Edge case: If the list contains only one unique number, the product should be that number.
+ assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+ """
+
+# Mbpp/573 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a python function to calculate the product of the unique numbers in a given list.
++Return only the function, no explanation.
+ assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+ """
+
+# Mbpp/573 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a python function to calculate the product of the unique numbers in a given list.
++
++Suggestion: Use a set to store unique numbers, which allows for average O(1) time complexity for insertions and lookups. The overall time complexity of this approach is O(n), where n is the number of elements in the list.
+ assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+ """
+
+# Mbpp/573 identity
+UNCHANGED
+
+# Mbpp/583 drop_filler
+UNCHANGED
+
+# Mbpp/583 to_imperative
+UNCHANGED
+
+# Mbpp/583 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a function which returns nth catalan number.
++Return the nth Catalan number.
+ assert catalan_number(10)==16796
+ """
+
+# Mbpp/583 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a function which returns nth catalan number.
++Input: An integer n.
++Output: The nth Catalan number.
++Constraints: Unspecified.
+ assert catalan_number(10)==16796
+ """
+
+# Mbpp/583 edge_cases
+UNCHANGED
+
+# Mbpp/583 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a function which returns nth catalan number.
++Return only the function, no explanation.
+ assert catalan_number(10)==16796
+ """
+
+# Mbpp/583 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a function which returns nth catalan number.
++
++Suggestion: The nth Catalan number can be computed using dynamic programming with a time complexity of O(n^2). Define `n` as the size variable representing the index of the Catalan number to compute.
+ assert catalan_number(10)==16796
+ """
+
+# Mbpp/583 identity
+UNCHANGED
+
+# Mbpp/614 drop_filler
+UNCHANGED
+
+# Mbpp/614 to_imperative
+UNCHANGED
+
+# Mbpp/614 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a function to find the cumulative sum of all the values that are present in the given tuple list.
++Find the cumulative sum of all the values in the given tuple list.
+ assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+ """
+
+# Mbpp/614 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a function to find the cumulative sum of all the values that are present in the given tuple list.
++Input: A tuple list.
++Output: The cumulative sum of all values in the tuple list.
++Constraints: Unspecified.
+ assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+ """
+
+# Mbpp/614 edge_cases
+UNCHANGED
+
+# Mbpp/614 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a function to find the cumulative sum of all the values that are present in the given tuple list.
++Return only the function, no explanation.
+ assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+ """
+
+# Mbpp/614 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a function to find the cumulative sum of all the values that are present in the given tuple list.
++
++Suggestion: Define `n` as the number of tuples in the list. The achievable time complexity for this task is O(n), where each tuple is processed once to sum its values.
+ assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+ """
+
+# Mbpp/614 identity
+UNCHANGED
+
+# Mbpp/619 drop_filler
+UNCHANGED
+
+# Mbpp/619 to_imperative
+UNCHANGED
+
+# Mbpp/619 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a function to move all the numbers to the end of the given string.
++Move all the numbers to the end of the given string.
+ assert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+ """
+
+# Mbpp/619 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a function to move all the numbers to the end of the given string.
++Input: A string containing numbers and non-numeric characters.
++Output: The string with all numbers moved to the end, preserving their order.
++Constraints: Unspecified.
+ assert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+ """
+
+# Mbpp/619 edge_cases
+--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ """
+-Write a function to move all the numbers to the end of the given string.
++Write a function to move all the numbers to the end of the given string. Edge case: If the string contains no numbers, the function should return the original string unchanged.
+ assert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+ """
+
+# Mbpp/619 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a function to move all the numbers to the end of the given string.
++Return only the function, no explanation.
+ assert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+ """
+
+# Mbpp/619 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,8 @@
+ """
+ Write a function to move all the numbers to the end of the given string.
++
++Suggestion: 
++- Define `n` as the length of the input string.
++- Traverse the string once to separate characters and numbers, achieving a time complexity of O(n).
+ assert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+ """
+
+# Mbpp/619 identity
+UNCHANGED
+
+# Mbpp/630 drop_filler
+UNCHANGED
+
+# Mbpp/630 to_imperative
+UNCHANGED
+
+# Mbpp/630 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a function to extract all the adjacent coordinates of the given coordinate tuple.
++Extract all the adjacent coordinates of the given coordinate tuple.
+ assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+ """
+
+# Mbpp/630 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a function to extract all the adjacent coordinates of the given coordinate tuple.
++Input: A coordinate tuple.
++Output: All adjacent coordinates.
++Constraints: Unspecified.
+ assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+ """
+
+# Mbpp/630 edge_cases
+--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ """
+-Write a function to extract all the adjacent coordinates of the given coordinate tuple.
++Write a function to extract all the adjacent coordinates of the given coordinate tuple. Edge case: If the input coordinate tuple is (0, 0), the adjacent coordinates should be (-1, 0), (1, 0), (0, -1), and (0, 1).
+ assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+ """
+
+# Mbpp/630 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a function to extract all the adjacent coordinates of the given coordinate tuple.
++Return only the function, no explanation.
+ assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+ """
+
+# Mbpp/630 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a function to extract all the adjacent coordinates of the given coordinate tuple.
++
++Suggestion: The function can iterate over the possible adjacent coordinates by adjusting each dimension of the input coordinate tuple by ±1. If the coordinate tuple has `n` dimensions, the time complexity of this approach is O(n), as it involves generating up to 2n adjacent coordinates (one for each dimension, either incremented or decremented).
+ assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+ """
+
+# Mbpp/630 identity
+UNCHANGED
+
+# Mbpp/633 drop_filler
+UNCHANGED
+
+# Mbpp/633 to_imperative
+UNCHANGED
+
+# Mbpp/633 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a python function to find the sum of xor of all pairs of numbers in the given list.
++Find the sum of XOR of all pairs of numbers in the given list.
+ assert pair_xor_Sum([5,9,7,6],4) == 47
+ """
+
+# Mbpp/633 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a python function to find the sum of xor of all pairs of numbers in the given list.
++Input: A list of numbers.
++Output: The sum of the XOR of all pairs of numbers in the list.
++Constraints: Unspecified.
+ assert pair_xor_Sum([5,9,7,6],4) == 47
+ """
+
+# Mbpp/633 edge_cases
+UNCHANGED
+
+# Mbpp/633 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a python function to find the sum of xor of all pairs of numbers in the given list.
++Return only the function, no explanation.
+ assert pair_xor_Sum([5,9,7,6],4) == 47
+ """
+
+# Mbpp/633 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,7 @@
+ """
+ Write a python function to find the sum of xor of all pairs of numbers in the given list.
++
++Suggestion: 
++Let \( n \) be the length of the list. A naive approach would involve iterating over all pairs, resulting in a time complexity of \( O(n^2) \). However, a more efficient approach can be achieved by leveraging bitwise operations. By iterating through each bit position and counting the number of 0s and 1s at that position across all numbers, we can compute the contribution of each bit to the overall XOR sum. This approach has a time complexity of \( O(n \cdot b) \), where \( b \) is the number of bits in the largest number, which is typically a constant for fixed-size integers.
+ assert pair_xor_Sum([5,9,7,6],4) == 47
+ """
+
+# Mbpp/633 identity
+UNCHANGED
+
+# Mbpp/67 drop_filler
+UNCHANGED
+
+# Mbpp/67 to_imperative
+UNCHANGED
+
+# Mbpp/67 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a function to find the number of ways to partition a set of Bell numbers.
++Find the number of ways to partition a set of Bell numbers.
+ assert bell_number(2)==2
+ """
+
+# Mbpp/67 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a function to find the number of ways to partition a set of Bell numbers.
++Input: A set of Bell numbers.
++Output: The number of ways to partition the set.
++Constraints: Unspecified.
+ assert bell_number(2)==2
+ """
+
+# Mbpp/67 edge_cases
+UNCHANGED
+
+# Mbpp/67 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a function to find the number of ways to partition a set of Bell numbers.
++Return only the function, no explanation.
+ assert bell_number(2)==2
+ """
+
+# Mbpp/67 complexity_hint
+UNCHANGED
+
+# Mbpp/67 identity
+UNCHANGED
+
+# Mbpp/741 drop_filler
+UNCHANGED
+
+# Mbpp/741 to_imperative
+UNCHANGED
+
+# Mbpp/741 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a python function to check whether all the characters are same or not.
++Check whether all characters in a string are the same.
+ assert all_Characters_Same("python") == False
+ """
+
+# Mbpp/741 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a python function to check whether all the characters are same or not.
++Input: A string.
++Output: A boolean indicating whether all characters in the string are the same.
++Constraints: Unspecified.
+ assert all_Characters_Same("python") == False
+ """
+
+# Mbpp/741 edge_cases
+--- original
++++ edge_cases
+@@ -1,4 +1,4 @@
+ """
+-Write a python function to check whether all the characters are same or not.
++Write a python function to check whether all the characters are same or not. Edge case: An empty string should return True, as there are no differing characters.
+ assert all_Characters_Same("python") == False
+ """
+
+# Mbpp/741 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a python function to check whether all the characters are same or not.
++Return only the function, no explanation.
+ assert all_Characters_Same("python") == False
+ """
+
+# Mbpp/741 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a python function to check whether all the characters are same or not.
++
++Suggestion: The function can iterate through the string once, comparing each character to the first character. This approach has a time complexity of O(n), where n is the length of the string.
+ assert all_Characters_Same("python") == False
+ """
+
+# Mbpp/741 identity
+UNCHANGED
+
+# Mbpp/762 drop_filler
+UNCHANGED
+
+# Mbpp/762 to_imperative
+UNCHANGED
+
+# Mbpp/762 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
++Check whether the given month number contains 30 days. Months are given as numbers from 1 to 12.
+ assert check_monthnumber_number(6)==True
+ """
+
+# Mbpp/762 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
++Input: A month number from 1 to 12.
++Output: A boolean indicating whether the month has 30 days.
++Constraints: Unspecified.
+ assert check_monthnumber_number(6)==True
+ """
+
+# Mbpp/762 edge_cases
+--- original
++++ edge_cases
+@@ -1,4 +1,6 @@
+ """
+ Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
++
++Edge case: If the month number is 4 (April), the function should return True, as April contains 30 days.
+ assert check_monthnumber_number(6)==True
+ """
+
+# Mbpp/762 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
++Return only the function, no explanation.
+ assert check_monthnumber_number(6)==True
+ """
+
+# Mbpp/762 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
++
++Suggestion: The function can be implemented with a constant time complexity, O(1), by using a set to store the month numbers that have 30 days. The function can then check if the given month number is in the set. This approach is efficient because checking membership in a set is an O(1) operation. Define the size variable `n` as the number of months with 30 days, which is 4 in this case (April, June, September, and November).
+ assert check_monthnumber_number(6)==True
+ """
+
+# Mbpp/762 identity
+UNCHANGED
+
+# Mbpp/84 drop_filler
+UNCHANGED
+
+# Mbpp/84 to_imperative
+UNCHANGED
+
+# Mbpp/84 compress_doc
+--- original
++++ compress_doc
+@@ -1,4 +1,4 @@
+ """
+-Write a function to find the nth number in the newman conway sequence.
++Find the nth number in the newman conway sequence.
+ assert sequence(10) == 6
+ """
+
+# Mbpp/84 io_spec
+--- original
++++ io_spec
+@@ -1,4 +1,6 @@
+ """
+-Write a function to find the nth number in the newman conway sequence.
++Input: An integer n.
++Output: The nth number in the Newman-Conway sequence.
++Constraints: Unspecified.
+ assert sequence(10) == 6
+ """
+
+# Mbpp/84 edge_cases
+UNCHANGED
+
+# Mbpp/84 scope_limit
+--- original
++++ scope_limit
+@@ -1,4 +1,5 @@
+ """
+ Write a function to find the nth number in the newman conway sequence.
++Return only the function, no explanation.
+ assert sequence(10) == 6
+ """
+
+# Mbpp/84 complexity_hint
+--- original
++++ complexity_hint
+@@ -1,4 +1,6 @@
+ """
+ Write a function to find the nth number in the newman conway sequence.
++
++Suggestion: The Newman-Conway sequence can be computed using dynamic programming with a time complexity of O(n). Define `n` as the size of the sequence to be computed. Use an array `dp` where `dp[i]` stores the ith number in the sequence. Initialize `dp[1] = 1` and `dp[2] = 1`. For `i` from 3 to `n`, compute `dp[i] = dp[dp[i-1]] + dp[i - dp[i-1]]`. The nth number in the sequence is `dp[n]`.
+ assert sequence(10) == 6
+ """
+
+# Mbpp/84 identity
+UNCHANGED

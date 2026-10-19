@@ -1,0 +1,514 @@
+{
+  "version": "stage3-comparison-v1",
+  "generation_version": "stage3-generation-v1",
+  "model": "qwen2.5-coder:14b",
+  "model_digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+  "generation_config": {
+    "temperature": 0,
+    "seed": 0,
+    "max_output_tokens": 1024,
+    "token_definition": "Ollama provider-reported prompt_eval_count and eval_count",
+    "system": "Return only complete Python code that satisfies the requested function and tests."
+  },
+  "unique_live_generation_calls": 93,
+  "planned_unique_calls": 93,
+  "complete_calls": 93,
+  "failed_calls": 0,
+  "truncated_calls": 0,
+  "usage_unreported_calls": 0,
+  "actual_experiment_usage": {
+    "input_tokens": 7426,
+    "output_tokens": 10039,
+    "total_tokens": 17465
+  },
+  "actual_experiment_usage_by_role": {
+    "original_texts": {
+      "calls": 20,
+      "input_tokens": 1391,
+      "output_tokens": 2413,
+      "total_tokens": 3804
+    },
+    "changed_rewrite_texts": {
+      "calls": 73,
+      "input_tokens": 6035,
+      "output_tokens": 7626,
+      "total_tokens": 13661
+    }
+  },
+  "all_candidate_pairs": {
+    "pairs": 144,
+    "complete_pairs": 144,
+    "excluded_pairs": 0,
+    "changed_text_pairs": 73,
+    "shared_identical_measurement_pairs": 71,
+    "comparison_weighted_usage": {
+      "original": {
+        "input_tokens": 9886,
+        "output_tokens": 17310,
+        "total_tokens": 27196
+      },
+      "rewritten": {
+        "input_tokens": 10893,
+        "output_tokens": 16366,
+        "total_tokens": 27259
+      }
+    },
+    "delta_rewritten_minus_original": {
+      "input_tokens": 1007,
+      "output_tokens": -944,
+      "total_tokens": 63
+    },
+    "total_generation_token_change_percent": 0.23165171348727753,
+    "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+  },
+  "changed_text_pairs": {
+    "pairs": 73,
+    "complete_pairs": 73,
+    "excluded_pairs": 0,
+    "changed_text_pairs": 73,
+    "shared_identical_measurement_pairs": 0,
+    "comparison_weighted_usage": {
+      "original": {
+        "input_tokens": 5028,
+        "output_tokens": 8570,
+        "total_tokens": 13598
+      },
+      "rewritten": {
+        "input_tokens": 6035,
+        "output_tokens": 7626,
+        "total_tokens": 13661
+      }
+    },
+    "delta_rewritten_minus_original": {
+      "input_tokens": 1007,
+      "output_tokens": -944,
+      "total_tokens": 63
+    },
+    "total_generation_token_change_percent": 0.46330342697455507,
+    "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+  },
+  "by_operator": {
+    "complexity_hint": {
+      "pairs": 14,
+      "complete_pairs": 14,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 13,
+      "shared_identical_measurement_pairs": 1,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 877,
+          "output_tokens": 1656,
+          "total_tokens": 2533
+        },
+        "rewritten": {
+          "input_tokens": 1658,
+          "output_tokens": 1943,
+          "total_tokens": 3601
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 781,
+        "output_tokens": 287,
+        "total_tokens": 1068
+      },
+      "total_generation_token_change_percent": 42.163442558231345,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "compress_doc": {
+      "pairs": 20,
+      "complete_pairs": 20,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 20,
+      "shared_identical_measurement_pairs": 0,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 1391,
+          "output_tokens": 2413,
+          "total_tokens": 3804
+        },
+        "rewritten": {
+          "input_tokens": 1289,
+          "output_tokens": 2285,
+          "total_tokens": 3574
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": -102,
+        "output_tokens": -128,
+        "total_tokens": -230
+      },
+      "total_generation_token_change_percent": -6.046267087276551,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "drop_filler": {
+      "pairs": 20,
+      "complete_pairs": 20,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 0,
+      "shared_identical_measurement_pairs": 20,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 1391,
+          "output_tokens": 2413,
+          "total_tokens": 3804
+        },
+        "rewritten": {
+          "input_tokens": 1391,
+          "output_tokens": 2413,
+          "total_tokens": 3804
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "total_generation_token_change_percent": 0.0,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "edge_cases": {
+      "pairs": 14,
+      "complete_pairs": 14,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 4,
+      "shared_identical_measurement_pairs": 10,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 934,
+          "output_tokens": 1737,
+          "total_tokens": 2671
+        },
+        "rewritten": {
+          "input_tokens": 1018,
+          "output_tokens": 1790,
+          "total_tokens": 2808
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 84,
+        "output_tokens": 53,
+        "total_tokens": 137
+      },
+      "total_generation_token_change_percent": 5.12916510670161,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "identity": {
+      "pairs": 20,
+      "complete_pairs": 20,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 0,
+      "shared_identical_measurement_pairs": 20,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 1391,
+          "output_tokens": 2413,
+          "total_tokens": 3804
+        },
+        "rewritten": {
+          "input_tokens": 1391,
+          "output_tokens": 2413,
+          "total_tokens": 3804
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "total_generation_token_change_percent": 0.0,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "io_spec": {
+      "pairs": 16,
+      "complete_pairs": 16,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 16,
+      "shared_identical_measurement_pairs": 0,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 1120,
+          "output_tokens": 1852,
+          "total_tokens": 2972
+        },
+        "rewritten": {
+          "input_tokens": 1204,
+          "output_tokens": 1544,
+          "total_tokens": 2748
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 84,
+        "output_tokens": -308,
+        "total_tokens": -224
+      },
+      "total_generation_token_change_percent": -7.537012113055182,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "scope_limit": {
+      "pairs": 20,
+      "complete_pairs": 20,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 20,
+      "shared_identical_measurement_pairs": 0,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 1391,
+          "output_tokens": 2413,
+          "total_tokens": 3804
+        },
+        "rewritten": {
+          "input_tokens": 1551,
+          "output_tokens": 1565,
+          "total_tokens": 3116
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 160,
+        "output_tokens": -848,
+        "total_tokens": -688
+      },
+      "total_generation_token_change_percent": -18.08622502628812,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "to_imperative": {
+      "pairs": 20,
+      "complete_pairs": 20,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 0,
+      "shared_identical_measurement_pairs": 20,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 1391,
+          "output_tokens": 2413,
+          "total_tokens": 3804
+        },
+        "rewritten": {
+          "input_tokens": 1391,
+          "output_tokens": 2413,
+          "total_tokens": 3804
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "total_generation_token_change_percent": 0.0,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    }
+  },
+  "by_operator_changed_text_only": {
+    "complexity_hint": {
+      "pairs": 13,
+      "complete_pairs": 13,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 13,
+      "shared_identical_measurement_pairs": 0,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 824,
+          "output_tokens": 1444,
+          "total_tokens": 2268
+        },
+        "rewritten": {
+          "input_tokens": 1605,
+          "output_tokens": 1731,
+          "total_tokens": 3336
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 781,
+        "output_tokens": 287,
+        "total_tokens": 1068
+      },
+      "total_generation_token_change_percent": 47.08994708994709,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "compress_doc": {
+      "pairs": 20,
+      "complete_pairs": 20,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 20,
+      "shared_identical_measurement_pairs": 0,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 1391,
+          "output_tokens": 2413,
+          "total_tokens": 3804
+        },
+        "rewritten": {
+          "input_tokens": 1289,
+          "output_tokens": 2285,
+          "total_tokens": 3574
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": -102,
+        "output_tokens": -128,
+        "total_tokens": -230
+      },
+      "total_generation_token_change_percent": -6.046267087276551,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "drop_filler": {
+      "pairs": 0,
+      "complete_pairs": 0,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 0,
+      "shared_identical_measurement_pairs": 0,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "rewritten": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "total_generation_token_change_percent": null,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "edge_cases": {
+      "pairs": 4,
+      "complete_pairs": 4,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 4,
+      "shared_identical_measurement_pairs": 0,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 302,
+          "output_tokens": 448,
+          "total_tokens": 750
+        },
+        "rewritten": {
+          "input_tokens": 386,
+          "output_tokens": 501,
+          "total_tokens": 887
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 84,
+        "output_tokens": 53,
+        "total_tokens": 137
+      },
+      "total_generation_token_change_percent": 18.266666666666666,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "identity": {
+      "pairs": 0,
+      "complete_pairs": 0,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 0,
+      "shared_identical_measurement_pairs": 0,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "rewritten": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "total_generation_token_change_percent": null,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "io_spec": {
+      "pairs": 16,
+      "complete_pairs": 16,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 16,
+      "shared_identical_measurement_pairs": 0,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 1120,
+          "output_tokens": 1852,
+          "total_tokens": 2972
+        },
+        "rewritten": {
+          "input_tokens": 1204,
+          "output_tokens": 1544,
+          "total_tokens": 2748
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 84,
+        "output_tokens": -308,
+        "total_tokens": -224
+      },
+      "total_generation_token_change_percent": -7.537012113055182,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "scope_limit": {
+      "pairs": 20,
+      "complete_pairs": 20,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 20,
+      "shared_identical_measurement_pairs": 0,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 1391,
+          "output_tokens": 2413,
+          "total_tokens": 3804
+        },
+        "rewritten": {
+          "input_tokens": 1551,
+          "output_tokens": 1565,
+          "total_tokens": 3116
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 160,
+        "output_tokens": -848,
+        "total_tokens": -688
+      },
+      "total_generation_token_change_percent": -18.08622502628812,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    },
+    "to_imperative": {
+      "pairs": 0,
+      "complete_pairs": 0,
+      "excluded_pairs": 0,
+      "changed_text_pairs": 0,
+      "shared_identical_measurement_pairs": 0,
+      "comparison_weighted_usage": {
+        "original": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "rewritten": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "delta_rewritten_minus_original": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "total_generation_token_change_percent": null,
+      "warning": "Baseline measurements may be referenced by multiple pairs; sums are comparison-weighted, not actual experiment usage. No correctness claim."
+    }
+  },
+  "measurement_reuse": "one live completion per exact prompt text; reused across matching task/operator pairs",
+  "correctness": "not evaluated",
+  "total_pipeline_savings": "not established",
+  "latency_note": "Individual timings include runtime/cache/load effects. They are not program execution times or a controlled speed comparison."
+}

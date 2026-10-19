@@ -6,7 +6,7 @@ promptops.call_ollama with a one-token output budget. They include the harness's
 system instruction and model template, not just the description. The optional --token-counting cl100k_base mode uses tiktoken to estimate
 prompt-text tokens only (no system instruction or model template). These are
 not Ollama/Llama token counts; this mode was authorized for the rule-only smoke run. Identical prompts share a count within this run. Counting
-requires a running Ollama server and an installed model (default: llama3.1).
+requires a running Ollama server and an installed model (default: qwen2.5-coder:14b).
 
 The JSONL includes the harness-required task_id, variant_id, operator, and prompt
 fields alongside research fields. prompt equals rewritten; failed operators use
@@ -146,7 +146,7 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--token-counting", choices=("ollama", "cl100k_base"), default="ollama",
                         help="provider counts (default) or explicitly selected prompt-text estimates")
     result.add_argument("--token-model", default=operators.MODEL,
-                        help="installed Ollama model for provider token counts (default: llama3.1)")
+                        help="installed Ollama model for provider token counts (default: qwen2.5-coder:14b)")
     return result
 
 

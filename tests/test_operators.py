@@ -79,7 +79,7 @@ class OperatorTests(unittest.TestCase):
     def test_llm_rewrites_only_target_prose_and_fallback(self):
         for name in ("compress_doc", "io_spec", "edge_cases", "complexity_hint"):
             original = HUMAN["HumanEval/10"]
-            with self.subTest(name=name), patch("operators._llm", return_value="Find the shortest palindrome beginning with the input string.") as call:
+            with self.subTest(name=name), patch("operators._llm", return_value=operators._split(original, "humaneval").text + "\nAdditional wording.") as call:
                 result = operators.OPERATORS[name].apply(original, "humaneval")
                 self.assertTrue(operators.check_signature_preserved(original, result, "humaneval"))
                 self.assertNotIn("def make_palindrome", call.call_args.args[1])
@@ -99,7 +99,7 @@ class OperatorTests(unittest.TestCase):
         import io
         def opener(request, timeout):
             payload = json.loads(request.data)
-            self.assertEqual(payload["model"], "llama3.1")
+            self.assertEqual(payload["model"], "qwen2.5-coder:14b")
             self.assertEqual(payload["options"]["temperature"], 0)
             self.assertEqual(payload["options"]["seed"], 0)
             self.assertIn(operators.TEMPLATE_VERSION, payload["prompt"])
@@ -120,3 +120,40 @@ class OperatorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ConservativeRuleTests(unittest.TestCase):
+    def test_filler_does_not_remove_task_literals_or_modal_requirements(self):
+        for text in ("Count the word 'please' in the input.",
+                     'Return a result if possible; otherwise return None.',
+                     'Replace maybe with perhaps in the string.'):
+            self.assertEqual(operators._drop_filler(text), text)
+
+    def test_capture_retains_actual_provider_usage(self):
+        import io
+        response = {'response': 'Find the sum of common divisors of two given numbers.',
+                    'prompt_eval_count': 99, 'eval_count': 12, 'done_reason': 'stop'}
+        with operators.capture_calls() as calls, patch('operators.urllib.request.urlopen', return_value=io.BytesIO(json.dumps(response).encode())):
+            operators.OPERATORS['compress_doc'].apply(MBPP['Mbpp/126'], 'mbpp')
+        self.assertEqual(calls[0]['response']['prompt_eval_count'], 99)
+        self.assertEqual(calls[0]['response']['eval_count'], 12)
+        self.assertIn(operators.TEMPLATE_VERSION, calls[0]['request']['prompt'])
+
+    def test_capture_keeps_failed_request_visible(self):
+        with operators.capture_calls() as calls, patch('operators.urllib.request.urlopen', side_effect=OSError('offline')):
+            with self.assertRaises(OSError):
+                operators.OPERATORS['compress_doc'].apply(MBPP['Mbpp/126'], 'mbpp')
+        self.assertIn('offline', calls[0]['error'])
+
+
+class EdgeConventionTests(unittest.TestCase):
+    def test_rejects_invented_empty_behavior(self):
+        original=MBPP['Mbpp/126']
+        prose=operators._split(original,'mbpp').text
+        with patch('operators._llm',return_value=prose+' Edge case: For empty input return None.'):
+            with self.assertRaisesRegex(ValueError,'unspecified'):
+                operators.OPERATORS['edge_cases'].apply(original,'mbpp')
+
+    def test_keeps_explicit_empty_requirement(self):
+        text='Return zero for empty input.'
+        operators.validate_additions('edge_cases',text,text+' An empty input returns zero.')
