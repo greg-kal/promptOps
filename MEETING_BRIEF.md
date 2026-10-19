@@ -36,9 +36,10 @@ that their code is correct or that the whole pipeline saves usage.”
 - **Judge:** seven Qwen execution-smoke cases, five real calls and two shortcuts,
   no response errors. The judge was not run on every candidate; accuracy remains
   unmeasured. Max's three historical uncertain labels are preserved.
-- **GUI:** task/operator selection, highlighted text differences, exact generated
-  code and token counts, explanations, saved manual reviews, exports, custom
-  exploratory rewrites, and built-in instructions.
+- **GUI:** a single 73-pair annotation queue with exact text differences, three
+  judgment choices, optional notes and collapsed code/token evidence. Greg and
+  Max select their names before reviewing; their annotations are saved and
+  exported separately.
 
 ## Actual generation findings
 
@@ -61,24 +62,17 @@ held-out or statistically established general result.
 
 ## A five-minute demonstration
 
-1. From the repository run `python3 review_gui.py`, then open
-   http://127.0.0.1:8765. Greg can do this after checking out `max_work`; reading
-   saved results needs no model download or extra Python packages.
-2. Select **Mbpp/126 → Compress description → Prompt changes** to show the exact
-   rewrite and unchanged assertion.
-3. Open **Code & tokens**: original 58 input + 131 output; rewrite 53 + 131.
-   This is five actual generation tokens fewer on this pair.
-4. Select **Original control → Code & tokens** to explain shared measurement reuse.
-5. Search **630**, select excluded edge-case/complexity results, reveal inspection
-   under **Checks & evidence**. The added four-axis-neighbor interpretation
-   conflicts with the protected nine-coordinate example. A structural pass is
-   not a semantic-equivalence proof.
-6. Open **Try a prompt**, use the small example and select filler/compression.
-   Explain that this makes new rewrites only; the displayed usage is rewrite-model
-   usage, not new code-generation usage. Saved demo evidence is also available in
-   `data/stage4_gui_smoke_run.json` without rerunning a model.
-7. Show **Your review** and **How to use**. Enter only actual human judgments;
-   automated opinions are kept separate and hidden by default for review.
+1. From `main`, run `python3 review_gui.py`, then open
+   http://127.0.0.1:8765. Reading saved results needs no model download or extra
+   Python packages.
+2. Choose **Greg** or **Max**. The queue and progress count switch to that
+   reviewer's independent annotation file.
+3. Compare the highlighted original and rewrite, choose **Equivalent**,
+   **Meaning changed** or **Uncertain**, add a note only when useful, then select
+   **Save and next**.
+4. Open **Evidence and generated code** after deciding to inspect the operator,
+   protected-content result, actual token counts and saved model outputs.
+5. Use **Export** to download only the selected reviewer's annotations.
 
 ## Questions to settle together
 
@@ -98,8 +92,7 @@ These are discussion points, not additional work started in this handoff.
 
 ## Where Greg can find the work
 
-Draft PR: https://github.com/greg-kal/promptOps/pull/1, head `max_work`, base `main`.
-Keep it a draft and let Greg decide when to merge.
+PR #1 (`max_work` into `main`) has been merged. Use `main` for the review session.
 
 - `GUI_GUIDE.md`: setup, usage, storage and sharing instructions.
 - `verify_week1.py`: one offline command to verify saved evidence without Ollama.
@@ -112,7 +105,7 @@ Keep it a draft and let Greg decide when to merge.
 - `data/stage3_qwen_usage_summary_v1.json`: coverage and measured usage summaries.
 - `data/week1_artifact_manifest.json`: artifact integrity hashes.
 
-Personal GUI review state in `runs/gui/` is local and ignored by Git. Export
-manual reviews deliberately. The GUI smoke run has a separate shareable copy in
-`data/`; historical full 20-pair Llama predictions under `runs/` remain local and
-are not part of the new Qwen evidence. Models themselves are not stored in Git.
+Personal GUI review state in `runs/gui/` is local and ignored by Git. Greg's and
+Max's reviews are stored in `reviews-greg.jsonl` and `reviews-max.jsonl`; export
+them deliberately. The old GUI smoke run remains in `data/` as historical
+evidence. Models themselves are not stored in Git.

@@ -205,13 +205,13 @@
     },
     {
       "path": "gui/app.js",
-      "sha256": "6fe223d1fb6ea3d54695f4a0b9ab93524c57d7bb00a049633d76383bb34c98e2",
-      "bytes": 22730
+      "sha256": "629e33d724b8129b001ff516e1db9cb075a12053c34eea05db46013b49c0a465",
+      "bytes": 10077
     },
     {
       "path": "gui/index.html",
-      "sha256": "6bcf73612893ac788a9c831e663bc4b6bea1eb55e95d7df0a8b63c7bb2c91c74",
-      "bytes": 10137
+      "sha256": "f2e7c0ac79973086219a79b7052a627c4444a42b8a0af1dd415c9aa57d6a6f8f",
+      "bytes": 1828
     },
     {
       "path": "gui/review-workspace.jpg",
@@ -220,8 +220,8 @@
     },
     {
       "path": "gui/style.css",
-      "sha256": "143b31aa6a73d6b7d925bc5ca140fb78a32d1f9ea7c6af371a9a3fab27199594",
-      "bytes": 11771
+      "sha256": "509d17f5c7e552d726ca3ac9e9ff8377af002e5db2b60be9bcb596fe87d17507",
+      "bytes": 7828
     },
     {
       "path": "judge.py",
@@ -245,8 +245,8 @@
     },
     {
       "path": "review_gui.py",
-      "sha256": "8629ba1d9fd5fe1f22e04c13491b35a12cabc82d6ee8eb8014a5234c6106512c",
-      "bytes": 13995
+      "sha256": "2cf0a630b607ec592a6c3f7af9ee3ffd3c647f4c7afa1aae7df6762809faa4af",
+      "bytes": 8968
     },
     {
       "path": "rewrite.py",
@@ -300,8 +300,8 @@
     },
     {
       "path": "tests/test_review_gui.py",
-      "sha256": "13ca1583c3d8e582097cd0c49419b047b15cbbaad0367ff339fa5a9a2c2c1cae",
-      "bytes": 3640
+      "sha256": "f06c34918965fc6657b2d5fef604eedbb70c59c0dffedaf8b7e31770678033d7",
+      "bytes": 2985
     },
     {
       "path": "tests/test_stage2_rewrites.py",
@@ -315,8 +315,8 @@
     },
     {
       "path": "verify_week1.py",
-      "sha256": "b9df3238d4b394629718e17d270ee5ac66adcb0fbfbe0e55aeaa64de115e68fa",
-      "bytes": 7526
+      "sha256": "3aac86cf7a80dbac860e2f6fc91534abafb2e6578a19d91c3abe6adaa0026591",
+      "bytes": 7240
     }
   ]
 }

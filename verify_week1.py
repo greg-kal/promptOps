@@ -72,9 +72,6 @@ def verify():
     smoke=rows('stage3_qwen_judge_smoke_v2.jsonl')
     require(len(smoke)==7 and sum(len(r['calls']) for r in smoke)==5 and all(not r['judge']['error'] for r in smoke),'Judge smoke mismatch')
     require([r['label'] for r in rows('judge_smoke_labels.jsonl')]==['uncertain']*3,'Historical human labels changed')
-    gui=json.loads((ROOT/'data/stage4_gui_smoke_run.json').read_text())
-    require(gui['status']=='complete' and len(gui['results'])==2,'GUI smoke incomplete')
-    require([(r['input_tokens'],r['output_tokens']) for r in gui['results']]==[(0,0),(289,8)],'GUI rewrite counts mismatch')
     integrity=ROOT/'data/week1_artifact_manifest.json'
     if integrity.exists():
         for item in json.loads(integrity.read_text())['files']:
