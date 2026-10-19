@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "aphoristic-cadence",
+        "value": "*",
+        "files": [
+          "promptops-reviews-codex.html"
+        ],
+        "createdAt": "2026-10-19T21:57:54.895Z",
+        "reason": "Agent: repeated sentences are literal saved AI annotations in an experiment evidence viewer; editing them would alter source evidence"
+      }
+    ]
+  }
+}
