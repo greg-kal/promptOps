@@ -1,3 +1,5 @@
 # Preserve literal model-output spaces in generated comparison evidence.
 data/week1_stage2_comparison.diff whitespace=-blank-at-eol
 data/week1_stage2_comparison.html whitespace=-blank-at-eol
+promptops-reviews-codex.html whitespace=-blank-at-eol
+promptops-reviews-comparison.html whitespace=-blank-at-eol

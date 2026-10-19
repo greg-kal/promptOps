@@ -168,3 +168,16 @@ promptops analyze \
 ```
 
 The analysis reports a paired 90% profile-likelihood interval for the pass-rate difference. Non-inferiority requires its lower bound to exceed `-0.10`; equivalence requires the entire interval to lie inside `[-0.10, 0.10]`. A nonsignificant McNemar test alone is not treated as evidence of equality.
+
+## Week 3 results
+
+The completed Qwen MBPP+ and HumanEval+ confirmatory records are preserved under
+`data/confirmatory/`. `WEEK3_REPORT.md` records the paired correctness and token
+results, the 73-pair human semantic audit, and the full judge calibration.
+
+The confirmatory `normalize_instruction_v1` variant met the predeclared
+correctness-equivalence criterion on both datasets. Total generation tokens
+increased 1.59% on MBPP+ and decreased 11.11% on HumanEval+, so the result does
+not establish universal token savings. The Qwen equivalence judge falsely
+accepted 15 of 16 human-changed pairs and must not be used as an automatic
+semantic filter.

@@ -1,0 +1,47 @@
+{
+  "method": "paired profile-likelihood risk-difference interval",
+  "alpha": 0.05,
+  "confidence_level": 0.9,
+  "margin": 0.1,
+  "tasks": 358,
+  "original_passed": 264,
+  "normalized_passed": 267,
+  "improvements": 15,
+  "regressions": 12,
+  "risk_difference": 0.008379888268156424,
+  "confidence_interval": [
+    -0.015766505561465697,
+    0.03292161629392528
+  ],
+  "mcnemar_exact_p": 0.7011080384254456,
+  "noninferiority_established": true,
+  "equivalence_established": true,
+  "input_tokens": {
+    "original_total": 27528,
+    "normalized_total": 27209,
+    "difference_total": -319,
+    "original_mean": 76.89385474860335,
+    "normalized_mean": 76.00279329608938
+  },
+  "output_tokens": {
+    "original_total": 44275,
+    "normalized_total": 45735,
+    "difference_total": 1460,
+    "original_mean": 123.6731843575419,
+    "normalized_mean": 127.75139664804469
+  },
+  "total_tokens": {
+    "original_total": 71803,
+    "normalized_total": 72944,
+    "difference_total": 1141,
+    "original_mean": 200.56703910614524,
+    "normalized_mean": 203.75418994413408
+  },
+  "latency_ms": {
+    "original_total": 2555851,
+    "normalized_total": 2597207,
+    "difference_total": 41356,
+    "original_mean": 7139.248603351955,
+    "normalized_mean": 7254.768156424581
+  }
+}

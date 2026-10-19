@@ -36,7 +36,10 @@ Stage 2 subsequently completed on 2026-10-15: 160 outcomes, 79 live rewrite
 calls, 51 separate unchanged-output reviews, exact diffs, and screened exports.
 See STAGE2_REPORT.md. Stage 3 has since completed its Qwen judge execution smoke test and paired
 generation collection; see STAGE3_REPORT.md. Judge accuracy and code correctness
-remain unvalidated. Stage 4 has since delivered the local GUI; see STAGE4_REPORT.md. Stage 5 has completed the verified draft-PR and meeting handoff; see STAGE5_REPORT.md.
+were unvalidated at that handoff. The later Week 3 audit measured judge accuracy
+against Greg's labels; see WEEK3_REPORT.md. Stage 4 has since delivered the local
+GUI; see STAGE4_REPORT.md. Stage 5 has completed the verified draft-PR and meeting
+handoff; see STAGE5_REPORT.md.
 
 ## Current reproduction commands
 
@@ -110,3 +113,20 @@ shared under data/stage4_gui_smoke_run.json; local personal review state remains
 ignored. No protected harness files or historical labels were changed, no push
 to main or merge occurred, and .DS_Store remains uncommitted. This completes
 the Week 1 rework handoff, not research validation or later weekly tasks.
+
+## Week 3 confirmatory analysis and judge calibration (2026-10-19)
+
+The compact completed Qwen records are now preserved under `data/confirmatory/`:
+716 MBPP+ generations and 716 canonical evaluations, plus 326 HumanEval+
+generations and 326 canonical evaluations. The saved analyses reproduce
+byte-for-byte. `normalize_instruction_v1` met the predeclared +/-10-point
+correctness-equivalence criterion on both datasets. Total generation tokens
+changed by +1.59% on MBPP+ and -11.11% on HumanEval+; this is a dataset-dependent
+result, not universal savings.
+
+Greg supplied 72 definite human labels and one uncertain label for the 73
+changed pilot pairs. A full 73-call `equivalence-v2` Qwen calibration had no
+execution errors but falsely accepted 15 of 16 human-changed pairs (93.75%). It
+must not be used as an automatic semantic filter. Max's independent human review
+and adjudication remain pending. See WEEK3_REPORT.md and
+`data/week3_qwen_judge_evaluation.json`.
