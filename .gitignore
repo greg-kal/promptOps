@@ -3,5 +3,8 @@ __pycache__/
 *.egg-info/
 .venv/
 .cache/
+.agents/
+.claude/
+.codex/
 runs/
 .DS_Store
