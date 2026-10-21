@@ -2,8 +2,8 @@
 
 Local experiment harness for the Kalman–Kemper semantic prompt-optimization project. It samples pinned coding benchmarks, generates code through Ollama, evaluates untrusted code in Docker, and writes analysis-ready JSONL records.
 
-- [Phase 1 pipeline](docs/phase-1-pipeline.md)
-- [Dataset and model decisions](docs/research.md)
+- [Phase 1 pipeline](docs/research/phase-1-pipeline.md)
+- [Dataset and model decisions](docs/research/dataset-and-model-decisions.md)
 
 ## Path conventions
 
@@ -12,16 +12,24 @@ Run every command from the repository root—the directory containing `promptops
 ```text
 promptOps/
 ├── promptops.py                 # CLI and pipeline implementation
-├── data/                        # checked-in, reproducible experiment inputs
-│   ├── sample_manifest.json     # pinned 20-task MBPP+ sample
-│   ├── pilot_config.json        # frozen Phase 1 experiment settings
-│   ├── paired_variants.jsonl    # original and normalized prompts
-│   ├── humaneval_smoke_manifest.json
-│   └── coffe_smoke_manifest.json
+├── *.py                         # small, directly runnable research utilities
+├── data/                        # checked-in, path-stable experiment inputs/evidence
+│   ├── confirmatory/            # frozen Qwen confirmation records
+│   └── *.json[l]                # manifests and stage evidence, hash-verified in place
+├── docs/
+│   ├── guides/                  # operating and reproduction guides
+│   ├── research/                # study design and dataset/model decisions
+│   ├── reports/                 # stage reports and measurement status
+│   ├── project/                 # planning, audit, and handoff materials
+│   ├── presentation/            # slide-ready figures and provenance note
+│   └── proposal/                # proposal PDF and LaTeX source
+├── artifacts/
+│   ├── adjudication/            # label-adjudication workbook
+│   └── reviews/                 # saved review data and static viewers
+├── gui/                         # local review application assets
 ├── tests/
 │   ├── test_promptops.py
 │   └── fixtures/                # checked-in pass/fail/timeout inputs
-├── docs/                        # checked-in design and research notes
 ├── runs/                        # ignored generated code and evaluation results
 └── .cache/                      # ignored downloaded benchmark data
 ```
@@ -172,7 +180,7 @@ The analysis reports a paired 90% profile-likelihood interval for the pass-rate 
 ## Week 3 results
 
 The completed Qwen MBPP+ and HumanEval+ confirmatory records are preserved under
-`data/confirmatory/`. `WEEK3_REPORT.md` records the paired correctness and token
+`data/confirmatory/`. [Week 3 report](docs/reports/week-3.md) records the paired correctness and token
 results, the 73-pair human semantic audit, and the full judge calibration.
 
 The confirmatory `normalize_instruction_v1` variant met the predeclared

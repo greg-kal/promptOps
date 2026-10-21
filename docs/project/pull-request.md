@@ -9,7 +9,7 @@ Completes the Week 1 rewrite handoff with live Qwen outputs, full original-versu
 - **93 actual code-generation calls** covering 20 originals and 73 changed texts, supporting 144 comparison records. The 71 unchanged pairs explicitly reuse original measurements.
 - Qwen equivalence-judge execution smoke test, human-label preparation/evaluation tools, and retained historical Llama results. Existing human uncertain labels are unchanged.
 - Local GUI with highlighted comparisons, measured counts, generated code, checks, partial blinding, persistent human reviews, exports and exploratory custom rewrites.
-- Reports, `MEETING_BRIEF.md`, `GUI_GUIDE.md`, offline `verify_week1.py`, and artifact integrity hashes.
+- Reports, [the meeting brief](meeting-brief.md), [the GUI guide](../guides/gui.md), offline `verify_week1.py`, and artifact integrity hashes.
 
 ## Measured findings and limits
 

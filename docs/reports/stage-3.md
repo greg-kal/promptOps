@@ -84,7 +84,7 @@ Local Ollama tokens are usage counts, not monetary charges.
 - data/stage3_qwen_judge_smoke_v2.jsonl: seven smoke cases, five raw judge calls.
 - data/stage3_qwen_judge_smoke_summary_v2.json: smoke counts and unmeasured accuracy.
 - data/stage3_ollama_residency_observation.json: point-in-time local runtime observation.
-- STAGE3_REPRODUCE.md: commands, fixed design, reuse rules and interpretation.
+- [Stage 3 reproduction guide](../guides/stage-3-reproduction.md): commands, fixed design, reuse rules and interpretation.
 
 The canonical collector is stage3_generation.py. It pins the digest and dataset,
 verifies exact originals, saves resumable prompt-level results and rejects

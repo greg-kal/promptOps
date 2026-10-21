@@ -29,11 +29,11 @@ No build, additional runtime packages or hosted service is required.
   errors, actual rewrite-call usage, saved run history and JSON export.
 - Custom runs stay exploratory: no new code generation or execution, no inherited
   dataset-specific semantic certification, and no benchmark file mutations.
-- In-app How to use guide plus GUI_GUIDE.md with launch, review, storage, export,
+- In-app How to use guide plus [the GUI guide](../guides/gui.md) with launch, review, storage, export,
   model requirements, error interpretation and troubleshooting instructions.
 
 New files: review_gui.py, gui/index.html, gui/style.css, gui/app.js,
-tests/test_review_gui.py and GUI_GUIDE.md. A screenshot is in
+tests/test_review_gui.py and [the GUI guide](../guides/gui.md). A screenshot is in
 gui/review-workspace.jpg. The complexity operator's registry description was
 clarified to describe optional guidance; no rewrite prompt template or saved
 benchmark output was changed in Stage 4.
@@ -87,4 +87,4 @@ measured labels. Model failures and semantic risk remain visible.
 
 Protected harness files, historical labels/variants and .DS_Store were left alone.
 No commit, push, merge, PR modification or message to Greg was made. The app is
-available locally while its terminal/server is running. See GUI_GUIDE.md to restart.
+available locally while its terminal/server is running. See [the GUI guide](../guides/gui.md) to restart.

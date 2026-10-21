@@ -34,12 +34,12 @@ response, model metadata and counts are in data/stage1_model_verification.json.
 This was one simple generation, not an original-versus-rewrite comparison.
 Stage 2 subsequently completed on 2026-10-15: 160 outcomes, 79 live rewrite
 calls, 51 separate unchanged-output reviews, exact diffs, and screened exports.
-See STAGE2_REPORT.md. Stage 3 has since completed its Qwen judge execution smoke test and paired
-generation collection; see STAGE3_REPORT.md. Judge accuracy and code correctness
+See [the Stage 2 report](stage-2.md). Stage 3 has since completed its Qwen judge execution smoke test and paired
+generation collection; see [the Stage 3 report](stage-3.md). Judge accuracy and code correctness
 were unvalidated at that handoff. The later Week 3 audit measured judge accuracy
-against Greg's labels; see WEEK3_REPORT.md. Stage 4 has since delivered the local
-GUI; see STAGE4_REPORT.md. Stage 5 has completed the verified draft-PR and meeting
-handoff; see STAGE5_REPORT.md.
+against Greg's labels; see [the Week 3 report](week-3.md). Stage 4 has since delivered the local
+GUI; see [the Stage 4 report](stage-4.md). Stage 5 has completed the verified draft-PR and meeting
+handoff; see [the Stage 5 report](stage-5.md).
 
 ## Current reproduction commands
 
@@ -50,8 +50,8 @@ exact-text measurement reuse:
     python3 stage3_report.py
 
 The collector resumes existing records without repeating saved calls. The
-report refuses incomplete generation coverage. See STAGE3_REPRODUCE.md for the
-fixed design and STAGE3_REPORT.md for actual results.
+report refuses incomplete generation coverage. See [the Stage 3 reproduction guide](../guides/stage-3-reproduction.md) for the
+fixed design and [the Stage 3 report](stage-3.md) for actual results.
 
 The older compare_usage.py remains an independent-pair utility for separate
 experiments. Its default budget is 1024, matching Greg's saved configurations;
@@ -99,7 +99,7 @@ The benchmark GUI reads saved Stage 2/3 results without rerunning models. Its
 custom-prompt smoke test made one new Qwen rewrite call: 289 input + 8 output
 tokens, separate from benchmarks and generation usage. Rule output used no
 model call. Browser and persistence checks passed; 69 automated tests pass.
-See GUI_GUIDE.md and STAGE4_REPORT.md. No correctness, judge-accuracy or total
+See [the GUI guide](../guides/gui.md) and [the Stage 4 report](stage-4.md). No correctness, judge-accuracy or total
 pipeline-savings result was added. Stage 5 has since completed the PR/meeting handoff.
 
 ## Stage 5 handoff (2026-10-15)
@@ -108,7 +108,7 @@ Verified and pushed content commit f7fcb91 to origin/max_work. Draft PR #1 now
 describes the real measured work and limitations and was reported mergeable
 with no GitHub CI checks configured/reported. All 69 tests, offline evidence
 verification and JavaScript checks also passed from a clean Git archive.
-MEETING_BRIEF.md is prepared but was not sent. The real GUI smoke evidence is
+[The meeting brief](../project/meeting-brief.md) is prepared but was not sent. The real GUI smoke evidence is
 shared under data/stage4_gui_smoke_run.json; local personal review state remains
 ignored. No protected harness files or historical labels were changed, no push
 to main or merge occurred, and .DS_Store remains uncommitted. This completes
@@ -131,5 +131,5 @@ execution errors but falsely accepted 15 of 16 Greg-labeled changed pairs
 are definite, and the same saved predictions falsely accept all six Max-labeled
 changed pairs. The reviews agree on 45 of 73 pairs, so adjudication remains
 pending. The judge must not be used as an automatic semantic filter. See
-WEEK3_REPORT.md, `data/week3_qwen_judge_evaluation.json`, and
+[The Week 3 report](week-3.md), `data/week3_qwen_judge_evaluation.json`, and
 `data/week3_qwen_judge_evaluation_max.json`.

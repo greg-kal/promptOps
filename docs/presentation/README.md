@@ -24,10 +24,10 @@
 
 ## Sources
 
-- [Week 3 analysis](../WEEK3_REPORT.md)
-- [MBPP+ paired analysis](../data/confirmatory/confirmatory-mbpp-qwen-analysis.json)
-- [HumanEval+ paired analysis](../data/confirmatory/confirmatory-humaneval-qwen-analysis.json)
-- [Human-review and judge-calibration status](../MEASUREMENT_STATUS.md)
+- [Week 3 analysis](../reports/week-3.md)
+- [MBPP+ paired analysis](../../data/confirmatory/confirmatory-mbpp-qwen-analysis.json)
+- [HumanEval+ paired analysis](../../data/confirmatory/confirmatory-humaneval-qwen-analysis.json)
+- [Human-review and judge-calibration status](../reports/measurement-status.md)
 
 The token chart is generation-only. It must not be presented as total pipeline
 savings because it excludes rewrite and human-review cost.

@@ -66,7 +66,7 @@ Max independently labeled the same 73 pairs: 50 equivalent, six changed, and
 changed/changed, 40 equivalent/equivalent, nine Greg-changed/Max-equivalent,
 two Greg-changed/Max-uncertain, one Greg-uncertain/Max-equivalent, one
 Greg-equivalent/Max-changed, and 15 Greg-equivalent/Max-uncertain. The saved
-comparison is `promptops-reviews-comparison.html`; both raw human-review files
+comparison is [the saved review comparison](../../artifacts/reviews/promptops-reviews-comparison.html); both raw human-review files
 are retained. These disagreements require adjudication rather than selecting
 one reviewer as ground truth.
 

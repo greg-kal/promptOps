@@ -94,9 +94,9 @@ These are discussion points, not additional work started in this handoff.
 
 PR #1 (`max_work` into `main`) has been merged. Use `main` for the review session.
 
-- `GUI_GUIDE.md`: setup, usage, storage and sharing instructions.
+- [GUI guide](../guides/gui.md): setup, usage, storage and sharing instructions.
 - `verify_week1.py`: one offline command to verify saved evidence without Ollama.
-- `STAGE2_REPORT.md`, `STAGE3_REPORT.md`, `STAGE4_REPORT.md`: detailed measured work.
+- [Stage 2](../reports/stage-2.md), [Stage 3](../reports/stage-3.md), and [Stage 4](../reports/stage-4.md) reports: detailed measured work.
 - `data/week1_qwen_screened_v3.jsonl`: all 160 outcomes with exclusion reasons.
 - `data/week1_qwen_candidates_v3.jsonl`: 144 screened candidates.
 - `data/week1_stage2_comparison.html`: static original/rewrite/diff comparison.

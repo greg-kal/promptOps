@@ -98,5 +98,5 @@ rejection. Automated tests separately simulate malformed JSON and connection
 errors and verify uncertain/rejected outcomes with retained diagnostic evidence.
 Historical Llama measurements above remain Llama measurements.
 
-See `STAGE3_REPRODUCE.md` for the fixed generation-measurement design. The judge
+See [the Stage 3 reproduction guide](stage-3-reproduction.md) for the fixed generation-measurement design. The judge
 was smoke-tested, not run as a calibrated filter over the candidate dataset.

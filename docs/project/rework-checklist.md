@@ -31,7 +31,7 @@ Evidence: data/week1_qwen_variants_v3.jsonl (160 outcomes),
 data/week1_qwen_screened_v3.jsonl (160 with inspection),
 data/week1_qwen_candidates_v3.jsonl (144 candidates),
 data/week1_stage2_comparison.html/.diff/.json, and
-STAGE2_REPORT.md. Three model outputs were rejected; thirteen more are excluded
+[The Stage 2 report](../reports/stage-2.md). Three model outputs were rejected; thirteen more are excluded
 by inspection. They remain recorded and are not silently replaced. Human
 semantic validation remains pending. At that checkpoint, Stage 3 had not run.
 
@@ -43,7 +43,7 @@ semantic validation remains pending. At that checkpoint, Stage 3 had not run.
 - [x] Summarize paired generation-token changes and coverage by operator. Save rewrite/judge usage separately; do not claim total pipeline savings or code correctness.
 - [x] Test, save evidence, report and stop for review.
 
-Evidence: STAGE3_REPORT.md and data/stage3_qwen_* files. Seven judge smoke
+Evidence: [the Stage 3 report](../reports/stage-3.md) and data/stage3_qwen_* files. Seven judge smoke
 cases (five model calls), 93 full generations, 144 paired records, no failed or
 truncated calls. Overall changed-text generation usage +63 tokens (+0.46%);
 correctness and total pipeline savings are not established. Stopped before GUI.
@@ -55,7 +55,7 @@ correctness and total pipeline savings are not established. Stopped before GUI.
 - [x] Verify with actual saved results; document setup/launch in an allowed file.
 - [x] Report and stop for review.
 
-Evidence: STAGE4_REPORT.md, GUI_GUIDE.md, review_gui.py and gui/. Verified
+Evidence: [the Stage 4 report](../reports/stage-4.md), [the GUI guide](../guides/gui.md), review_gui.py and gui/. Verified
 browser navigation, saved reviews in an isolated test instance, real custom
 Qwen rewrite + rule result, export and saved history after restart. All 69 tests
 pass. New exploratory usage was 289 input + 8 output tokens. No generated code
@@ -69,7 +69,7 @@ was executed, and no automated test labels were saved to real review data.
 - [x] Prepare meeting brief with actual work/runs/findings, model alignment, locations, unresolved issues/questions, and limits. Do not send automatically.
 - [x] Report completion only for stages supported by saved evidence.
 
-Evidence: STAGE5_REPORT.md, MEETING_BRIEF.md, verify_week1.py and updated draft
+Evidence: [the Stage 5 report](../reports/stage-5.md), [the meeting brief](meeting-brief.md), verify_week1.py and updated draft
 PR #1. Content commit f7fcb91 was pushed to max_work and verified on GitHub.
 Clean-archive checks passed; protected files and historical labels remain
 unchanged. No merge or message to Greg. Research validation remains pending.

@@ -88,7 +88,7 @@ completion usage, billing, or savings.
 - data/week1_unchanged_codex_inspection_v3.jsonl: separate nonhuman inspection notes.
 - data/week1_qwen_variants_v2.jsonl and data/week1_v3_pilot_calls.jsonl: diagnostic history.
 
-Reproduction/resume and screening commands are in OPERATORS.md. The v3 collection
+Reproduction/resume and screening commands are in [the operators guide](../guides/operators.md). The v3 collection
 preceded operator-validation-v1; the screened export applies that validator to
 all collected candidates. Template version and validator version are distinct.
 The full raw output file must not be used as the filtered generation input.

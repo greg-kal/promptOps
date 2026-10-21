@@ -44,7 +44,7 @@ Raw model outputs were not edited to satisfy a whitespace check.
 
 ## Review packet for Greg
 
-Start with MEETING_BRIEF.md: a plain-language status explanation, measured
+Start with [the meeting brief](../project/meeting-brief.md): a plain-language status explanation, measured
 findings, five-minute demonstration, artifact locations and concrete questions.
 The brief was prepared but not sent.
 
@@ -58,7 +58,7 @@ python3 review_gui.py
 
 Then open http://127.0.0.1:8765 and choose How to use. Viewing saved results needs
 no model or extra packages. New custom rewrites require the pinned Qwen model
-and Ollama. GUI_GUIDE.md contains full launch/storage/export instructions.
+and Ollama. [The GUI guide](../guides/gui.md) contains full launch/storage/export instructions.
 
 The real GUI smoke run was copied byte-for-byte from ignored local history into
 `data/stage4_gui_smoke_run.json`. Personal `runs/gui/` reviews/history, model files,
