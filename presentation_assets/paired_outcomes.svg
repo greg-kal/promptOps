@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">Paired correctness and generation-token results</title>
+  <desc id="desc">Pass rates remain within the predeclared equivalence range. Total generation tokens increase on MBPP plus and decrease on HumanEval plus.</desc>
+  <rect width="1200" height="660" fill="#FFFFFF"/>
+  <text x="80" y="48" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#0F172A">Preliminary paired results: normalization preserves correctness; token effects differ by dataset</text>
+  <text x="80" y="78" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#475569">Model: qwen2.5-coder:14b · paired 90% CI equivalence margin: +/-10 percentage points</text>
+  <text x="105" y="110" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0F172A">Pass@1</text>
+  <text x="650" y="110" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0F172A">Total generation-token change</text>
+
+  <g stroke="#CBD5E1" stroke-width="1">
+    <line x1="105" x2="555" y1="500" y2="500"/>
+    <line x1="105" x2="555" y1="407.5" y2="407.5"/>
+    <line x1="105" x2="555" y1="315" y2="315"/>
+    <line x1="105" x2="555" y1="222.5" y2="222.5"/>
+    <line x1="105" x2="555" y1="130" y2="130"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#475569" text-anchor="end">
+    <text x="95" y="505">0%</text>
+    <text x="95" y="412.5">25%</text>
+    <text x="95" y="320">50%</text>
+    <text x="95" y="227.5">75%</text>
+    <text x="95" y="135">100%</text>
+  </g>
+
+  <rect x="217" y="228.5" width="52" height="271.5" fill="#64748B"/>
+  <rect x="285" y="225.4" width="52" height="274.6" fill="#0F766E"/>
+  <text x="243" y="220.5" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#0F172A">73.7%</text>
+  <text x="311" y="217.4" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#0F172A">74.6%</text>
+  <text x="277" y="528" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#0F172A">MBPP+</text>
+  <text x="277" y="551" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#475569">n = 358; delta = +0.84 pp</text>
+
+  <rect x="412" y="264.4" width="52" height="235.6" fill="#64748B"/>
+  <rect x="480" y="257.6" width="52" height="242.4" fill="#0F766E"/>
+  <text x="438" y="256.4" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#0F172A">78.5%</text>
+  <text x="506" y="249.6" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#0F172A">80.4%</text>
+  <text x="472" y="528" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#0F172A">HumanEval+</text>
+  <text x="472" y="551" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#475569">n = 163; delta = +1.84 pp</text>
+
+  <rect x="105" y="575" width="16" height="16" fill="#64748B"/>
+  <text x="129" y="588" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#0F172A">Original prompt</text>
+  <rect x="247" y="575" width="16" height="16" fill="#0F766E"/>
+  <text x="271" y="588" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#0F172A">Normalized prompt</text>
+
+  <line x1="674" x2="1076" y1="315" y2="315" stroke="#334155" stroke-width="1.5"/>
+  <text x="875" y="305" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#475569">0%</text>
+  <rect x="755" y="295.1" width="92" height="19.9" fill="#B45309"/>
+  <text x="801" y="285" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A">+1.59%</text>
+  <text x="801" y="520" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#0F172A">MBPP+</text>
+  <text x="801" y="543" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#475569">72,944 vs. 71,803 tokens</text>
+
+  <rect x="960" y="315" width="92" height="138.9" fill="#0F766E"/>
+  <text x="1006" y="478" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A">-11.11%</text>
+  <text x="1006" y="520" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#0F172A">HumanEval+</text>
+  <text x="1006" y="543" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#475569">56,025 vs. 63,029 tokens</text>
+
+  <text x="80" y="630" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#475569">Source: reproducible paired analyses in data/confirmatory. Token values exclude rewrite and human-review costs.</text>
+</svg>

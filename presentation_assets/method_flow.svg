@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">Prompt normalization study method</title>
+  <desc id="desc">The frozen normalization is human-reviewed before paired code generation and paired evaluation. Runtime and transfer remain secondary gates.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="440" fill="#FFFFFF"/>
+  <text x="60" y="48" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#0F172A">Study design: preserve semantics before measuring cost or performance</text>
+  <text x="60" y="78" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#475569">Primary outcome: correctness equivalence. Secondary outcomes: generation tokens, fixed-host runtime, and one-model transfer.</text>
+
+  <rect x="60" y="110" width="285" height="105" rx="8" fill="#CCFBF1" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="202.5" y="152" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#0F172A">Original prompt</text>
+  <text x="202.5" y="180" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#334155">MBPP+ / HumanEval+</text>
+
+  <rect x="400" y="110" width="285" height="105" rx="8" fill="#CCFBF1" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="542.5" y="152" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#0F172A">Frozen normalization</text>
+  <text x="542.5" y="180" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#334155">normalize_instruction_v1</text>
+
+  <rect x="740" y="110" width="285" height="105" rx="8" fill="#FDE68A" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="882.5" y="152" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#0F172A">Human semantic gate</text>
+  <text x="882.5" y="180" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#334155">Independent review + adjudication</text>
+
+  <path d="M357 162 H388" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M697 162 H728" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M882.5 223 V265" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="740" y="280" width="285" height="105" rx="8" fill="#CCFBF1" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="882.5" y="322" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#0F172A">Paired generation</text>
+  <text x="882.5" y="350" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#334155">Same task, model, and settings</text>
+
+  <rect x="400" y="280" width="285" height="105" rx="8" fill="#DBEAFE" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="542.5" y="322" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#0F172A">Paired evaluation</text>
+  <text x="542.5" y="350" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#334155">EvalPlus correctness + token records</text>
+
+  <rect x="60" y="280" width="285" height="105" rx="8" fill="#DBEAFE" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="202.5" y="322" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#0F172A">Secondary gates</text>
+  <text x="202.5" y="350" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#334155">COFFE runtime / second-model transfer</text>
+  <path d="M728 332 H697" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M388 332 H357" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="60" y="420" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#475569">The human semantic gate is mandatory. The LLM judge is diagnostic only and does not automatically accept rewrites.</text>
+</svg>
