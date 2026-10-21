@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,tabularx,longtable,array,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\model}{\texttt{qwen2.5-coder:14b}}
+
+\title{\textbf{Semantic Prompt Normalization for Code Generation}\\
+\large A Controlled Study of Semantic Preservation, Correctness, and Cost}
+\author{Gregory Kalman \and Max Kemper\\
+\small CS 329M: Machine Programming --- Autumn 2026}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Natural-language prompts are specifications for code-generation models. They are
+often verbose, informal, or inconsistently structured, yet shortening them can
+remove information needed for correct code. This project tests whether a frozen,
+rules-based normalization can preserve functional correctness while changing
+model-token use. We evaluate paired prompt transformations on function-level
+code-generation tasks, preserve generation records, and make human semantic
+review an explicit experimental gate. Preliminary results support continued
+study of one frozen normalization rule, but not an automatic semantic judge or
+a universal token-savings claim. Runtime efficiency and cross-model transfer
+are secondary, explicitly gated outcomes.
+\end{abstract}
+
+\section{Introduction and Motivation}
+
+Large language models (LLMs) translate natural-language prompts into code. In
+this setting, the prompt is a specification from which a program is
+synthesized. A missing requirement, altered edge condition, or weakened
+performance constraint can propagate directly into generated code. At the same
+time, longer prompts consume context, may increase cost and latency, and can
+make instructions harder to interpret consistently.
+
+The objective is not to make every prompt as short as possible. It is to
+identify transformations that remove low-value phrasing without changing the
+task-relevant meaning that a code-generation model must honor. Code-generation
+models are sensitive to realistic changes in wording, formatting, and prompt
+structure \cite{chen2024nlperturbator,wang2023recode,mastropaolo2023copilot}.
+Prompt compression can reduce context use \cite{jiang2023llmlingua,
+yang2024shortendoc}, yet specification elements such as I/O details and edge
+conditions can materially affect outcomes \cite{zi2025partialordereval}.
+
+This project separates three quantities that are often conflated:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Semantic preservation:} whether the transformed prompt retains
+  the original functional requirements.
+  \item \textbf{Functional correctness:} whether generated code passes the
+  benchmark evaluation suite.
+  \item \textbf{Cost and efficiency:} provider-reported input/output tokens,
+  generation latency, and, only when measured on a fixed benchmark host, the
+  execution efficiency of correct outputs.
+\end{enumerate}
+
+\section{Research Questions and Claims}
+
+\noindent\textbf{Primary claim.} A frozen, rules-based prompt normalization can
+preserve functional correctness within a predeclared equivalence margin while
+changing generation-token use on held-out function-level code-generation tasks.
+
+This is a claim about a specific transformation and a controlled benchmark
+setting. It is not a claim that every compressed prompt is safe or that prompt
+normalization is model-agnostic. We evaluate the predeclared
+\texttt{normalize\_instruction\_v1} intervention against the original prompt.
+The primary estimand is the paired difference in pass@1, normalized minus
+original, with a current equivalence range of $[-10,+10]$ percentage points.
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{RQ1:} Which transformations preserve the original task
+  specification under independent human review?
+  \item \textbf{RQ2:} Does \texttt{normalize\_instruction\_v1} meet the
+  predeclared correctness-equivalence criterion?
+  \item \textbf{RQ3:} How do transformations affect provider-reported input,
+  output, and total generation tokens and generation latency?
+  \item \textbf{RQ4:} Among comparable correct outputs, do frozen
+  transformations affect measured execution efficiency on a fixed host?
+  \item \textbf{RQ5:} Does a frozen transformation exhibit a similar pattern on
+  one second model?
+\end{enumerate}
+
+We intentionally do \emph{not} claim repository compatibility or fewer
+corrective interactions. Those outcomes require repository-level tasks and a
+multi-turn agent study; the present evaluation is function-level.
+
+\section{Related Work}
+
+\subsection{Wording sensitivity and compression}
+
+ReCode evaluates docstring, function-name, and formatting variations on
+HumanEval and MBPP \cite{wang2023recode}. Mastropaolo et al.\ show that Copilot
+output can change substantially with paraphrased import descriptions
+\cite{mastropaolo2023copilot}; NLPerturbator studies practitioner-reported
+language variations \cite{chen2024nlperturbator}. PartialOrderEval emphasizes
+the importance of I/O specifications, edge cases, and task decomposition
+\cite{zi2025partialordereval}.
+
+LLMLingua compresses prompts with a proxy model \cite{jiang2023llmlingua};
+ShortenDoc reports token savings for docstring compression in code generation
+\cite{yang2024shortendoc}; and CAPO uses prompt-length penalties in automated
+prompt optimization \cite{zehle2025capo}. These results motivate
+compression, but none removes the need to validate semantic preservation.
+
+\subsection{Prompt search and code efficiency}
+
+EPiC uses execution outcomes to guide search-based prompt engineering
+\cite{taherkhani2024epic}; rule-evolution methods seek reusable optimization
+rules \cite{akli2026ruleevol,jiang2026ruleevolve}. EffiBench and COFFE expose a
+gap between passing tests and producing efficient programs
+\cite{huang2024effibench,peng2025coffe}. Performance-oriented generation can
+also rely on execution feedback or additional computation
+\cite{shypula2024pie,peng2024perfcodegen,gong2025ga4gc}. Our contribution is
+narrower: determine whether a fixed specification transformation preserves
+correctness and changes measured cost before claiming an efficiency benefit.
+
+\section{Method}
+
+\subsection{Benchmarks and generation protocol}
+
+The primary datasets are MBPP+ and HumanEval+, which supply function-level
+programming tasks with executable evaluations. For each task we preserve the
+original prompt, transformed prompt, model configuration, provider token counts,
+completion text, and evaluation result. The completed confirmatory block
+contains 358 MBPP+ and 163 HumanEval+ task pairs generated with \model{} at
+the recorded model digest. Each comparison is paired: the original and
+transformed prompts correspond to the same task.
+
+We report provider-reported token usage rather than token estimates. Generation
+latency is descriptive and is not generated-program runtime. End-to-end
+pipeline savings are reported only when rewrite, review, and generation costs
+are included; otherwise, results are labeled as generation-only.
+
+\subsection{Transformations and semantic review}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+\textbf{Transformation} & \textbf{Role} & \textbf{Reason} \\
+\midrule
+\texttt{normalize\_instruction\_v1} & Confirmatory primary intervention &
+Frozen before the completed paired analysis. \\
+\texttt{compress\_doc}; \texttt{scope\_limit} & Exploratory candidates &
+Retained only after adjudicated semantic review. \\
+\texttt{io\_spec} & Exploratory, pending adjudication &
+May preserve useful structure but requires resolved labels. \\
+\texttt{complexity\_hint}; \texttt{edge\_cases} & Negative controls /
+ablations & Early review indicates a high risk of adding or changing
+requirements. \\
+\bottomrule
+\end{tabularx}
+\caption{Transformation roles after the preliminary semantic audit.}
+\label{tab:roles}
+\end{table}
+
+Every changed prompt receives independent human review against the original.
+Reviewers assign \emph{equivalent}, \emph{changed}, or \emph{uncertain}, with a
+short rationale for non-obvious decisions. Disagreements are adjudicated and
+retained rather than overwritten. The adjudicated set gates exploratory operator
+selection and never retroactively changes the frozen primary rule.
+
+We calibrated an \texttt{equivalence-v2} LLM judge only as a diagnostic. Its
+false-acceptance behavior on changed prompts is unacceptable, so it will not
+be used as an automatic semantic filter, label substitute, or rewrite-selection
+rule.
+
+\subsection{Analysis plan}
+
+For RQ2, we report original and normalized pass@1, the paired difference, and
+a paired 90\% confidence interval. Correctness equivalence is concluded only
+when that interval lies inside the predeclared margin. For RQ3, we report
+input, output, and total generation tokens separately, with descriptive
+generation latency. We do not pool heterogeneous datasets into a universal
+savings claim.
+
+For RQ4, execution-efficiency claims require COFFE-style measurement on one
+documented Linux host, restricted to comparable correct outputs. We will report
+host, task subset, repetitions, metric, and exclusions. For RQ5, one
+second-model block uses the same frozen rule, task split, harness, and
+reporting format; it remains exploratory unless the primary result replicates.
+
+\section{Preliminary Findings}
+
+\subsection{Frozen normalization result}
+
+The completed Qwen analysis is encouraging but limited. On MBPP+, the original
+condition passed 264/358 tasks and the normalized condition passed 267/358, a
+paired difference of +0.84 percentage points with a 90\% confidence interval
+of $[-1.58,+3.29]$. On HumanEval+, the corresponding result was 128/163 versus
+131/163, a difference of +1.84 points with interval $[-0.84,+4.85]$. Both
+intervals lie inside the predeclared $[-10,+10]$-point range.
+
+The token result is not universal: total generation tokens increased 1.59\% on
+MBPP+ and decreased 11.11\% on HumanEval+. Thus, normalization preserved
+correctness in these completed comparisons, while the cost effect is
+dataset-dependent. This does not establish end-to-end pipeline savings or
+generated-code runtime improvement.
+
+\subsection{Semantic audit and judge calibration}
+
+The eight-operator pilot contains 73 changed prompt pairs. Initial review found
+plausible low-risk candidates in \texttt{compress\_doc} and
+\texttt{scope\_limit}, while flagging most \texttt{complexity\_hint} and
+\texttt{edge\_cases} changes as requirement-altering. Independent review
+produced substantial disagreement, reinforcing that semantic preservation
+cannot be inferred from superficial prompt similarity.
+
+The Qwen semantic judge returned a decision for all 73 pilot pairs but accepted
+nearly all human-labeled changed prompts. Against one review set it falsely
+accepted 15 of 16 changed prompts; against the independent review set it
+falsely accepted all six definite changed prompts. This negative result changes
+the method, not the motivation: human review is an explicit gate.
+
+\section{Progress Presentation Next Week}
+
+The next presentation is a progress report, not a premature final claim. It
+will make a coherent argument through one reproducible positive result, one
+important negative result, and one disciplined next experiment:
+\begin{enumerate}[leftmargin=1.5em]
+  \item motivation and research question;
+  \item frozen paired design, datasets, and model configuration;
+  \item correctness-equivalence result for
+  \texttt{normalize\_instruction\_v1};
+  \item contrasting MBPP+ and HumanEval+ token results;
+  \item semantic-review disagreement matrix and adjudication protocol;
+  \item failed judge calibration as a safeguard against automation bias;
+  \item Phase II: semantic gate, fixed-host runtime measurement, and one
+  controlled transfer block.
+\end{enumerate}
+
+The slide deck should contain a method diagram, paired-correctness table,
+token-comparison graphic, disagreement graphic, limitations slide, and a
+decision-gate timeline. Generation records, review rows, and full confidence
+interval output belong in an appendix.
+
+\section{Timeline and Division of Labor}
+
+The schedule is compressed through Week 2 so the team has a rigorous progress
+presentation next week and enough time for one well-scoped Phase II
+measurement. A task is complete only when its artifact and decision gate are
+available to both authors.
+
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{0.15\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\toprule
+\textbf{Period} & \textbf{Gregory Kalman} & \textbf{Max Kemper} & \textbf{Shared deliverable and gate} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Period} & \textbf{Gregory Kalman} & \textbf{Max Kemper} & \textbf{Shared deliverable and gate} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+Oct.\ 21--24\\
+This week &
+Freeze the code/data revision; reproduce paired correctness and token tables;
+prepare method and result figures with source links. &
+Reconcile the adjudication export; ensure each disagreement has a final
+disposition or explicit uncertainty and a concise rationale; summarize
+disagreement categories. &
+\textbf{Gate:} complete semantic-review ledger and frozen
+preliminary-results pack. Do not select exploratory operators from unresolved
+labels. \\
+
+Oct.\ 26--30\\
+Presentation week &
+Build the methods, experiment, and preliminary-results slides; prepare a short
+reproducibility demo and appendix. &
+Build the motivation, related-work, semantic-audit, limitations, and
+next-experiment slides; verify every number and caption. &
+\textbf{Deliverable:} a 10--12 slide progress presentation, appendix, and
+five-minute rehearsal. Clearly distinguish confirmed, preliminary, and
+unmeasured results. \\
+
+Nov.\ 2--6\\
+Week 2 &
+Run fixed-host execution-efficiency measurement for a documented, comparable
+subset of correct outputs; preserve commands, host details, and raw results. &
+Finalize the adjudicated gold set; lock the exploratory-operator decision;
+prepare the second-model configuration and audit the evaluation manifest. &
+\textbf{Gate:} either a reproducible runtime result with stated limits, or an
+explicit decision to omit runtime claims. Freeze the second-model protocol
+before running it. \\
+
+Week 3 &
+Run the frozen second-model MBPP+ transfer block and record usage, completions,
+and evaluation outputs. &
+Independently check sampled outputs, validate coverage, and draft the methods
+and threats-to-validity sections. &
+\textbf{Gate:} report transfer as exploratory unless the frozen effect
+replicates under the same evaluation rules. \\
+
+Week 4 &
+Produce paired analyses and figures; maintain the reproducibility package and
+appendix. &
+Draft related work, semantic-review protocol, and interpretation of positive
+and negative findings. &
+\textbf{Deliverable:} complete paper draft with every claim linked to an
+artifact. \\
+
+Final week &
+Finalize code, artifact manifest, and technical appendix; regenerate reported
+tables from saved evidence. &
+Finalize prose, citations, figure review, and presentation narrative. &
+\textbf{Deliverable:} submission-ready paper and final presentation. Both
+authors rehearse limitations, decision gates, and reproducibility. \\
+\end{longtable}
+
+\section{Risks and Decision Rules}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item If semantic adjudication remains incomplete, exploratory operators are
+  not promoted; only the frozen normalization result is confirmatory.
+  \item If COFFE measurement is not reproducible on one host, runtime claims
+  are omitted rather than inferred from correctness or generation latency.
+  \item If the second-model block does not replicate, the final paper reports a
+  model-specific finding and uses the failure to bound the claim.
+  \item If token effects remain heterogeneous, the final conclusion reports
+  heterogeneity rather than an average marketed as universal savings.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{chen2024nlperturbator} J. Chen, Z. Li, X. Hu, and X. Xia. NLPerturbator: Studying the Robustness of Code LLMs to Natural Language Variations. \emph{arXiv:2406.19783}, 2024.
+\bibitem{jiang2023llmlingua} H. Jiang, Q. Wu, C.-Y. Lin, Y. Yang, and L. Qiu. LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models. \emph{arXiv:2310.05736}, 2023.
+\bibitem{peng2025coffe} Y. Peng, J. Wan, Y. Li, and R. Ren. COFFE: A Code Efficiency Benchmark for Code Generation. \emph{arXiv:2502.02827}, 2025.
+\bibitem{shypula2024pie} A. Shypula, A. Madaan, Y. Zeng, et al. Learning Performance-Improving Code Edits. \emph{arXiv:2302.02037}, 2024.
+\bibitem{peng2024perfcodegen} Y. Peng, A. Gotmare, M. Lyu, C. Xiong, S. Savarese, and D. Sahoo. PerfCodeGen: Improving Performance of LLM Generated Code with Execution Feedback. \emph{arXiv:2412.03578}, 2024.
+\bibitem{wang2023recode} S. Wang, Z. Li, H. Qian, et al. ReCode: Robustness Evaluation of Code Generation Models. In \emph{Proceedings of ACL}, 2023.
+\bibitem{mastropaolo2023copilot} A. Mastropaolo, L. Pascarella, E. Guglielmi, et al. On the Robustness of Code Generation Techniques: An Empirical Study on GitHub Copilot. In \emph{Proceedings of ICSE}, 2023.
+\bibitem{zi2025partialordereval} Y. Zi, H. Menon, and A. Guha. More Than a Score: Probing the Impact of Prompt Specificity on LLM Code Generation. \emph{arXiv:2508.03678}, 2025.
+\bibitem{yang2024shortendoc} G. Yang, Y. Zhou, W. Cheng, et al. Less is More: DocString Compression in Code Generation. \emph{arXiv:2410.22793}, 2024.
+\bibitem{zehle2025capo} T. Zehle, M. Schlager, T. Hei{\ss}, and F. Feurer. CAPO: Cost-Aware Prompt Optimization. In \emph{Proceedings of AutoML}, 2025.
+\bibitem{taherkhani2024epic} H. Taherkhani, M. Sepidband, H. V. Pham, S. Wang, and H. Hemmati. EPiC: Cost-effective Search-based Prompt Engineering of LLMs for Code Generation. \emph{arXiv:2408.11198}, 2024.
+\bibitem{akli2026ruleevol} A. Akli, A. Akli, C. Richter, M. Papadakis, and Y. Le Traon. From Failing to Passing: Evolving Natural Language Prompt Optimization Rules for LLM Code Generation. \emph{arXiv:2607.05121}, 2026.
+\bibitem{jiang2026ruleevolve} Z. Jiang, R. Wang, Y. Hu, Y. Wang, Y. Jia, and N. Z. Gong. Self-Evolving Coding Rules for AI Coding Agents. In \emph{Proceedings of NeurIPS}, 2026.
+\bibitem{huang2024effibench} D. Huang, J. M. Zhang, Y. Qing, and H. Cui. EffiBench: Benchmarking the Efficiency of Automatically Generated Code. \emph{arXiv:2402.02037}, 2024.
+\bibitem{gong2025ga4gc} J. Gong, et al. Greener Agent for Greener Code via Multi-Objective Configuration Optimization. In \emph{Proceedings of SSBSE}, 2025.
+\end{thebibliography}
+
+\end{document}
