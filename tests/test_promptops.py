@@ -109,6 +109,11 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(result["total_tokens"], 7)
         self.assertEqual(result["provider_duration_ms"], 8)
 
+    def test_call_ollama_rejects_empty_fenced_code(self):
+        body = {"response": "```python\n```"}
+        with self.assertRaisesRegex(RuntimeError, "no code"):
+            promptops.call_ollama("write f", "qwen-test", 100, lambda *_, **__: FakeResponse(json.dumps(body).encode()))
+
     def test_model_preflight_returns_immutable_digest(self):
         body = {
             "models": [
@@ -176,6 +181,14 @@ class HarnessTests(unittest.TestCase):
                     promptops.command_sample(args)
                 load_dataset.assert_not_called()
 
+    def test_write_json_refuses_to_overwrite(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "manifest.json"
+            output.write_text("keep me")
+            with self.assertRaises(FileExistsError):
+                promptops.write_json(output, {"new": "value"})
+            self.assertEqual(output.read_text(), "keep me")
+
     def test_sample_excludes_prior_manifest(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -217,6 +230,16 @@ class HarnessTests(unittest.TestCase):
             promptops.command_export(type("Args", (), {"runs": runs, "variant_id": "original", "output": output})())
             self.assertEqual(json.loads(output.read_text()), {"task_id": "Mbpp/1", "solution": "pass"})
 
+    def test_variant_records_reject_duplicate_task_ids(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runs = Path(directory) / "runs.jsonl"
+            runs.write_text(
+                '{"task_id":"Mbpp/1","variant_id":"original","generated_code":"pass"}\n'
+                '{"task_id":"Mbpp/1","variant_id":"original","generated_code":"pass"}\n'
+            )
+            with self.assertRaisesRegex(ValueError, "duplicate task ID"):
+                promptops.variant_records(runs, "original")
+
     def test_write_dataset_subset_keeps_only_sample_tasks(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -242,6 +265,11 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(row["plus_fail_tests"], [[2]])
         self.assertIsNone(row["timed_out"])
         self.assertIsNone(row["execution_error_type"])
+
+    def test_canonical_records_reject_unexpected_evalplus_results(self):
+        records = [{"task_id": "Mbpp/1", "generated_code": "pass"}]
+        with self.assertRaisesRegex(ValueError, "unexpected results"):
+            promptops.canonical_records(records, {"eval": {"Mbpp/2": [{"plus_status": "pass"}]}})
 
     def test_canonical_records_preserve_execution_failure(self):
         records = [{"task_id": "Mbpp/1", "generated_code": "pass"}]

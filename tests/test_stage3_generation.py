@@ -69,3 +69,14 @@ class ComparisonTests(unittest.TestCase):
         result=stage3_report.compare(row,{key:{**record,'complete':False,'done_reason':'length'}})
         self.assertFalse(result['comparison_valid'])
         self.assertIsNone(result['delta_rewritten_minus_original'])
+
+    def test_report_refuses_to_overwrite_outputs(self):
+        import stage3_report
+        with tempfile.TemporaryDirectory() as directory:
+            pairs = Path(directory) / 'pairs.jsonl'
+            pairs.write_text('keep me')
+            args = Namespace(variants=Path('data/week1_qwen_candidates_v3.jsonl'),
+                             generations=Path('data/stage3_qwen_generations_v1.jsonl'),
+                             pairs=pairs, summary=Path(directory) / 'summary.json')
+            with self.assertRaisesRegex(FileExistsError, 'overwrite'):
+                stage3_report.build(args)

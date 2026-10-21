@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Apply explicit Codex inspection flags; these are not human gold labels."""
 import argparse
-import json
 import operators
 from pathlib import Path
+import promptops
 from stage2_rewrites import read
 
 # Findings from reading exact original/output/protected-example pairs.
@@ -39,9 +39,9 @@ def screen(source, out, usable):
                            'status':'excluded' if row['error'] or reason else 'candidate_pending_semantic_audit',
                            'reason':reason or row['error'], 'human_label':None}
         row['usable_for_generation']=not row['error'] and row['signature_ok'] and not reason
-    out.write_text(''.join(json.dumps(r)+'\n' for r in rows))
     candidates=[r for r in rows if r['usable_for_generation']]
-    usable.write_text(''.join(json.dumps(r)+'\n' for r in candidates))
+    promptops.write_jsonl(out, rows)
+    promptops.write_jsonl(usable, candidates)
     print(f'{len(rows)} screened records; {len(candidates)} candidate variants; {len(rows)-len(candidates)} excluded. Not a semantic-equivalence certification.')
 
 

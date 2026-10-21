@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 import operators
+import build_stage2_report
 import stage2_rewrites
 
 
@@ -25,3 +26,11 @@ class CollectionTests(unittest.TestCase):
             original='Write a function to find a minimum.\nassert minimum(1,2)==1\n'
             self.assertEqual(operators.OPERATORS['identity'].apply(original,'mbpp'),original)
         self.assertEqual(calls,[])
+
+    def test_report_refuses_to_overwrite_any_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            prefix = Path(directory) / 'report'
+            Path(str(prefix) + '.html').write_text('keep me')
+            with self.assertRaisesRegex(FileExistsError, 'overwrite'):
+                build_stage2_report.build(Path('data/week1_qwen_variants_v3.jsonl'),
+                                          Path('data/week1_unchanged_reviews_v3.jsonl'), prefix)

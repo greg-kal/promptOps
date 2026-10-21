@@ -61,9 +61,18 @@ and one uncertain.
 | `complexity_hint` | 1 | 12 | 0 | +47.09% |
 | `edge_cases` | 0 | 3 | 1 | +18.27% |
 
-The separately saved Codex annotations are AI opinions, not Max's human labels.
-They contain 70 equivalent and three uncertain decisions and exactly agree with
-Greg on 55 of 73 pairs. The files use `codex` names to preserve that boundary.
+Max independently labeled the same 73 pairs: 50 equivalent, six changed, and
+17 uncertain. The two reviewers agree on 45 pairs and disagree on 28: five
+changed/changed, 40 equivalent/equivalent, nine Greg-changed/Max-equivalent,
+two Greg-changed/Max-uncertain, one Greg-uncertain/Max-equivalent, one
+Greg-equivalent/Max-changed, and 15 Greg-equivalent/Max-uncertain. The saved
+comparison is `promptops-reviews-comparison.html`; both raw human-review files
+are retained. These disagreements require adjudication rather than selecting
+one reviewer as ground truth.
+
+The separately saved Codex annotations are AI opinions, not human labels. They
+contain 70 equivalent and three uncertain decisions and exactly agree with Greg
+on 55 of 73 pairs. The files use `codex` names to preserve that boundary.
 
 ## Qwen judge calibration
 
@@ -82,9 +91,13 @@ The judge is therefore unsuitable as an automatic semantic filter. In
 particular, it accepted all 12 human-changed `complexity_hint` pairs and the one
 human-changed `io_spec` pair. Human review remains required.
 
-This is an interim single-reviewer calibration. Max's independent human labels
-and human-human adjudication remain open; AI annotations cannot substitute for
-that work.
+Max's independent-label evaluation is saved separately in
+`data/week3_qwen_judge_evaluation_max.json`. It has 56 definite labels, 100%
+coverage, 87.5% conditional accuracy, six false-equivalent decisions, one
+false-changed decision, and 100% false acceptance among Max's six changed
+labels. The judge is unsafe as an automatic filter under either reviewer. The
+two human reviews still require adjudication; AI annotations cannot substitute
+for that work.
 
 ## Week 3 path decision
 
@@ -99,7 +112,7 @@ sweep.
   only as negative or ablation evidence.
 - Do not use Qwen judge acceptance to select rewrites.
 
-The next experimental gates are Max's independent review, COFFE measurements on
+The next experimental gates are human-human adjudication, COFFE measurements on
 one Linux host, and the frozen Llama MBPP+ transfer block. Existing HumanEval+
 results may confirm normalization but must not be used to tune new operators and
 then be presented again as untouched held-out evidence.

@@ -108,7 +108,9 @@ def print_progress(completed: int, total: int, failed: int) -> None:
 
 def write_json(path: Path, value) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+    with path.open("x", encoding="utf-8") as stream:
+        json.dump(value, stream, indent=2)
+        stream.write("\n")
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -301,11 +303,14 @@ def call_ollama(prompt: str, model: str, max_output_tokens: int, opener=urllib.r
     text = response.get("response", "")
     if not text:
         raise RuntimeError("Ollama response contained no output text")
+    generated_code = extract_code(text)
+    if not generated_code:
+        raise RuntimeError("Ollama response contained no code")
     input_tokens = response.get("prompt_eval_count")
     output_tokens = response.get("eval_count")
     return {
         "model": response.get("model", model),
-        "generated_code": extract_code(text),
+        "generated_code": generated_code,
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
         "total_tokens": input_tokens + output_tokens if input_tokens is not None and output_tokens is not None else None,
@@ -387,13 +392,33 @@ def command_generate(args) -> None:
     print(f"Wrote {len(variants)} generation records to {args.output}")
 
 
+def variant_records(path: Path, variant_id: str, dataset: str | None = None) -> list[dict]:
+    records = [row for row in read_jsonl(path) if row.get("variant_id") == variant_id]
+    if not records:
+        raise ValueError(f"no generation records for variant {variant_id!r}")
+    task_ids = set()
+    for row in records:
+        task_id = row.get("task_id")
+        code = row.get("generated_code")
+        if not isinstance(task_id, str) or not task_id:
+            raise ValueError("generation records must contain non-empty task_id values")
+        if task_id in task_ids:
+            raise ValueError(f"generation records contain duplicate task ID: {task_id}")
+        if code is not None and not isinstance(code, str):
+            raise ValueError("generated_code must be a string or null")
+        if dataset is not None and row.get("dataset") not in (None, dataset):
+            raise ValueError(f"generation record dataset does not match {dataset}")
+        task_ids.add(task_id)
+    return records
+
+
 def command_export(args) -> None:
     if args.output.exists():
         raise FileExistsError(f"refusing to overwrite {args.output}")
     samples = [
         {"task_id": row["task_id"], "solution": row["generated_code"]}
-        for row in read_jsonl(args.runs)
-        if row.get("variant_id") == args.variant_id and row.get("generated_code")
+        for row in variant_records(args.runs, args.variant_id)
+        if row.get("generated_code")
     ]
     if not samples:
         raise ValueError(f"no successful generations for variant {args.variant_id!r}")
@@ -448,6 +473,8 @@ def canonical_records(records: list[dict], evaluation: dict | None = None, execu
             row["execution_error_type"] = "MissingEvaluationResult"
             row["execution_error"] = "EvalPlus returned no result for this generation"
         canonical.append(row)
+    if unexpected := {task_id: len(task_results) for task_id, task_results in results.items() if task_results}:
+        raise ValueError(f"EvalPlus returned unexpected results: {unexpected}")
     return canonical
 
 
@@ -614,9 +641,7 @@ def bisect_batch(batch):
 def command_evaluate(args) -> None:
     if args.output.exists():
         raise FileExistsError(f"refusing to overwrite {args.output}")
-    records = [row for row in read_jsonl(args.runs) if row.get("variant_id") == args.variant_id]
-    if not records:
-        raise ValueError(f"no generation records for variant {args.variant_id!r}")
+    records = variant_records(args.runs, args.variant_id, args.dataset)
     samples = [
         {"task_id": row["task_id"], "solution": row["generated_code"]}
         for row in records if row.get("generated_code")

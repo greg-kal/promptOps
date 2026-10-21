@@ -6,10 +6,14 @@ import json
 from pathlib import Path
 
 import operators
+import promptops
 from stage2_rewrites import read
 
 
 def build(source, reviews, prefix):
+    outputs=[Path(str(prefix)+suffix) for suffix in ('.json','.html','.diff')]
+    if any(path.exists() for path in outputs):
+        raise FileExistsError('refusing to overwrite report outputs')
     rows=read(source)
     manifest=json.loads(Path('data/sample_manifest.json').read_text())
     expected={(task,name) for task in manifest['task_ids'] for name in operators.OPERATORS}
@@ -32,7 +36,7 @@ def build(source, reviews, prefix):
              'screened_candidates':sum(r.get('usable_for_generation',False) for r in rows),
              'screened_exclusions':sum(not r.get('usable_for_generation',True) for r in rows),
              'generation_usage':'not measured; Stage 3','semantic_equivalence':'not established; inspect review flags'}
-    Path(str(prefix)+'.json').write_text(json.dumps(summary,indent=2)+'\n')
+    promptops.write_json(outputs[0], summary)
     lookup={(r['task_id'],r['operator']):r for r in read(reviews)}
     inspections={(r['task_id'],r['operator']):r for r in read(Path('data/week1_unchanged_codex_inspection_v3.jsonl'))}
     parts=['<!doctype html><html><head><meta charset="utf-8"><title>Week 1 live Qwen rewrite comparisons</title><style>body{font:16px system-ui;max-width:1200px;margin:32px auto;padding:16px;color:#202020}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f4f4;padding:16px}details{border-top:1px solid #ccc;padding:12px 0}summary{cursor:pointer} .columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}h1{font-size:24px}</style></head><body><h1>Week 1 live Qwen rewrite comparisons</h1><p>20 MBPP+ tasks × eight independent operators. Exact outputs, original text and unified diffs. Structural preservation does not prove semantic equivalence. Generation tokens have not been measured in this stage. This is a static review artifact; the interactive GUI is Stage 4.</p>']
@@ -53,8 +57,11 @@ def build(source, reviews, prefix):
             if note: parts.append('<p>Codex applicability inspection (not human gold): '+html.escape(note['reason'])+'</p>')
             parts.append('</details>')
     parts.append('</body></html>')
-    Path(str(prefix)+'.html').write_text('\n'.join(parts))
-    Path(str(prefix)+'.diff').write_text('\n'.join(f"# {r['task_id']} {r['operator']}\n"+(r['diff'] or ('ERROR: '+r['error'] if r['error'] else 'UNCHANGED\n')) for r in rows))
+    outputs[1].parent.mkdir(parents=True, exist_ok=True)
+    with outputs[1].open('x', encoding='utf-8') as stream:
+        stream.write('\n'.join(parts))
+    with outputs[2].open('x', encoding='utf-8') as stream:
+        stream.write('\n'.join(f"# {r['task_id']} {r['operator']}\n"+(r['diff'] or ('ERROR: '+r['error'] if r['error'] else 'UNCHANGED\n')) for r in rows))
     print(json.dumps(summary,indent=2))
 
 

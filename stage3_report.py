@@ -5,6 +5,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
+import promptops
 import stage3_generation as gen
 
 
@@ -37,6 +38,8 @@ def aggregate(pairs):
 
 
 def build(args):
+    if args.pairs.exists() or args.summary.exists():
+        raise FileExistsError('refusing to overwrite report outputs')
     rows=gen.load(args.variants);raw=gen.load(args.generations);records={r['measurement_id']:r for r in raw}
     if len(records)!=len(raw):raise ValueError('duplicate measurement')
     expected={item['measurement_id'] for item in gen.make_plan(rows)}
@@ -56,8 +59,8 @@ def build(args):
              'by_operator_changed_text_only':{op:aggregate([p for p in pairs if p['operator']==op and p['text_changed']]) for op in sorted({p['operator'] for p in pairs})},
              'measurement_reuse':raw[0]['measurement_reuse'],'correctness':'not evaluated','total_pipeline_savings':'not established',
              'latency_note':'Individual timings include runtime/cache/load effects. They are not program execution times or a controlled speed comparison.'}
-    args.pairs.write_text(''.join(json.dumps(p)+'\n' for p in pairs))
-    args.summary.write_text(json.dumps(summary,indent=2)+'\n')
+    promptops.write_jsonl(args.pairs, pairs)
+    promptops.write_json(args.summary, summary)
     print(json.dumps({k:summary[k] for k in ('unique_live_generation_calls','complete_calls','failed_calls','truncated_calls','actual_experiment_usage')},indent=2))
     print('Changed-text comparisons:',json.dumps(summary['changed_text_pairs'],indent=2))
     return summary

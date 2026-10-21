@@ -126,7 +126,10 @@ result, not universal savings.
 
 Greg supplied 72 definite human labels and one uncertain label for the 73
 changed pilot pairs. A full 73-call `equivalence-v2` Qwen calibration had no
-execution errors but falsely accepted 15 of 16 human-changed pairs (93.75%). It
-must not be used as an automatic semantic filter. Max's independent human review
-and adjudication remain pending. See WEEK3_REPORT.md and
-`data/week3_qwen_judge_evaluation.json`.
+execution errors but falsely accepted 15 of 16 Greg-labeled changed pairs
+(93.75%). Max then completed an independent review of all 73 pairs: 56 labels
+are definite, and the same saved predictions falsely accept all six Max-labeled
+changed pairs. The reviews agree on 45 of 73 pairs, so adjudication remains
+pending. The judge must not be used as an automatic semantic filter. See
+WEEK3_REPORT.md, `data/week3_qwen_judge_evaluation.json`, and
+`data/week3_qwen_judge_evaluation_max.json`.
