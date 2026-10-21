@@ -1,0 +1,671 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Max annotations · Human review</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f8;color:#20252b;font:16px/1.5 system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:32px 24px}h1{margin:0;font-size:28px}p{margin:8px 0} .intro{max-width:850px;color:#505963}.toolbar{position:sticky;top:0;background:#f6f7f8;padding:16px 0;display:flex;gap:12px;align-items:end;flex-wrap:wrap;border-bottom:1px solid #ccd1d6;z-index:1}label{display:grid;gap:4px;font-size:13px;font-weight:600}input,select{padding:10px;border:1px solid #aab2bb;border-radius:5px;background:white;font:inherit;color:inherit}input{width:300px}#count{margin-left:auto;color:#505963}article{margin:26px 0 36px;border-bottom:1px solid #ccd1d6;padding-bottom:28px}article header{display:flex;align-items:center;justify-content:space-between;gap:12px}h2{font-size:20px;margin:0 0 14px}small{font-size:14px;color:#59636d;font-weight:400;margin-left:10px}.badge{font-size:13px;padding:3px 10px;border-radius:4px;background:#e3ebe6;color:#244b36}.uncertain{background:#f4e8cb;color:#71520e}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}section{min-width:0}h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#59636d;margin:6px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monospace;background:white;border:1px solid #dce0e4;padding:18px;margin:0;min-height:145px}.note{margin-top:16px;max-width:1000px}.note strong{font-size:13px}.note p{margin:4px 0}footer{color:#59636d;font-size:13px;margin-top:28px}[hidden]{display:none!important}@media(max-width:700px){.pair{grid-template-columns:1fr}input{width:100%}main{padding:20px 14px}#count{margin-left:0}}
+</style></head><body><main><h1>Max annotations</h1><p class="intro">73 prompt comparisons · 50 equivalent · 6 changed · 17 uncertain</p><p class="intro">Max’s completed human review, exported from the annotation GUI. Source: promptops-reviews-max.jsonl. These human labels replace the previous AI annotations.</p><div class="toolbar"><label>Search prompts or notes<input id="search" type="search" placeholder="Task, wording, explanation…"></label><label>Label<select id="label"><option value="">All labels</option><option value="equivalent">Equivalent</option><option value="changed">Changed</option><option value="uncertain">Uncertain</option></select></label><label>Operator<select id="operator"><option value="">All operators</option><option>complexity_hint</option><option>compress_doc</option><option>edge_cases</option><option>io_spec</option><option>scope_limit</option></select></label><span id="count" aria-live="polite">73 pairs</span></div><div id="reviews"><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/126 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/126 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: Two numbers.
+Output: Their sum of common divisors.
+Constraints: Unspecified.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="scope_limit"><header><h2>Mbpp/126 <small>scope_limit</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of common divisors of two given numbers.
+Return only the function, no explanation.
+assert sum(10,15) == 6
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/172 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Count the number of occurrences of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/172 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: A string.
+Output: The count of occurrences of the substring &#x27;std&#x27;.
+Constraints: Unspecified.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="scope_limit"><header><h2>Mbpp/172 <small>scope_limit</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+Return only the function, no explanation.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="complexity_hint"><header><h2>Mbpp/172 <small>complexity_hint</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to count the number of occurence of the string &#x27;std&#x27; in a given string.
+Optional algorithmic suggestion (not a required bound): O(n) time, where n is the input string length.
+assert count_occurance(&quot;letstdlenstdporstd&quot;) == 3
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/250 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Count the occurrences of an element in a tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/250 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: A tuple and an element.
+Output: The count of the element in the tuple.
+Constraints: Unspecified.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="scope_limit"><header><h2>Mbpp/250 <small>scope_limit</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+Return only the function, no explanation.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/299 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/299 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to calculate the maximum aggregate from the list of tuples.
+Return only the function, no explanation.
+assert max_aggregate([(&#x27;Juan Whelan&#x27;,90),(&#x27;Sabah Colley&#x27;,88),(&#x27;Peter Nichols&#x27;,7),(&#x27;Juan Whelan&#x27;,122),(&#x27;Sabah Colley&#x27;,84)])==(&#x27;Juan Whelan&#x27;, 212)
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/395 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/395 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: A string.
+Output: The first non-repeated character in the string.
+Constraints: Unspecified.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/395 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+Return only the function, no explanation.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="changed" data-operator="complexity_hint"><header><h2>Mbpp/395 <small>complexity_hint</small></h2><span class="badge changed">Changed</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the first non-repeated character in a given string.
+
+Suggestion: Use a dictionary to count occurrences of each character. First pass through the string to populate the dictionary with character counts. Second pass to find the first character with a count of one. This approach has a time complexity of O(n), where n is the length of the string.
+assert first_non_repeating_character(&quot;abcabc&quot;) == None
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/404 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/404 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: Two numbers.
+Output: Their minimum.
+Constraints: Unspecified.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/404 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+Return only the function, no explanation.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="changed" data-operator="complexity_hint"><header><h2>Mbpp/404 <small>complexity_hint</small></h2><span class="badge changed">Changed</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the minimum of two numbers.
+
+Suggestion: The time complexity of finding the minimum of two numbers is O(1), as it involves a simple comparison operation.
+assert minimum(1,2) == 1
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/421 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Concatenate each element of a tuple using a specified delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/421 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to concatenate each element of tuple by the delimiter.
+Return only the function, no explanation.
+assert concatenate_tuple((&quot;ID&quot;, &quot;is&quot;, 4, &quot;UTS&quot;) ) == &#x27;ID-is-4-UTS&#x27;
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/435 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/435 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: A number.
+Output: The last digit of the number.
+Constraints: Unspecified.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="edge_cases"><header><h2>Mbpp/435 <small>edge_cases</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number. Edge case: If the given number is 0, the last digit should be 0.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/435 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+Return only the function, no explanation.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="changed" data-operator="complexity_hint"><header><h2>Mbpp/435 <small>complexity_hint</small></h2><span class="badge changed">Changed</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the last digit of a given number.
+
+Suggestion: The last digit of a number can be found using the modulus operator. The time complexity of this operation is O(1) since it involves a single modulus operation. Define the size variable as n, where n is the number of digits in the given number.
+assert last_Digit(123) == 3
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/474 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/474 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+Return only the function, no explanation.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="complexity_hint"><header><h2>Mbpp/474 <small>complexity_hint</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to replace characters in a string.
+
+Suggestion: The function can iterate through the string once, replacing each character as needed. This approach has a time complexity of O(n), where n is the length of the string.
+assert replace_char(&quot;polygon&quot;,&#x27;y&#x27;,&#x27;l&#x27;)==(&quot;pollgon&quot;)
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/562 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/562 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: A list of lists.
+Output: The length of the longest sublist.
+Constraints: Unspecified.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/562 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+Return only the function, no explanation.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="complexity_hint"><header><h2>Mbpp/562 <small>complexity_hint</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the length of the longest sublists.
+
+Suggestion: Define `n` as the number of sublists in the input list. The function can iterate through each sublist, calculate its length, and keep track of the maximum length encountered. This approach has a time complexity of O(n), where n is the number of sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/573 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/573 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: A list of numbers.
+Output: The product of the unique numbers in the list.
+Constraints: Unspecified.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="edge_cases"><header><h2>Mbpp/573 <small>edge_cases</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list. Edge case: If the list contains only one unique number, the product should be that number.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/573 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+Return only the function, no explanation.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="complexity_hint"><header><h2>Mbpp/573 <small>complexity_hint</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to calculate the product of the unique numbers in a given list.
+
+Suggestion: Use a set to store unique numbers, which allows for average O(1) time complexity for insertions and lookups. The overall time complexity of this approach is O(n), where n is the number of elements in the list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/583 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Return the nth Catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/583 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: An integer n.
+Output: The nth Catalan number.
+Constraints: Unspecified.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/583 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+Return only the function, no explanation.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="changed" data-operator="complexity_hint"><header><h2>Mbpp/583 <small>complexity_hint</small></h2><span class="badge changed">Changed</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function which returns nth catalan number.
+
+Suggestion: The nth Catalan number can be computed using dynamic programming with a time complexity of O(n^2). Define `n` as the size variable representing the index of the Catalan number to compute.
+assert catalan_number(10)==16796
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/614 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Find the cumulative sum of all the values in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/614 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: A tuple list.
+Output: The cumulative sum of all values in the tuple list.
+Constraints: Unspecified.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="changed" data-operator="scope_limit"><header><h2>Mbpp/614 <small>scope_limit</small></h2><span class="badge changed">Changed</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+Return only the function, no explanation.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/619 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/619 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: A string containing numbers and non-numeric characters.
+Output: The string with all numbers moved to the end, preserving their order.
+Constraints: Unspecified.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="edge_cases"><header><h2>Mbpp/619 <small>edge_cases</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string. Edge case: If the string contains no numbers, the function should return the original string unchanged.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/619 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+Return only the function, no explanation.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="complexity_hint"><header><h2>Mbpp/619 <small>complexity_hint</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to move all the numbers to the end of the given string.
+
+Suggestion:
+- Define `n` as the length of the input string.
+- Traverse the string once to separate characters and numbers, achieving a time complexity of O(n).
+assert move_num(&#x27;I1love143you55three3000thousand&#x27;) == &#x27;Iloveyouthreethousand1143553000&#x27;
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/630 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/630 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: A coordinate tuple.
+Output: All adjacent coordinates.
+Constraints: Unspecified.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/630 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+Return only the function, no explanation.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/633 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Find the sum of XOR of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/633 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: A list of numbers.
+Output: The sum of the XOR of all pairs of numbers in the list.
+Constraints: Unspecified.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/633 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+Return only the function, no explanation.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="changed" data-operator="complexity_hint"><header><h2>Mbpp/633 <small>complexity_hint</small></h2><span class="badge changed">Changed</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+
+Suggestion:
+Let \( n \) be the length of the list. A naive approach would involve iterating over all pairs, resulting in a time complexity of \( O(n^2) \). However, a more efficient approach can be achieved by leveraging bitwise operations. By iterating through each bit position and counting the number of 0s and 1s at that position across all numbers, we can compute the contribution of each bit to the overall XOR sum. This approach has a time complexity of \( O(n \cdot b) \), where \( b \) is the number of bits in the largest number, which is typically a constant for fixed-size integers.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/67 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/67 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to find the number of ways to partition a set of Bell numbers.
+Return only the function, no explanation.
+assert bell_number(2)==2
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/741 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Check whether all characters in a string are the same.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/741 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: A string.
+Output: A boolean indicating whether all characters in the string are the same.
+Constraints: Unspecified.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/741 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+Return only the function, no explanation.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="complexity_hint"><header><h2>Mbpp/741 <small>complexity_hint</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a python function to check whether all the characters are same or not.
+
+Suggestion: The function can iterate through the string once, comparing each character to the first character. This approach has a time complexity of O(n), where n is the length of the string.
+assert all_Characters_Same(&quot;python&quot;) == False
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/762 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Check whether the given month number contains 30 days. Months are given as numbers from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/762 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: A month number from 1 to 12.
+Output: A boolean indicating whether the month has 30 days.
+Constraints: Unspecified.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="edge_cases"><header><h2>Mbpp/762 <small>edge_cases</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+
+Edge case: If the month number is 4 (April), the function should return True, as April contains 30 days.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="scope_limit"><header><h2>Mbpp/762 <small>scope_limit</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+Return only the function, no explanation.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="complexity_hint"><header><h2>Mbpp/762 <small>complexity_hint</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+
+Suggestion: The function can be implemented with a constant time complexity, O(1), by using a set to store the month numbers that have 30 days. The function can then check if the given month number is in the set. This approach is efficient because checking membership in a set is an O(1) operation. Define the size variable `n` as the number of months with 30 days, which is 4 in this case (April, June, September, and November).
+assert check_monthnumber_number(6)==True
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="compress_doc"><header><h2>Mbpp/84 <small>compress_doc</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="io_spec"><header><h2>Mbpp/84 <small>io_spec</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Input: An integer n.
+Output: The nth number in the Newman-Conway sequence.
+Constraints: Unspecified.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="uncertain" data-operator="scope_limit"><header><h2>Mbpp/84 <small>scope_limit</small></h2><span class="badge uncertain">Uncertain</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+Return only the function, no explanation.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article><article data-label="equivalent" data-operator="complexity_hint"><header><h2>Mbpp/84 <small>complexity_hint</small></h2><span class="badge equivalent">Equivalent</span></header><div class="pair"><section><h3>Original prompt</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section><section><h3>Rewritten prompt</h3><pre>&quot;&quot;&quot;
+Write a function to find the nth number in the newman conway sequence.
+
+Suggestion: The Newman-Conway sequence can be computed using dynamic programming with a time complexity of O(n). Define `n` as the size of the sequence to be computed. Use an array `dp` where `dp[i]` stores the ith number in the sequence. Initialize `dp[1] = 1` and `dp[2] = 1`. For `i` from 3 to `n`, compute `dp[i] = dp[dp[i-1]] + dp[i - dp[i-1]]`. The nth number in the sequence is `dp[n]`.
+assert sequence(10) == 6
+&quot;&quot;&quot;
+</pre></section></div><div class="note"><strong>Max · Human review</strong><p>No written note; Max saved a label only.</p></div></article></div><footer>Source: promptops-reviews-max.jsonl · Snapshot of the saved human annotations. This viewer does not edit or submit reviews.</footer></main><script>
+const articles=[...document.querySelectorAll('article')];const search=document.getElementById('search'),label=document.getElementById('label'),operator=document.getElementById('operator');function filter(){let count=0;for(const a of articles){const show=(!label.value||a.dataset.label===label.value)&&(!operator.value||a.dataset.operator===operator.value)&&a.textContent.toLowerCase().includes(search.value.toLowerCase());a.hidden=!show;if(show)count++;}document.getElementById('count').textContent=count+' of 73 pairs';}for(const control of [search,label,operator])control.addEventListener('input',filter);
+</script></body></html>
