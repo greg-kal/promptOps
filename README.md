@@ -4,6 +4,7 @@ Local experiment harness for the Kalman–Kemper semantic prompt-optimization pr
 
 - [Phase 1 pipeline](docs/research/phase-1-pipeline.md)
 - [Dataset and model decisions](docs/research/dataset-and-model-decisions.md)
+- [Current project readout](docs/project/project-readout.md)
 
 ## Path conventions
 
@@ -14,7 +15,7 @@ promptOps/
 ├── promptops.py                 # CLI and pipeline implementation
 ├── *.py                         # small, directly runnable research utilities
 ├── data/                        # checked-in, path-stable experiment inputs/evidence
-│   ├── confirmatory/            # frozen Qwen confirmation records
+│   ├── confirmatory/            # frozen Qwen and exploratory Llama evidence
 │   └── *.json[l]                # manifests and stage evidence, hash-verified in place
 ├── docs/
 │   ├── guides/                  # operating and reproduction guides
@@ -27,6 +28,7 @@ promptOps/
 │   ├── adjudication/            # label-adjudication workbook
 │   └── reviews/                 # saved review data and static viewers
 ├── gui/                         # local review application assets
+├── scripts/                     # host checks for external measurement environments
 ├── tests/
 │   ├── test_promptops.py
 │   └── fixtures/                # checked-in pass/fail/timeout inputs
@@ -143,6 +145,8 @@ promptops coffe-smoke --index 0 --output runs/coffe-smoke.json
 
 COFFE instruction measurements require one consistent Linux host with Docker, Python 3.10+, and Linux perf-event access. The macOS command only verifies dataset loading and records the environment contract.
 
+Provision and validate the dedicated Linux host with the [COFFE host guide](docs/guides/coffe-linux-host.md). Do not use Docker Desktop on macOS as a substitute for the required Linux perf-event check.
+
 ## Dataset cache override
 
 By default, EvalPlus releases are cached under `.cache/evalplus/` and COFFE prompts under `.cache/coffe/`. To place both under another cache root, point `PROMPTOPS_CACHE_DIR` at its EvalPlus subdirectory:
@@ -189,3 +193,8 @@ increased 1.59% on MBPP+ and decreased 11.11% on HumanEval+, so the result does
 not establish universal token savings. The Qwen equivalence judge falsely
 accepted 15 of 16 human-changed pairs and must not be used as an automatic
 semantic filter.
+
+The exploratory Llama 3.1 8B MBPP+ transfer records are also preserved under
+`data/confirmatory/`. They met the same predeclared correctness-equivalence
+criterion but did not show meaningful generation-token savings; see the
+[project readout](docs/project/project-readout.md) for scope and limitations.
