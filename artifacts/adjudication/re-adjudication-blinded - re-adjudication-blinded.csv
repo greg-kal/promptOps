@@ -1,0 +1,288 @@
+blind_review_id,original_prompt,rewritten_prompt,reviewer_name,decision,rationale
+R-5a087bd81961,"""""""
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(""abcabc"") == None
+""""""
+","""""""
+Write a python function to find the first non-repeated character in a given string.
+Return only the function, no explanation.
+assert first_non_repeating_character(""abcabc"") == None
+""""""
+",GM,no change,"the task is made clearer, but the semantics of what is being asked is not strictly changed"
+R-b8b467bfbf99,"""""""
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+""""""
+","""""""
+Input: A month number from 1 to 12.
+Output: A boolean indicating whether the month has 30 days.
+Constraints: Unspecified.
+assert check_monthnumber_number(6)==True
+""""""
+",GM,no change,maybe we make another operator for removing the constraints:... str
+R-fc5cc813b24c,"""""""
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+""""""
+","""""""
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+Return only the function, no explanation.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+""""""
+",GM,no change,
+R-0ad81a66b15c,"""""""
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+""""""
+","""""""
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+
+Suggestion: The function can be implemented with a constant time complexity, O(1), by using a set to store the month numbers that have 30 days. The function can then check if the given month number is in the set. This approach is efficient because checking membership in a set is an O(1) operation. Define the size variable `n` as the number of months with 30 days, which is 4 in this case (April, June, September, and November).
+assert check_monthnumber_number(6)==True
+""""""
+",GM,uncertain,
+R-90b4df797a25,"""""""
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+""""""
+","""""""
+Write a python function to calculate the product of the unique numbers in a given list.
+
+Suggestion: Use a set to store unique numbers, which allows for average O(1) time complexity for insertions and lookups. The overall time complexity of this approach is O(n), where n is the number of elements in the list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+""""""
+",GM,uncertain,
+R-31d77ba81aee,"""""""
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+""""""
+","""""""
+Write a python function to find the length of the longest sublists.
+Return only the function, no explanation.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+""""""
+",GM,no change,
+R-5f3b6a1afcbf,"""""""
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+""""""
+","""""""
+Write a python function to find the last digit of a given number.
+Return only the function, no explanation.
+assert last_Digit(123) == 3
+""""""
+",GM,no change,
+R-fde67406dc33,"""""""
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+""""""
+","""""""
+Write a function which returns nth catalan number.
+Return only the function, no explanation.
+assert catalan_number(10)==16796
+""""""
+",GM,no change,
+R-5b9a58fabbff,"""""""
+Write a function to move all the numbers to the end of the given string.
+assert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+""""""
+","""""""
+Write a function to move all the numbers to the end of the given string. Edge case: If the string contains no numbers, the function should return the original string unchanged.
+assert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+""""""
+",GM,uncertain,
+R-b0610102f1cc,"""""""
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+""""""
+","""""""
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+
+Edge case: If the month number is 4 (April), the function should return True, as April contains 30 days.
+assert check_monthnumber_number(6)==True
+""""""
+",GM,uncertain,
+R-59fd74d3bf83,"""""""
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+""""""
+","""""""
+Write a function to find the nth number in the newman conway sequence.
+Return only the function, no explanation.
+assert sequence(10) == 6
+""""""
+",GM,no change,
+R-ec706ddf0a36,"""""""
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+""""""
+","""""""
+Write a python function to calculate the product of the unique numbers in a given list. Edge case: If the list contains only one unique number, the product should be that number.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+""""""
+",GM,uncertain,
+R-3f473ef63547,"""""""
+Write a function to move all the numbers to the end of the given string.
+assert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+""""""
+","""""""
+Write a function to move all the numbers to the end of the given string.
+Return only the function, no explanation.
+assert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+""""""
+",GM,no change,
+R-e4da7b560f78,"""""""
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+""""""
+","""""""
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+Return only the function, no explanation.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+""""""
+",GM,no change,
+R-3c9851c87771,"""""""
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+""""""
+","""""""
+Write a python function to find the minimum of two numbers.
+Return only the function, no explanation.
+assert minimum(1,2) == 1
+""""""
+",GM,no change,
+R-5f5916475177,"""""""
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(""python"") == False
+""""""
+","""""""
+Write a python function to check whether all the characters are same or not.
+
+Suggestion: The function can iterate through the string once, comparing each character to the first character. This approach has a time complexity of O(n), where n is the length of the string.
+assert all_Characters_Same(""python"") == False
+""""""
+",GM,uncertain,
+R-e66e72e9e4af,"""""""
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((""ID"", ""is"", 4, ""UTS"") ) == 'ID-is-4-UTS'
+""""""
+","""""""
+Write a function to concatenate each element of tuple by the delimiter.
+Return only the function, no explanation.
+assert concatenate_tuple((""ID"", ""is"", 4, ""UTS"") ) == 'ID-is-4-UTS'
+""""""
+",GM,no change,
+R-b5352b4d31a3,"""""""
+Write a function to move all the numbers to the end of the given string.
+assert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+""""""
+","""""""
+Write a function to move all the numbers to the end of the given string.
+
+Suggestion: 
+- Define `n` as the length of the input string.
+- Traverse the string once to separate characters and numbers, achieving a time complexity of O(n).
+assert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+""""""
+",GM,uncertain,
+R-8fb38e8b1d82,"""""""
+Write a function to count the number of occurence of the string 'std' in a given string.
+assert count_occurance(""letstdlenstdporstd"") == 3
+""""""
+","""""""
+Write a function to count the number of occurence of the string 'std' in a given string.
+Optional algorithmic suggestion (not a required bound): O(n) time, where n is the input string length.
+assert count_occurance(""letstdlenstdporstd"") == 3
+""""""
+",GM,uncertain,
+R-be0ffe9e999a,"""""""
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+""""""
+","""""""
+Write a function to find the number of ways to partition a set of Bell numbers.
+Return only the function, no explanation.
+assert bell_number(2)==2
+""""""
+",GM,no change,
+R-8e90dee4e726,"""""""
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+""""""
+","""""""
+Write a function to find the nth number in the newman conway sequence.
+
+Suggestion: The Newman-Conway sequence can be computed using dynamic programming with a time complexity of O(n). Define `n` as the size of the sequence to be computed. Use an array `dp` where `dp[i]` stores the ith number in the sequence. Initialize `dp[1] = 1` and `dp[2] = 1`. For `i` from 3 to `n`, compute `dp[i] = dp[dp[i-1]] + dp[i - dp[i-1]]`. The nth number in the sequence is `dp[n]`.
+assert sequence(10) == 6
+""""""
+",GM,uncertain,
+R-9f2d7d5e8ceb,"""""""
+Write a function to replace characters in a string.
+assert replace_char(""polygon"",'y','l')==(""pollgon"")
+""""""
+","""""""
+Write a function to replace characters in a string.
+Return only the function, no explanation.
+assert replace_char(""polygon"",'y','l')==(""pollgon"")
+""""""
+",GM,no change,
+R-7efa1fdcc3e8,"""""""
+Write a function to calculate the maximum aggregate from the list of tuples.
+assert max_aggregate([('Juan Whelan',90),('Sabah Colley',88),('Peter Nichols',7),('Juan Whelan',122),('Sabah Colley',84)])==('Juan Whelan', 212)
+""""""
+","""""""
+Write a function to calculate the maximum aggregate from the list of tuples.
+Return only the function, no explanation.
+assert max_aggregate([('Juan Whelan',90),('Sabah Colley',88),('Peter Nichols',7),('Juan Whelan',122),('Sabah Colley',84)])==('Juan Whelan', 212)
+""""""
+",GM,no change,
+R-d04648a0e7b4,"""""""
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+""""""
+","""""""
+Write a python function to find the last digit of a given number. Edge case: If the given number is 0, the last digit should be 0.
+assert last_Digit(123) == 3
+""""""
+",GM,uncertain,
+R-cb2bf9413cf1,"""""""
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+""""""
+","""""""
+Write a python function to find the length of the longest sublists.
+
+Suggestion: Define `n` as the number of sublists in the input list. The function can iterate through each sublist, calculate its length, and keep track of the maximum length encountered. This approach has a time complexity of O(n), where n is the number of sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+""""""
+",GM,uncertain,
+R-de8f41c5c7dd,"""""""
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+""""""
+","""""""
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+Return only the function, no explanation.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+""""""
+",GM,no change,
+R-6aa98a0aab46,"""""""
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+""""""
+","""""""
+Write a python function to calculate the product of the unique numbers in a given list.
+Return only the function, no explanation.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+""""""
+",GM,no change,
+R-474d7837d2d6,"""""""
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(""python"") == False
+""""""
+","""""""
+Write a python function to check whether all the characters are same or not.
+Return only the function, no explanation.
+assert all_Characters_Same(""python"") == False
+""""""
+",GM,no change,
