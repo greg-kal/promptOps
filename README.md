@@ -190,9 +190,24 @@ results, the 73-pair human semantic audit, and the full judge calibration.
 The confirmatory `normalize_instruction_v1` variant met the predeclared
 correctness-equivalence criterion on both datasets. Total generation tokens
 increased 1.59% on MBPP+ and decreased 11.11% on HumanEval+, so the result does
-not establish universal token savings. The Qwen equivalence judge falsely
-accepted 15 of 16 human-changed pairs and must not be used as an automatic
-semantic filter.
+not establish universal token savings. A later joint adjudication produced 57
+equivalent, five changed, and 11 uncertain labels across the 73-pair pilot. The
+Qwen equivalence judge falsely accepted all five definite changed prompts and
+must not be used as an automatic semantic filter.
+
+To test a more conservative ledger, counterexample, and second-review judge
+without changing that frozen evidence, run a separately named calibration:
+
+```bash
+python3 calibrate_judge.py \
+  --labels data/adjudicated_semantic_labels.jsonl \
+  --out runs/judge-ledger-calibration.jsonl \
+  --report runs/judge-ledger-calibration-report.json
+```
+
+It creates a deterministic, stratified development/held-out split, saves both
+model passes, and reports false equivalences separately. Tune prompts or models
+only against the development partition; treat the held-out report as the result.
 
 The exploratory Llama 3.1 8B MBPP+ transfer records are also preserved under
 `data/confirmatory/`. They met the same predeclared correctness-equivalence

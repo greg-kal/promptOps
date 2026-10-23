@@ -133,3 +133,17 @@ changed pairs. The reviews agree on 45 of 73 pairs, so adjudication remains
 pending. The judge must not be used as an automatic semantic filter. See
 [The Week 3 report](week-3.md), `data/week3_qwen_judge_evaluation.json`, and
 `data/week3_qwen_judge_evaluation_max.json`.
+
+## Post-Week 3 adjudication update (2026-10-22)
+
+Greg and Max jointly adjudicated the 28 pairs on which their initial reviews
+disagreed. The resulting 73-pair human gold set is stored in
+`data/adjudicated_semantic_labels.jsonl`: 57 equivalent, five changed, and 11
+uncertain labels. It preserves both initial labels and identifies whether the
+final label came from initial agreement or joint re-adjudication.
+
+Re-evaluating the saved 73 Qwen judge predictions against this gold set gives
+62 definite labels, 91.94% conditional accuracy, and 100% false acceptance
+among the five changed labels: the judge marked all five changed prompts
+equivalent. It remains unsuitable as an automatic semantic filter. The derived
+report is `data/week3_qwen_judge_evaluation_adjudicated.json`.

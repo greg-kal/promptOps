@@ -94,14 +94,18 @@ Greg reviewed the 73 changed pilot pairs as 56 equivalent, 16 changed, and 1
 uncertain. Max independently recorded 50 equivalent, 6 changed, and 17
 uncertain. The reviewers agree on 45 pairs and disagree on 28.
 
-The adjudication workbook contains those 28 unresolved pairs. It has no final
-labels yet, so exploratory transformations must not be promoted using an
-unresolved review set.
+Greg and Max jointly re-adjudicated the 28 disagreements. The resulting gold
+set contains 57 equivalent, 5 changed, and 11 uncertain labels. The 45 initial
+agreements remain unchanged; the joint review supplies the final label for each
+prior disagreement. `compress_doc`, `io_spec`, and `scope_limit` are entirely
+equivalent in this pilot; `complexity_hint` has 5 changed and 7 uncertain pairs;
+and all 4 `edge_cases` pairs remain uncertain.
 
-The Qwen equivalence judge returned decisions for all 73 pairs but falsely
-accepted 15 of Greg's 16 changed prompts and all 6 of Max's definite changed
-prompts. It is therefore retained as a failed calibration result, not used as
-an automated semantic filter.
+The Qwen equivalence judge returned decisions for all 73 pairs and has 91.9%
+conditional accuracy across the 62 definite adjudicated labels. That headline
+is unsafe: it falsely accepted all 5 adjudicated changed prompts. It is
+therefore retained as a failed calibration result, not used as an automated
+semantic filter.
 
 ### Exploratory Llama transfer
 
@@ -137,20 +141,20 @@ repetitions, and exclusions with any result.
 
 ### Exploratory rewrite styles
 
-The 28 adjudications remain the gate for deciding whether `compress_doc`,
-`scope_limit`, or `io_spec` deserve further experiments. `complexity_hint` and
-`edge_cases` are currently negative controls: they demonstrate how helpful-
-looking additions can change the task.
+The semantic gate is complete for this pilot. `compress_doc`, `scope_limit`,
+and `io_spec` are eligible exploratory candidates. `complexity_hint` and
+`edge_cases` remain negative controls: they demonstrate how helpful-looking
+additions can change the task or remain too ambiguous to promote.
 
 ## Next steps
 
-1. Finish the 28 human-human adjudications. Enter one final label and concise
-   rationale per pair while preserving both original reviews.
-2. Provision one dedicated Linux COFFE host, run the preflight, and either
+1. Provision one dedicated Linux COFFE host, run the preflight, and either
    produce a reproducible fixed-host instruction-count result on comparable
    correct outputs or explicitly omit runtime claims.
-3. Regenerate all tables and figures from the checked-in canonical Qwen and
+2. Regenerate all tables and figures from the checked-in canonical Qwen and
    Llama records. Keep the Llama result labeled exploratory.
+3. Test any revised semantic judge only as a separately labeled, held-out
+   calibration experiment; it may triage risk but cannot certify equivalence.
 4. Freeze a release tag and evidence manifest that links every reported number
    to a source file and exact command.
 5. Write the final paper around the evidence actually obtained: a reproducible
@@ -167,6 +171,8 @@ looking additions can change the task.
   plus static comparison viewers.
 - `artifacts/adjudication/promptops_label_adjudication.xlsx`: the 28-pair
   human-review adjudication ledger.
+- `data/adjudicated_semantic_labels.jsonl`: the 73-pair human gold set with
+  both initial labels and joint-adjudication provenance.
 - `docs/guides/coffe-linux-host.md`: Linux-host setup and measurement boundary.
 - `docs/proposal/source/main.tex`: project questions, analysis plan, and
   decision-gated timeline.
