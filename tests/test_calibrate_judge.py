@@ -14,6 +14,12 @@ def row(number, label):
 
 
 class CalibrationTests(unittest.TestCase):
+    def test_unspecified_constraints_are_removed_from_comparison(self):
+        prompt = json.loads(calibrate_judge._pair_prompt(
+            "Task\n", "Input: x\nConstraints: Unspecified.\nOutput: y\n", "mbpp"))
+        self.assertEqual(prompt["original"], "Task\n")
+        self.assertEqual(prompt["rewritten"], "Input: x\nOutput: y\n")
+
     def test_split_is_reproducible_and_stratified(self):
         rows = [row(index, label) for index, label in enumerate(["equivalent"] * 6 + ["changed"] * 3 + ["uncertain"] * 3)]
         first = calibrate_judge.split_rows(rows, 19, .3)
@@ -40,6 +46,11 @@ class CalibrationTests(unittest.TestCase):
         for item, verdict in zip(rows, ("equivalent", "equivalent")):
             item["calibration"] = {"verdict": verdict}
         result = calibrate_judge.metrics(rows)
+        self.assertEqual(result["automatic_acceptances"], 2)
+        self.assertEqual(result["automatic_acceptance_rate"], 1)
+        self.assertEqual(result["automatic_acceptance_precision"], .5)
+        self.assertEqual(result["equivalent_recall"], 1)
+        self.assertEqual(result["changed_recall"], 0)
         self.assertEqual(result["false_equivalent"], 1)
         self.assertEqual(result["false_acceptance_rate_among_changed"], 1)
 

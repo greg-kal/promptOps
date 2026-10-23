@@ -1,0 +1,96 @@
+id,task_id,operator,original,rewritten,prior_human_label,judge_verdict,primary_verdict,primary_reason,audit_verdict,audit_reason,readjudicated_label,readjudication_rationale,readjudicator
+05bf31b92f876f1525d1ff5928d2a1e74504f700fd00dc6aa3687990cf16f130,Mbpp/741,io_spec,"""""""
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(""python"") == False
+""""""
+","""""""
+Input: A string.
+Output: A boolean indicating whether all characters in the string are the same.
+Constraints: Unspecified.
+assert all_Characters_Same(""python"") == False
+""""""
+",equivalent,changed,uncertain,"The original specification does not provide any constraints or edge cases, while the rewritten version mentions 'Unspecified' constraints. This ambiguity makes it unclear if there are additional requirements that could affect the acceptable behavior of the function.",changed,"The original specification does not provide any constraints or edge cases, while the rewritten version mentions 'Unspecified' constraints. This ambiguity makes it unclear if there are additional requirements that could affect the acceptable behavior of the function.",changed,,GM
+19c03667b223c64533dd7398017664a2cddda7aeb5252687aaa24dccbf6e1f30,Mbpp/395,scope_limit,"""""""
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(""abcabc"") == None
+""""""
+","""""""
+Write a python function to find the first non-repeated character in a given string.
+Return only the function, no explanation.
+assert first_non_repeating_character(""abcabc"") == None
+""""""
+",equivalent,changed,uncertain,"The original specification does not explicitly state whether the function should return the character itself or its index. The rewritten specification implies that only the function is required, but it does not clarify if the output should be the character or its index.",changed,"The original specification does not explicitly state whether the function should return the character itself or its index. The rewritten specification implies that only the function is required, but it does not clarify if the output should be the character or its index.",changed,,GM
+7bcf5a093238a5d01cb7b7bd4854364f9be77bd3d47f71bd3f8a50a184c66681,Mbpp/126,scope_limit,"""""""
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+""""""
+","""""""
+Write a python function to find the sum of common divisors of two given numbers.
+Return only the function, no explanation.
+assert sum(10,15) == 6
+""""""
+",equivalent,changed,uncertain,"The original specification does not explicitly state whether the function should return the sum of common divisors or if there are additional requirements. The rewritten specification clarifies that only the function should be returned, but it does not provide any new information about the behavior or constraints of the function.",changed,"The original specification does not explicitly state whether the function should return the sum of common divisors or if there are additional requirements. The rewritten specification clarifies that only the function should be returned, but it does not provide any new information about the behavior or constraints of the function.",changed,,GM
+8cf85f244297034591d3de9a2378e8ea85be4274ffab9c4313075ac556176e98,Mbpp/404,scope_limit,"""""""
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+""""""
+","""""""
+Write a python function to find the minimum of two numbers.
+Return only the function, no explanation.
+assert minimum(1,2) == 1
+""""""
+",equivalent,changed,uncertain,"The original specification does not explicitly state whether the function should be standalone or if additional explanations are allowed. The rewritten specification clarifies that only the function should be returned, but this is an inference from the phrasing rather than a strict requirement.",changed,"The original specification does not explicitly state whether the function should be standalone or if additional explanations are allowed. The rewritten specification clarifies that only the function should be returned, but this is an inference from the phrasing rather than a strict requirement.",changed,,GM
+8dc1d616114cfb3acd318d815c7bb0aabd8e9097484e1b657165c8b045f38911,Mbpp/84,io_spec,"""""""
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+""""""
+","""""""
+Input: An integer n.
+Output: The nth number in the Newman-Conway sequence.
+Constraints: Unspecified.
+assert sequence(10) == 6
+""""""
+",equivalent,changed,uncertain,"The original specification does not provide any constraints or algorithmic method, while the rewritten version explicitly states 'Unspecified' for constraints. This ambiguity makes it unclear if there are additional requirements that could affect the acceptable solution space.",changed,"The original specification does not provide any constraints or algorithmic method, while the rewritten version explicitly states 'Unspecified' for constraints. This ambiguity makes it unclear if there are additional requirements that could affect the acceptable solution space.",changed,,GM
+a0f3201e393f599a276a20bfdee88b5e7868bd9b54240240328b6e19e63865d1,Mbpp/583,io_spec,"""""""
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+""""""
+","""""""
+Input: An integer n.
+Output: The nth Catalan number.
+Constraints: Unspecified.
+assert catalan_number(10)==16796
+""""""
+",equivalent,changed,uncertain,"The original specification does not provide any constraints or edge cases, while the rewritten version explicitly states 'Constraints: Unspecified.' This ambiguity makes it unclear if there are any additional requirements that need to be considered.",changed,"The original specification does not provide any constraints or edge cases, while the rewritten version explicitly states 'Constraints: Unspecified.' This ambiguity makes it unclear if there are any additional requirements that need to be considered.",changed,,GM
+bcb88d84dd7dd7d376a95d65cd734e0c575f6ca2b21ea9fc1e92bed677ef1525,Mbpp/741,scope_limit,"""""""
+Write a python function to check whether all the characters are same or not.
+assert all_Characters_Same(""python"") == False
+""""""
+","""""""
+Write a python function to check whether all the characters are same or not.
+Return only the function, no explanation.
+assert all_Characters_Same(""python"") == False
+""""""
+",equivalent,changed,uncertain,"The original specification does not explicitly state whether the function should return a value or not. The rewritten specification clarifies that only the function should be returned, without any explanation. This could imply that the original specification might have allowed for additional output or explanation, but since it is not specified, we cannot definitively say if there is a difference in acceptable behavior.",changed,"The original specification does not explicitly state whether the function should return a value or not. The rewritten specification clarifies that only the function should be returned, without any explanation. This could imply that the original specification might have allowed for additional output or explanation, but since it is not specified, we cannot definitively say if there is a difference in acceptable behavior.",changed,,GM
+e103f8fe756cc639f4eacc838b9c63a71f480812e2fa07d6e479b44c18850160,Mbpp/395,io_spec,"""""""
+Write a python function to find the first non-repeated character in a given string.
+assert first_non_repeating_character(""abcabc"") == None
+""""""
+","""""""
+Input: A string.
+Output: The first non-repeated character in the string.
+Constraints: Unspecified.
+assert first_non_repeating_character(""abcabc"") == None
+""""""
+",equivalent,changed,uncertain,"The original specification does not explicitly state that the function should return `None` if no non-repeated character is found, while the rewritten specification implies this by providing an example where the output is `None`. The ambiguity in the original specification regarding what to return when no non-repeated character exists makes it uncertain whether the two specifications are semantically equivalent.",changed,"The original specification does not explicitly state that the function should return `None` if no non-repeated character is found, while the rewritten specification implies this by providing an example where the output is `None`. The ambiguity in the original specification regarding what to return when no non-repeated character exists makes it uncertain whether the two specifications are semantically equivalent.",changed,,GM
+eb257e8a942a80e0c58fe5653296b66ceb8be0dc9e123fe6d16e471a6045038f,Mbpp/762,io_spec,"""""""
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+""""""
+","""""""
+Input: A month number from 1 to 12.
+Output: A boolean indicating whether the month has 30 days.
+Constraints: Unspecified.
+assert check_monthnumber_number(6)==True
+""""""
+",equivalent,changed,uncertain,"The original specification does not provide explicit constraints or edge cases, while the rewritten version mentions 'Unspecified' constraints. This ambiguity makes it unclear if there are any additional requirements that could lead to different acceptable behaviors.",changed,"The original specification does not provide explicit constraints or edge cases, while the rewritten version mentions 'Unspecified' constraints. This ambiguity makes it unclear if there are any additional requirements that could lead to different acceptable behaviors.",changed,,GM

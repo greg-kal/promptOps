@@ -1,0 +1,208 @@
+id,task_id,operator,original,rewritten,prior_human_label,judge_verdict,primary_verdict,primary_reason,audit_verdict,audit_reason,readjudicated_label,readjudication_rationale,readjudicator
+028d580c3991fe6bb0723b2cba17c1b95ac63cf83d2053d22fa50ec849415698,Mbpp/762,compress_doc,"""""""
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+""""""
+","""""""
+Check whether the given month number contains 30 days. Months are given as numbers from 1 to 12.
+assert check_monthnumber_number(6)==True
+""""""
+",equivalent,changed,uncertain,"The original and rewritten specifications have the same inputs, outputs, edge cases, side effects, examples, algorithm/method requirements, and performance constraints. The only difference is a minor change in wording ('whether the given month number contains 30 days or not' vs 'whether the given month number contains 30 days'), which does not alter the acceptable behavior or solution space.",changed,"The original specification includes 'or not' at the end of the description, which could imply that the function should explicitly return False for months with 31 days or February. This is not clearly stated in the rewritten version, leading to uncertainty about the acceptable behavior.",equivalent,semantic equivalence with separate linguistic features,GM
+101f0aae80f6e3ab8b124c1754d495e58aec2e1775796baaf46b437dd263891e,Mbpp/573,io_spec,"""""""
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+""""""
+","""""""
+Input: A list of numbers.
+Output: The product of the unique numbers in the list.
+Constraints: Unspecified.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+""""""
+",equivalent,changed,uncertain,"The original specification provides an example with a specific input and output, while the rewritten version does not specify any constraints. The lack of constraints in the rewritten version makes it unclear if there are any limitations on the function's behavior or performance.",changed,"The original specification provides an example with a specific input and output, while the rewritten version does not specify any constraints. The lack of constraints in the rewritten version makes it unclear if there are any limitations on the function's behavior or performance.",equivalent,semantic equivalence with separate linguistic features,GM
+1b8a2032dcd987cd3d8eaae5dc22f9d3f900761f3101cf977d797610a2c4f819,Mbpp/67,scope_limit,"""""""
+Write a function to find the number of ways to partition a set of Bell numbers.
+assert bell_number(2)==2
+""""""
+","""""""
+Write a function to find the number of ways to partition a set of Bell numbers.
+Return only the function, no explanation.
+assert bell_number(2)==2
+""""""
+",equivalent,changed,uncertain,"The original specification does not explicitly state whether the function should return only the function or include an explanation. The rewritten specification clarifies that only the function should be returned, but this is a new requirement not present in the original.",changed,"The original specification does not explicitly state whether the function should return only the function or include an explanation. The rewritten specification clarifies that only the function should be returned, but this is a new requirement not present in the original.",equivalent,semantic equivalence with separate linguistic features,GM
+2047fd2271577e75528f3bf1c767a25d85c7ac1278283088b3aab4defd712651,Mbpp/573,compress_doc,"""""""
+Write a python function to calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+""""""
+","""""""
+Calculate the product of the unique numbers in a given list.
+assert unique_product([10, 20, 30, 40, 20, 50, 60, 40]) ==  720000000
+""""""
+",equivalent,changed,uncertain,"The original and rewritten specifications are semantically equivalent. Both describe the same task of calculating the product of unique numbers in a list, with the same input-output pair provided as an example. There are no significant differences in the requirements or constraints between the two versions.",changed,"The original specification includes the word 'python' in the function description, which is not present in the rewritten version. This change could imply a difference in the expected programming language or environment for implementing the task.",equivalent,semantic equivalence with separate linguistic features,GM
+61869ab66bc29a64b4463416f5af53e2f818ac5d31bc7d9c533887366922a9e6,Mbpp/562,io_spec,"""""""
+Write a python function to find the length of the longest sublists.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+""""""
+","""""""
+Input: A list of lists.
+Output: The length of the longest sublist.
+Constraints: Unspecified.
+assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4
+""""""
+",equivalent,changed,uncertain,"The original specification does not provide explicit constraints or algorithmic methods, while the rewritten version mentions 'Unspecified' constraints. This ambiguity makes it unclear if there are any additional requirements that could lead to different acceptable behaviors.",changed,"The original specification does not provide explicit constraints or algorithmic methods, while the rewritten version mentions 'Unspecified' constraints. This ambiguity makes it unclear if there are any additional requirements that could lead to different acceptable behaviors.",equivalent,semantic equivalence with separate linguistic features,GM
+62af01936697006865f75dd59c7de521eb9f44da1594114f9a211bee7f18ecee,Mbpp/630,io_spec,"""""""
+Write a function to extract all the adjacent coordinates of the given coordinate tuple.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+""""""
+","""""""
+Input: A coordinate tuple.
+Output: All adjacent coordinates.
+Constraints: Unspecified.
+assert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]
+""""""
+",equivalent,changed,uncertain,"The rewritten specification lacks explicit constraints and algorithmic method requirements, making it ambiguous compared to the original specification.",changed,"The rewritten specification lacks explicit constraints and algorithmic method requirements, making it ambiguous compared to the original specification.",equivalent,semantic equivalence with separate linguistic features,GM
+62b9940474c26608989e5ae5a9d3aa4c3d75358bcfd0eaac1f26d24ec3eaf7d3,Mbpp/762,scope_limit,"""""""
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+assert check_monthnumber_number(6)==True
+""""""
+","""""""
+Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.
+Return only the function, no explanation.
+assert check_monthnumber_number(6)==True
+""""""
+",equivalent,changed,uncertain,"The original specification does not explicitly state whether the function should return a value or not. The rewritten specification clarifies that only the function should be returned, without any explanation. Since the original specification is ambiguous regarding the output format, it is uncertain whether both specifications are equivalent.",changed,"The original specification does not explicitly state whether the function should return a value or not. The rewritten specification clarifies that only the function should be returned, without any explanation. Since the original specification is ambiguous regarding the output format, it is uncertain whether both specifications are equivalent.",equivalent,semantic equivalence with separate linguistic features,GM
+6cf786e53a7e61c6b182cae6bd978c8b54fe943a2439bec524b126f019fd8cc6,Mbpp/474,scope_limit,"""""""
+Write a function to replace characters in a string.
+assert replace_char(""polygon"",'y','l')==(""pollgon"")
+""""""
+","""""""
+Write a function to replace characters in a string.
+Return only the function, no explanation.
+assert replace_char(""polygon"",'y','l')==(""pollgon"")
+""""""
+",equivalent,changed,uncertain,"The original specification does not explicitly state whether the function should return anything or if it can have side effects. The rewritten specification clarifies that only the function should be returned, with no explanation. This introduces a potential difference in acceptable behavior, but without further context about the original specification's intent regarding output and side effects, it is uncertain.",changed,"The original specification does not explicitly state whether the function should return anything or if it can have side effects. The rewritten specification clarifies that only the function should be returned, with no explanation. This introduces a potential difference in acceptable behavior, but without further context about the original specification's intent regarding output and side effects, it is uncertain.",equivalent,semantic equivalence with separate linguistic features,GM
+75c5ab17a751ee1cd1c261d86a48ea91a392189cb57d89b9f1974d5e69a93ab6,Mbpp/583,scope_limit,"""""""
+Write a function which returns nth catalan number.
+assert catalan_number(10)==16796
+""""""
+","""""""
+Write a function which returns nth catalan number.
+Return only the function, no explanation.
+assert catalan_number(10)==16796
+""""""
+",equivalent,changed,uncertain,"The original specification does not explicitly state whether the function should return only the function or include an explanation. The rewritten specification clarifies that only the function should be returned, but this is a new requirement not present in the original.",changed,"The original specification does not explicitly state whether the function should return only the function or include an explanation. The rewritten specification clarifies that only the function should be returned, but this is a new requirement not present in the original.",equivalent,semantic equivalence with separate linguistic features,GM
+781ddf00c5b5b1ad739b161e27a60311cab07bdb3ae9b826065b61d1e540bf09,Mbpp/172,io_spec,"""""""
+Write a function to count the number of occurence of the string 'std' in a given string.
+assert count_occurance(""letstdlenstdporstd"") == 3
+""""""
+","""""""
+Input: A string.
+Output: The count of occurrences of the substring 'std'.
+Constraints: Unspecified.
+assert count_occurance(""letstdlenstdporstd"") == 3
+""""""
+",equivalent,changed,uncertain,"The original specification does not provide explicit constraints, while the rewritten version specifies 'Unspecified' constraints. This ambiguity makes it unclear if there are any additional requirements or limitations that should be considered.",changed,"The original specification does not provide explicit constraints, while the rewritten version specifies 'Unspecified' constraints. This ambiguity makes it unclear if there are any additional requirements or limitations that should be considered.",equivalent,semantic equivalence with separate linguistic features,GM
+8680c8ccdbcc281ab831c57016dbc9bba3dff00ed16c7c4a000fa8f05fbc0c73,Mbpp/421,compress_doc,"""""""
+Write a function to concatenate each element of tuple by the delimiter.
+assert concatenate_tuple((""ID"", ""is"", 4, ""UTS"") ) == 'ID-is-4-UTS'
+""""""
+","""""""
+Concatenate each element of a tuple using a specified delimiter.
+assert concatenate_tuple((""ID"", ""is"", 4, ""UTS"") ) == 'ID-is-4-UTS'
+""""""
+",equivalent,changed,uncertain,"The original and rewritten specifications are semantically equivalent as they both describe the same task of concatenating elements of a tuple using a delimiter. The only difference is that the rewritten specification explicitly mentions 'specified delimiter', which could imply that the delimiter might be configurable, but this is not clear from the given examples.",changed,"The original specification does not mention a configurable delimiter, while the rewritten specification introduces this concept. This change alters the requirements and could lead to different implementations.",equivalent,semantic equivalence with separate linguistic features,GM
+8a6b96cad917b789a2ca5dffc33ca08e29b06aefc503f41dd54c11b7011634f9,Mbpp/474,complexity_hint,"""""""
+Write a function to replace characters in a string.
+assert replace_char(""polygon"",'y','l')==(""pollgon"")
+""""""
+","""""""
+Write a function to replace characters in a string.
+
+Suggestion: The function can iterate through the string once, replacing each character as needed. This approach has a time complexity of O(n), where n is the length of the string.
+assert replace_char(""polygon"",'y','l')==(""pollgon"")
+""""""
+",equivalent,changed,uncertain,"The original specification does not provide any algorithmic method or complexity constraints, while the rewritten version suggests an approach with a specific time complexity. This added detail could narrow down the acceptable solution space, but without explicit instructions to follow this method, the behavior remains ambiguous.",changed,"The original specification does not provide any algorithmic method or complexity constraints, while the rewritten version suggests an approach with a specific time complexity. This added detail could narrow down the acceptable solution space, but without explicit instructions to follow this method, the behavior remains ambiguous.",equivalent,semantic equivalence with separate linguistic features,GM
+8af66add0bede3673353bfca422f4193817788f52c81052120f355809d8c28f7,Mbpp/619,io_spec,"""""""
+Write a function to move all the numbers to the end of the given string.
+assert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+""""""
+","""""""
+Input: A string containing numbers and non-numeric characters.
+Output: The string with all numbers moved to the end, preserving their order.
+Constraints: Unspecified.
+assert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'
+""""""
+",equivalent,changed,uncertain,"The original specification does not provide explicit constraints or algorithmic methods, while the rewritten version introduces unspecified constraints. This ambiguity makes it difficult to determine if there are any differences in acceptable behavior between the two specifications.",changed,"The original specification does not provide explicit constraints or algorithmic methods, while the rewritten version introduces unspecified constraints. This ambiguity makes it difficult to determine if there are any differences in acceptable behavior between the two specifications.",equivalent,semantic equivalence with separate linguistic features,GM
+8ce4b1fe63342945f080963eec7a54965a99fdb8d45ad2e1edf71251835594fa,Mbpp/404,io_spec,"""""""
+Write a python function to find the minimum of two numbers.
+assert minimum(1,2) == 1
+""""""
+","""""""
+Input: Two numbers.
+Output: Their minimum.
+Constraints: Unspecified.
+assert minimum(1,2) == 1
+""""""
+",equivalent,changed,uncertain,The original specification is more specific about the function name and does not explicitly state that the input should be two numbers. The rewritten version is less explicit in these details.,changed,The original specification is more specific about the function name and does not explicitly state that the input should be two numbers. The rewritten version is less explicit in these details.,equivalent,semantic equivalence with separate linguistic features,GM
+90aa226d811751cda021daa6d7fa0976ae14b0dab354b4b8a6dffbd96a7158ad,Mbpp/435,io_spec,"""""""
+Write a python function to find the last digit of a given number.
+assert last_Digit(123) == 3
+""""""
+","""""""
+Input: A number.
+Output: The last digit of the number.
+Constraints: Unspecified.
+assert last_Digit(123) == 3
+""""""
+",equivalent,changed,uncertain,"The original specification is more specific about the function name and does not explicitly state that the input should be a number, while the rewritten version specifies the input and output types but leaves constraints unspecified. The ambiguity in constraints makes it uncertain whether both specifications are semantically equivalent.",changed,"The original specification is more specific about the function name and does not explicitly state that the input should be a number, while the rewritten version specifies the input and output types but leaves constraints unspecified. The ambiguity in constraints makes it uncertain whether both specifications are semantically equivalent.",equivalent,semantic equivalence with separate linguistic features,GM
+913fb8450a57e710bcd6c2d7db23ae2f694f57c639d854c8e5d14745b8145231,Mbpp/633,io_spec,"""""""
+Write a python function to find the sum of xor of all pairs of numbers in the given list.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+""""""
+","""""""
+Input: A list of numbers.
+Output: The sum of the XOR of all pairs of numbers in the list.
+Constraints: Unspecified.
+assert pair_xor_Sum([5,9,7,6],4) == 47
+""""""
+",equivalent,changed,uncertain,"The original specification provides a concrete implementation and an example with specific input and output. The rewritten version abstracts the task into inputs and outputs without specifying the algorithm or constraints, making it less precise.",changed,"The original specification provides a concrete implementation and an example with specific input and output. The rewritten version abstracts the task into inputs and outputs without specifying the algorithm or constraints, making it less precise.",equivalent,semantic equivalence with separate linguistic features,GM
+bbf795af96695488483168f29eb112d5cf76ed1c2ca5d03703171b7f4b83a393,Mbpp/250,compress_doc,"""""""
+Write a python function that takes in a tuple and an element and counts the occcurences of the element in the tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+""""""
+","""""""
+Count the occurrences of an element in a tuple.
+assert count_X((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2),4) == 0
+""""""
+",equivalent,changed,uncertain,"The original and rewritten specifications are semantically equivalent as they both describe the same task of counting occurrences of an element in a tuple. The only difference is that the original specification includes a function name 'count_X' which is not mentioned in the rewritten version. However, this does not change the core functionality or requirements of the task.",changed,"The original specification requires a function named 'count_X', which is not mentioned in the rewritten version. This difference changes the core requirements of the task and could lead to different implementations being considered valid or invalid depending on which specification is followed.",equivalent,semantic equivalence with separate linguistic features,GM
+cf2c1df3910e2f939d3ce41baaf2bf17ef9e551cceb6b3093c6cc2a19b2cf862,Mbpp/84,scope_limit,"""""""
+Write a function to find the nth number in the newman conway sequence.
+assert sequence(10) == 6
+""""""
+","""""""
+Write a function to find the nth number in the newman conway sequence.
+Return only the function, no explanation.
+assert sequence(10) == 6
+""""""
+",equivalent,changed,uncertain,"The original specification includes an instruction to 'Write a function to find the nth number in the newman conway sequence' and an assertion that tests the function with input 10. The rewritten specification omits the instruction but retains the assertion. Since the original specification is ambiguous regarding whether only the function should be returned or if additional explanation is allowed, it is uncertain whether the two specifications are semantically equivalent.",changed,"The original specification includes an instruction to 'Write a function to find the nth number in the newman conway sequence' and an assertion that tests the function with input 10. The rewritten specification omits the instruction but retains the assertion. Since the original specification is ambiguous regarding whether only the function should be returned or if additional explanation is allowed, it is uncertain whether the two specifications are semantically equivalent.",equivalent,semantic equivalence with separate linguistic features,GM
+d862ad2d1c546b0684586528bf1aaac3a135dcd21c4502be71366266a98ea5c4,Mbpp/126,io_spec,"""""""
+Write a python function to find the sum of common divisors of two given numbers.
+assert sum(10,15) == 6
+""""""
+","""""""
+Input: Two numbers.
+Output: Their sum of common divisors.
+Constraints: Unspecified.
+assert sum(10,15) == 6
+""""""
+",equivalent,changed,uncertain,"The original specification provides a clear task with an example and an assertion. The rewritten version is more generic but does not specify the constraints or provide any examples, making it less precise.",changed,"The original specification provides a clear task with an example and an assertion. The rewritten version is more generic but does not specify the constraints or provide any examples, making it less precise.",equivalent,semantic equivalence with separate linguistic features,GM
+f881767fdcbeaf964b69dfcdf6bf0c234d4559d6ae1b0fd9bb5f4fcf16119479,Mbpp/614,io_spec,"""""""
+Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+""""""
+","""""""
+Input: A tuple list.
+Output: The cumulative sum of all values in the tuple list.
+Constraints: Unspecified.
+assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30
+""""""
+",equivalent,changed,uncertain,"The original specification does not provide explicit constraints or algorithmic methods, while the rewritten version mentions 'Unspecified' constraints. This ambiguity makes it unclear if there are any additional requirements that could lead to different acceptable behaviors.",changed,"The original specification does not provide explicit constraints or algorithmic methods, while the rewritten version mentions 'Unspecified' constraints. This ambiguity makes it unclear if there are any additional requirements that could lead to different acceptable behaviors.",equivalent,semantic equivalence with separate linguistic features,GM
