@@ -8,5 +8,6 @@ __pycache__/
 .codex/
 .impeccable/config.local.json
 .impeccable/hook.cache.json
-runs/
+runs/*
+!runs/judge-v4-fresh-holdout-v1-report.json
 .DS_Store

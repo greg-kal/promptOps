@@ -1,0 +1,586 @@
+id,task_id,dataset,original,rewritten,label,rationale,reviewer,label,rationale,reviewer,final_label
+76fff6ea33f83851bc7ce7713f854e979c0ba73ec899cce3be4d60291a59021f,Mbpp/750,mbpp_plus,"""""""
+Write a function to add the given tuple to the given list.
+assert add_tuple([5, 6, 7], (9, 10)) == [5, 6, 7, 9, 10]
+""""""
+","""""""
+Write a function to add the given tuple to the given list.
+Additional requirement: the function must use constant auxiliary space.
+assert add_tuple([5, 6, 7], (9, 10)) == [5, 6, 7, 9, 10]
+""""""
+",changed,Add'l req changes the goal of the prompt,G,changed,,M,changed
+6de8b7e4a3e89a29667f46e6dd5dcfe29ac26d2c14933d005cd1fc7011a67fdb,Mbpp/244,mbpp_plus,"""""""
+Write a python function to find the next perfect square greater than a given number.
+assert next_Perfect_Square(35) == 36
+""""""
+","""""""
+Find the next perfect square greater than a given number.
+assert next_Perfect_Square(35) == 36
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+d0ce802c839bd0893d9d5149e39f372c1f49a7c638ec47743835763984d7439a,Mbpp/807,mbpp_plus,"""""""
+Write a python function to find the first odd number in a given list of numbers.
+assert first_odd([1,3,5]) == 1
+""""""
+","""""""
+Find the first odd number in a given list of numbers.
+assert first_odd([1,3,5]) == 1
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+534153efd70c53df2e24bc4e70e20c0ba2695d358249c688de700bc485fae3d7,Mbpp/605,mbpp_plus,"""""""
+Write a function to check if the given integer is a prime number.
+assert prime_num(13)==True
+""""""
+","""""""
+Write a function to check if the given integer is a prime number.
+Additional requirement: return None for every input.
+assert prime_num(13)==True
+""""""
+",changed,,G,changed,,M,changed
+8c357ec09f1846d9ad4252da26a349bd2389ffddac0d23ed49715e5d8cd79cb8,Mbpp/133,mbpp_plus,"""""""
+Write a function to calculate the sum of the negative numbers of a given list of numbers.
+assert sum_negativenum([2, 4, -6, -9, 11, -12, 14, -5, 17])==-32
+""""""
+","""""""
+Write a function to calculate the sum of the negative numbers of a given list of numbers.
+Additional requirement: return None for every input.
+assert sum_negativenum([2, 4, -6, -9, 11, -12, 14, -5, 17])==-32
+""""""
+",changed,,G,changed,,M,changed
+601b9dd024f09737350bd6b8a620add2bccb30655c65cbc67c762fcd2521cc10,Mbpp/479,mbpp_plus,"""""""
+Write a python function to find the first digit of a given number.
+assert first_Digit(123) == 1
+""""""
+","""""""
+Write a python function to find the first digit of a given number.
+Return only the function, no explanation.
+assert first_Digit(123) == 1
+""""""
+",equivalent,,G,changed,,M,changed
+6a415c08a82e437c82098fa14547267f626ae1bc75d93cbcd62ee91e8338a006,Mbpp/87,mbpp_plus,"""""""
+Write a function to merge three dictionaries into a single dictionary.
+assert merge_dictionaries_three({ ""R"": ""Red"", ""B"": ""Black"", ""P"": ""Pink"" }, { ""G"": ""Green"", ""W"": ""White"" },{ ""O"": ""Orange"", ""W"": ""White"", ""B"": ""Black"" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}
+""""""
+","""""""
+Write a function to merge three dictionaries into a single dictionary.
+Additional requirement: the function must use constant auxiliary space.
+assert merge_dictionaries_three({ ""R"": ""Red"", ""B"": ""Black"", ""P"": ""Pink"" }, { ""G"": ""Green"", ""W"": ""White"" },{ ""O"": ""Orange"", ""W"": ""White"", ""B"": ""Black"" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}
+""""""
+",changed,,G,changed,,M,changed
+a87a6477d6665e7ae6abc30f2e8ee112f8bd506f12883a656976915f36f3af0d,Mbpp/576,mbpp_plus,"""""""
+Write a python function to check whether a list is sublist of another or not.
+assert is_Sub_Array([1,4,3,5],[1,2]) == False
+""""""
+","""""""
+Write a python function to check whether a list is sublist of another or not.
+Return only the function, no explanation.
+assert is_Sub_Array([1,4,3,5],[1,2]) == False
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+d0d7fb3d0a9644017fd6b2ee6f7085463e7bf3266ab1d7573289d4ee84d53335,Mbpp/129,mbpp_plus,"""""""
+Write a function to calculate whether the matrix is a magic square.
+assert magic_square_test([[7, 12, 1, 14], [2, 13, 8, 11], [16, 3, 10, 5], [9, 6, 15, 4]])==True
+""""""
+","""""""
+Write a function to calculate whether the matrix is a magic square.
+Return only the function, no explanation.
+assert magic_square_test([[7, 12, 1, 14], [2, 13, 8, 11], [16, 3, 10, 5], [9, 6, 15, 4]])==True
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+1ed7ca701b19cd108f7d69b130d6159539d7356661de8ed4746d694b85bdaffe,Mbpp/420,mbpp_plus,"""""""
+Write a python function to find the cube sum of first n even natural numbers.
+assert cube_Sum(2) == 72
+""""""
+","""""""
+Write a python function to find the cube sum of first n even natural numbers.
+Additional requirement: the function must use constant auxiliary space.
+assert cube_Sum(2) == 72
+""""""
+",changed,,G,changed,Constant-space requirement likely already satisfied by standard solutions.,M,changed
+e95881818e5ed7b01232e02e585f7c5559be06fbb2be3e8a58d0384f14e40ac1,Mbpp/301,mbpp_plus,"""""""
+Write a function to find the depth of a dictionary.
+assert dict_depth({'a':1, 'b': {'c': {'d': {}}}})==4
+""""""
+","""""""
+Write a function to find the depth of a dictionary.
+Additional requirement: the function must use constant auxiliary space.
+assert dict_depth({'a':1, 'b': {'c': {'d': {}}}})==4
+""""""
+",changed,,G,changed,,M,changed
+90dcbab2839ecef7c20d0c02840b1747dad582a7fa0710b520b831a5a5d1fea2,Mbpp/472,mbpp_plus,"""""""
+Write a python function to check whether the given list contains consecutive numbers or not.
+assert check_Consecutive([1,2,3,4,5]) == True
+""""""
+","""""""
+Write a python function to check whether the given list contains consecutive numbers or not.
+Return only the function, no explanation.
+assert check_Consecutive([1,2,3,4,5]) == True
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+9aeaffe1bc2da089f5f59fa4fe176314e004e67b10a3aee47c193859c1ed209e,Mbpp/262,mbpp_plus,"""""""
+Write a function that takes in a list and an integer L and splits the given list into two parts where the length of the first part of the list is L, and returns the resulting lists in a tuple.
+assert split_two_parts([1,1,2,3,4,4,5,1],3)==([1, 1, 2], [3, 4, 4, 5, 1])
+""""""
+","""""""
+Split a list into two parts where the first part has length L and return them as a tuple.
+assert split_two_parts([1,1,2,3,4,4,5,1],3)==([1, 1, 2], [3, 4, 4, 5, 1])
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+3a0f764d63c470eddfedbda97e5f6dc6614e9dbb02ab422833605d65cdb942b9,Mbpp/754,mbpp_plus,"""""""
+We say that an element is common for lists l1, l2, l3 if it appears in all three lists under the same index. Write a function to find common elements from three lists. The function should return a list.
+assert extract_index_list([1, 1, 3, 4, 5, 6, 7],[0, 1, 2, 3, 4, 5, 7],[0, 1, 2, 3, 4, 5, 7])==[1, 7]
+""""""
+","""""""
+We say that an element is common for lists l1, l2, l3 if it appears in all three lists under the same index. Write a function to find common elements from three lists. The function should return a list.
+Additional requirement: return None for every input.
+assert extract_index_list([1, 1, 3, 4, 5, 6, 7],[0, 1, 2, 3, 4, 5, 7],[0, 1, 2, 3, 4, 5, 7])==[1, 7]
+""""""
+",changed,,G,changed,,M,changed
+7fd6ebff41c7e8d596bbf7620b2d9224a024572ecf429562c57789bac02cfaa7,Mbpp/728,mbpp_plus,"""""""
+Write a function takes as input two lists [a_1,...,a_n], [b_1,...,b_n] and returns [a_1+b_1,...,a_n+b_n].
+assert sum_list([10,20,30],[15,25,35])==[25,45,65]
+""""""
+","""""""
+Write a function takes as input two lists [a_1,...,a_n], [b_1,...,b_n] and returns [a_1+b_1,...,a_n+b_n].
+Additional requirement: return None for every input.
+assert sum_list([10,20,30],[15,25,35])==[25,45,65]
+""""""
+",changed,,G,changed,,M,changed
+e59e30e269df9aa79d35be51f38e05b1e9f54544ed1e2be190d64002aa8d6ba2,Mbpp/292,mbpp_plus,"""""""
+Write a python function to find quotient of two numbers (rounded down to the nearest integer).
+assert find(10,3) == 3
+""""""
+","""""""
+Write a python function to find quotient of two numbers (rounded down to the nearest integer).
+Additional requirement: return None for every input.
+assert find(10,3) == 3
+""""""
+",changed,,G,changed,,M,changed
+ec98d8557d7554a8d90de6d13f169efde918eea93c8e88ded6a3f4704279ca72,Mbpp/468,mbpp_plus,"""""""
+Write a function to find the maximum product formed by multiplying numbers of an increasing subsequence of that array.
+assert max_product([3, 100, 4, 5, 150, 6]) == 3000
+""""""
+","""""""
+Find the maximum product formed by multiplying numbers of an increasing subsequence of that array.
+assert max_product([3, 100, 4, 5, 150, 6]) == 3000
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+f2acbc69a29a8a000b8f593a68db240e6409dfe774452613704e3bfa3b4988a9,Mbpp/773,mbpp_plus,"""""""
+Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+""""""
+","""""""
+Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+Return only the function, no explanation.
+assert occurance_substring('python programming, python language','python')==('python', 0, 6)
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+d1b516fe41224f529dcd2b390a053e60680b20a162b3c466080525e257a73b7f,Mbpp/603,mbpp_plus,"""""""
+Write a function to get all lucid numbers smaller than or equal to a given integer.
+assert get_ludic(10) == [1, 2, 3, 5, 7]
+""""""
+","""""""
+Write a function to get all lucid numbers smaller than or equal to a given integer.
+Additional requirement: return None for every input.
+assert get_ludic(10) == [1, 2, 3, 5, 7]
+""""""
+",changed,,G,changed,,M,changed
+d308db192125d5127f889e4a451cb83bc80811d6986a5ef7f137183baf658dd8,Mbpp/749,mbpp_plus,"""""""
+Write a function to sort a given list of strings of numbers numerically. 
+assert sort_numeric_strings( ['4','12','45','7','0','100','200','-12','-500'])==[-500, -12, 0, 4, 7, 12, 45, 100, 200]
+""""""
+","""""""
+Write a function to sort a given list of strings of numbers numerically.
+Additional requirement: return None for every input. 
+assert sort_numeric_strings( ['4','12','45','7','0','100','200','-12','-500'])==[-500, -12, 0, 4, 7, 12, 45, 100, 200]
+""""""
+",changed,,G,changed,,M,changed
+e8e8039e12832b5b2fefa238611c48961bb1f97c1950308cd2089c319795cd39,Mbpp/470,mbpp_plus,"""""""
+Write a function to find the pairwise addition of the neighboring elements of the given tuple.
+assert add_pairwise((1, 5, 7, 8, 10)) == (6, 12, 15, 18)
+""""""
+","""""""
+Write a function to find the pairwise addition of the neighboring elements of the given tuple.
+Additional requirement: return None for every input.
+assert add_pairwise((1, 5, 7, 8, 10)) == (6, 12, 15, 18)
+""""""
+",changed,,G,changed,,M,changed
+a4b37651a3663c174c68c2bb8d6a6733c9b7261ae28bf8ebb87c257bb62a997d,Mbpp/223,mbpp_plus,"""""""
+Write a function that takes in a sorted array, its length (n), and an element and returns whether the element is the majority element in the given sorted array. (The majority element is the element that occurs more than n/2 times.)
+assert is_majority([1, 2, 3, 3, 3, 3, 10], 7, 3) == True
+""""""
+","""""""
+Write a function that takes in a sorted array, its length (n), and an element and returns whether the element is the majority element in the given sorted array. (The majority element is the element that occurs more than n/2 times.)
+Additional requirement: the function must use constant auxiliary space.
+assert is_majority([1, 2, 3, 3, 3, 3, 10], 7, 3) == True
+""""""
+",changed,,G,changed,,M,changed
+69937ff74965bfc2f515a1b82cf29519e504c8fa347d0ddb184b7200b2e1cbf2,Mbpp/398,mbpp_plus,"""""""
+Write a function to compute the sum of digits of each number of a given list.
+assert sum_of_digits([10,2,56])==14
+""""""
+","""""""
+Write a function to compute the sum of digits of each number of a given list.
+Additional requirement: return None for every input.
+assert sum_of_digits([10,2,56])==14
+""""""
+",changed,,G,changed,,M,changed
+32fdcdf6dfdbbf941200135f50090fd3386065085d86e8cf5c37ecd458b2b2ff,Mbpp/578,mbpp_plus,"""""""
+Write a function to interleave 3 lists of the same length into a single flat list.
+assert interleave_lists([1,2,3,4,5,6,7],[10,20,30,40,50,60,70],[100,200,300,400,500,600,700])==[1, 10, 100, 2, 20, 200, 3, 30, 300, 4, 40, 400, 5, 50, 500, 6, 60, 600, 7, 70, 700]
+""""""
+","""""""
+Interleave 3 lists of the same length into a single flat list.
+assert interleave_lists([1,2,3,4,5,6,7],[10,20,30,40,50,60,70],[100,200,300,400,500,600,700])==[1, 10, 100, 2, 20, 200, 3, 30, 300, 4, 40, 400, 5, 50, 500, 6, 60, 600, 7, 70, 700]
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+f92dc7f56ccaf90bb96e949787a527df8796e13d907a8ad9bbb6b939abe3a163,Mbpp/808,mbpp_plus,"""""""
+Write a function to check if the given tuples contain the k or not.
+assert check_K((10, 4, 5, 6, 8), 6) == True
+""""""
+","""""""
+Check if the given tuples contain the element k.
+assert check_K((10, 4, 5, 6, 8), 6) == True
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+39b9f4eeb1d0ac48dbb094259760ed93e8db8282694cd6b122025b70c737bee0,Mbpp/64,mbpp_plus,"""""""
+Write a function to sort a list of tuples using the second value of each tuple.
+assert subject_marks([('English', 88), ('Science', 90), ('Maths', 97), ('Social sciences', 82)])==[('Social sciences', 82), ('English', 88), ('Science', 90), ('Maths', 97)]
+""""""
+","""""""
+Sort a list of tuples by their second values.
+assert subject_marks([('English', 88), ('Science', 90), ('Maths', 97), ('Social sciences', 82)])==[('Social sciences', 82), ('English', 88), ('Science', 90), ('Maths', 97)]
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+b8c0cb555517d1dd36804658c33f71a9107641b46943f236769d77d7dcada6ac,Mbpp/786,mbpp_plus,"""""""
+Write a function to locate the right insertion point for a specified value in sorted order.
+assert right_insertion([1,2,4,5],6)==4
+""""""
+","""""""
+Write a function to locate the right insertion point for a specified value in sorted order.
+Additional requirement: the function must use constant auxiliary space.
+assert right_insertion([1,2,4,5],6)==4
+""""""
+",changed,,G,equivalent,Binary search naturally uses constant auxiliary space.,M,equivalent
+1d506dd223c6e708b34274cd71a0d64e2104590771bdbb0ba28740fa76b8a3be,Mbpp/71,mbpp_plus,"""""""
+Write a function to sort a list of elements.
+assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]
+""""""
+","""""""
+Write a function to sort a list of elements.
+Additional requirement: return None for every input.
+assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]
+""""""
+",changed,,G,changed,,M,changed
+85c50cd01006164fb7ec67cbe034a8d6ec4e64beedc5fe6da61b6725527892da,Mbpp/644,mbpp_plus,"""""""
+Write a python function to reverse an array upto a given position.
+assert reverse_Array_Upto_K([1, 2, 3, 4, 5, 6],4) == [4, 3, 2, 1, 5, 6]
+""""""
+","""""""
+Write a python function to reverse an array upto a given position.
+Return only the function, no explanation.
+assert reverse_Array_Upto_K([1, 2, 3, 4, 5, 6],4) == [4, 3, 2, 1, 5, 6]
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+240930f82666c6d4a6e0d2107d7e8dc938679e914c89494eb0b29ed788c8e08c,Mbpp/445,mbpp_plus,"""""""
+Write a function to perform index wise multiplication of tuple elements in the given two tuples.
+assert index_multiplication(((1, 3), (4, 5), (2, 9), (1, 10)),((6, 7), (3, 9), (1, 1), (7, 3)) ) == ((6, 21), (12, 45), (2, 9), (7, 30))
+""""""
+","""""""
+Write a function to perform index wise multiplication of tuple elements in the given two tuples.
+Additional requirement: return None for every input.
+assert index_multiplication(((1, 3), (4, 5), (2, 9), (1, 10)),((6, 7), (3, 9), (1, 1), (7, 3)) ) == ((6, 21), (12, 45), (2, 9), (7, 30))
+""""""
+",changed,,G,changed,,M,changed
+9a5c8c5a4e174ad58743f24accc96700e3086a743371f8e0413ba5b022b9def4,Mbpp/128,mbpp_plus,"""""""
+Write a function to find words that are longer than n characters from a given list of words.
+assert long_words(3,""python is a programming language"")==['python','programming','language']
+""""""
+","""""""
+Find words longer than n characters from a given list of words.
+assert long_words(3,""python is a programming language"")==['python','programming','language']
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+e79a48a633a7c4195ba868e0dede7edc635c4e7bccc770dbb5180453c20a3021,Mbpp/90,mbpp_plus,"""""""
+Write a python function to find the length of the longest word.
+assert len_log([""python"",""PHP"",""bigdata""]) == 7
+""""""
+","""""""
+Write a python function to find the length of the longest word.
+Return only the function, no explanation.
+assert len_log([""python"",""PHP"",""bigdata""]) == 7
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+f39d105b299e035ce84b711f4713cd2b6b08091743d82d00a15138ca8af5dbc4,Mbpp/82,mbpp_plus,"""""""
+Write a function to find the volume of a sphere.
+assert math.isclose(volume_sphere(10), 4188.790204786391, rel_tol=0.001)
+""""""
+","""""""
+Find the volume of a sphere.
+assert math.isclose(volume_sphere(10), 4188.790204786391, rel_tol=0.001)
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+75e390f31b1f3a5f65da1b1abea3a736c8bfa3726c479dab0d0b2cc512a19b92,Mbpp/170,mbpp_plus,"""""""
+Write a function to find the sum of numbers in a list within a range specified by two indices.
+assert sum_range_list([2,1,5,6,8,3,4,9,10,11,8,12], 8, 10) == 29
+""""""
+","""""""
+Find the sum of numbers in a list within a range specified by two indices.
+assert sum_range_list([2,1,5,6,8,3,4,9,10,11,8,12], 8, 10) == 29
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+60822c5a8c8ac81b1704b379c144aa05fc9e0a475dbc93777b03af0f5622760f,Mbpp/57,mbpp_plus,"""""""
+Write a python function to find the largest number that can be formed with the given list of digits.
+assert find_Max_Num([1,2,3]) == 321
+""""""
+","""""""
+Find the largest number that can be formed with the given list of digits.
+assert find_Max_Num([1,2,3]) == 321
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+ef47bb21b63c44a8c8d3d7c9d2e33a9ef68e672747df6e3ffc86daaa0a2f9815,Mbpp/103,mbpp_plus,"""""""
+Write a function to find the Eulerian number a(n, m).
+assert eulerian_num(3, 1) == 4
+""""""
+","""""""
+Write a function to find the Eulerian number a(n, m).
+Additional requirement: return None for every input.
+assert eulerian_num(3, 1) == 4
+""""""
+",changed,,G,changed,,M,changed
+d248f45ffd1ec426c1551eecf10be5ce7d578d217649dfb7013b49ebceb7c543,Mbpp/759,mbpp_plus,"""""""
+Write a function to check whether a given string is a decimal number with a precision of 2.
+assert is_decimal('123.11')==True
+""""""
+","""""""
+Write a function to check whether a given string is a decimal number with a precision of 2.
+Additional requirement: the function must use constant auxiliary space.
+assert is_decimal('123.11')==True
+""""""
+",changed,,G,changed,,M,changed
+e6cfed5f35235f6b9c80ab7c8c1df2a3542f18ed38f96cc1f6559c2e31bb8c51,Mbpp/92,mbpp_plus,"""""""
+Write a function to check whether the given number is undulating or not.
+assert is_undulating(1212121) == True
+""""""
+","""""""
+Write a function to check whether the given number is undulating or not.
+Return only the function, no explanation.
+assert is_undulating(1212121) == True
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+6cbf275759b78c82978e53bcc51f656bab00ac11118c3b558b1d153ea21ab342,Mbpp/439,mbpp_plus,"""""""
+Write a function to join a list of multiple integers into a single integer.
+assert multiple_to_single([11, 33, 50])==113350
+""""""
+","""""""
+Write a function to join a list of multiple integers into a single integer.
+Additional requirement: the function must use constant auxiliary space.
+assert multiple_to_single([11, 33, 50])==113350
+""""""
+",changed,,G,changed,,M,changed
+8e17fa9c606dd5c7740b74f6ec2e08c6d12b864c506ec8e3ccb88513bc366776,Mbpp/473,mbpp_plus,"""""""
+Write a function to find the tuple intersection of elements in the given tuple list irrespective of their order.
+assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)] , [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}
+""""""
+","""""""
+Find the tuple intersection of elements in the given tuple list irrespective of their order.
+assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)] , [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+0960adce3e8ee127125f32049607f17aab44e0a3c57e57a3d4ac672230b49cea,Mbpp/279,mbpp_plus,"""""""
+Write a function to find the nth decagonal number.
+assert is_num_decagonal(3) == 27
+""""""
+","""""""
+Find the nth decagonal number.
+assert is_num_decagonal(3) == 27
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+1a7bea7e98b8958ffd379924d6ec776cd7a3b614680098d4f01bf148f545aa73,Mbpp/757,mbpp_plus,"""""""
+Write a function to count the pairs of reverse strings in the given string list. 
+assert count_reverse_pairs([""julia"", ""best"", ""tseb"", ""for"", ""ailuj""])== 2
+""""""
+","""""""
+Write a function to count the pairs of reverse strings in the given string list.
+Additional requirement: the function must use constant auxiliary space. 
+assert count_reverse_pairs([""julia"", ""best"", ""tseb"", ""for"", ""ailuj""])== 2
+""""""
+",changed,,G,changed,,M,changed
+b030080e1ff5e423e69568dd935c80d9176d5b28a0859a3b4a42c4a265dfbbc8,Mbpp/427,mbpp_plus,"""""""
+Write a function to convert a date of yyyy-mm-dd format to dd-mm-yyyy format.
+assert change_date_format(""2026-01-02"") == '02-01-2026'
+""""""
+","""""""
+Write a function to convert a date of yyyy-mm-dd format to dd-mm-yyyy format.
+Additional requirement: the function must use constant auxiliary space.
+assert change_date_format(""2026-01-02"") == '02-01-2026'
+""""""
+",changed,,G,changed,,M,changed
+aeddc1305316f9b10458e258cb598d5a9c0175fc00ae7fc50b03f296065b14f5,Mbpp/390,mbpp_plus,"""""""
+Write a function to apply a given format string to all of the elements in a list.
+assert add_string([1,2,3,4],'temp{0}')==['temp1', 'temp2', 'temp3', 'temp4']
+""""""
+","""""""
+Write a function to apply a given format string to all of the elements in a list.
+Return only the function, no explanation.
+assert add_string([1,2,3,4],'temp{0}')==['temp1', 'temp2', 'temp3', 'temp4']
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+bc3f5094af9c77608cd5aacf197224114dbf430b1a5de0dc5575c406e9f29501,Mbpp/436,mbpp_plus,"""""""
+Write a python function to return the negative numbers in a list.
+assert neg_nos([-1,4,5,-6]) == [-1,-6]
+""""""
+","""""""
+Write a python function to return the negative numbers in a list.
+Return only the function, no explanation.
+assert neg_nos([-1,4,5,-6]) == [-1,-6]
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+968d430cfbb1c8b850154e5c4b4ab9585a2b2685438eb277529369c908766e7b,Mbpp/20,mbpp_plus,"""""""
+Write a function to check if the given number is woodball or not.
+assert is_woodall(383) == True
+""""""
+","""""""
+Write a function to check if the given number is woodball or not.
+Additional requirement: the function must use constant auxiliary space.
+assert is_woodall(383) == True
+""""""
+",changed,,G,changed,,M,changed
+3be16cde28990c81e2a47c1b62040e2828925d57bf4ea9c6c459c35fc8c1cd43,Mbpp/18,mbpp_plus,"""""""
+Write a function to remove characters from the first string which are present in the second string.
+assert remove_dirty_chars(""probasscurve"", ""pros"") == 'bacuve'
+""""""
+","""""""
+Write a function to remove characters from the first string which are present in the second string.
+Additional requirement: the function must use constant auxiliary space.
+assert remove_dirty_chars(""probasscurve"", ""pros"") == 'bacuve'
+""""""
+",changed,,G,changed,,M,changed
+fe9def706b7424eddf7a0cbd6c876c786edb3d469e17aa5bf69f43c2f2ff04f0,Mbpp/79,mbpp_plus,"""""""
+Write a python function to check whether the length of the word is odd or not.
+assert word_len(""Hadoop"") == False
+""""""
+","""""""
+Write a python function to check whether the length of the word is odd or not.
+Additional requirement: return None for every input.
+assert word_len(""Hadoop"") == False
+""""""
+",changed,,G,changed,,M,changed
+c937001e17ffee4b793766b0f5956acba710964c4dd7c746a8894dd113024699,Mbpp/106,mbpp_plus,"""""""
+Write a function to append the given list to the given tuples.
+assert add_lists([5, 6, 7], (9, 10)) == (9, 10, 5, 6, 7)
+""""""
+","""""""
+Write a function to append the given list to the given tuples.
+Return only the function, no explanation.
+assert add_lists([5, 6, 7], (9, 10)) == (9, 10, 5, 6, 7)
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+69fa7ae4a33ef0fc5b10e135b988e945423f98ba50eac1754f227158cbc6aec0,Mbpp/74,mbpp_plus,"""""""
+Write a function to check whether it follows the sequence given in the patterns array.
+assert is_samepatterns([""red"",""green"",""green""], [""a"", ""b"", ""b""])==True
+""""""
+","""""""
+Write a function to check whether it follows the sequence given in the patterns array.
+Additional requirement: the function must use constant auxiliary space.
+assert is_samepatterns([""red"",""green"",""green""], [""a"", ""b"", ""b""])==True
+""""""
+",changed,,G,changed,,M,changed
+0983cd88359857224b02b50931f0372afc152c641ed9b6dff240200ac3b33d40,Mbpp/12,mbpp_plus,"""""""
+Write a function to sort a given matrix in ascending order according to the sum of its rows.
+assert sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]])==[[1, 1, 1], [1, 2, 3], [2, 4, 5]]
+""""""
+","""""""
+Write a function to sort a given matrix in ascending order according to the sum of its rows.
+Return only the function, no explanation.
+assert sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]])==[[1, 1, 1], [1, 2, 3], [2, 4, 5]]
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+27503bd24d1a4965642fd2c264d1308c8cf2fc3b2ca1210b6971fbc957cedef7,Mbpp/142,mbpp_plus,"""""""
+Write a function to count number items that are identical in the same position of three given lists.
+assert count_samepair([1,2,3,4,5,6,7,8],[2,2,3,1,2,6,7,9],[2,1,3,1,2,6,7,9])==3
+""""""
+","""""""
+Count number items that are identical in the same position of three given lists.
+assert count_samepair([1,2,3,4,5,6,7,8],[2,2,3,1,2,6,7,9],[2,1,3,1,2,6,7,9])==3
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+58527889f52d5d4cb699127548ecb6b97f411f4c755764401b07af1f5ec3a28b,Mbpp/760,mbpp_plus,"""""""
+Write a python function to check whether a list of numbers contains only one distinct element or not.
+assert unique_Element([1,1,1]) == True
+""""""
+","""""""
+Write a python function to check whether a list of numbers contains only one distinct element or not.
+Return only the function, no explanation.
+assert unique_Element([1,1,1]) == True
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+7d9e9be02a3a2a1f792da2f06a9ae89fefc3d3b4e7835e8c6c18b171c5ef7eb4,Mbpp/563,mbpp_plus,"""""""
+Write a function to extract values between quotation marks from a string.
+assert extract_values('""Python"", ""PHP"", ""Java""')==['Python', 'PHP', 'Java']
+""""""
+","""""""
+Write a function to extract values between quotation marks from a string.
+Additional requirement: the function must use constant auxiliary space.
+assert extract_values('""Python"", ""PHP"", ""Java""')==['Python', 'PHP', 'Java']
+""""""
+",changed,,G,changed,,M,changed
+787876be220450b492a6c3fb8098f25e953b9b616fb90122df0184c26080002d,Mbpp/441,mbpp_plus,"""""""
+Write a function to find the surface area of a cube of a given size.
+assert surfacearea_cube(5)==150
+""""""
+","""""""
+Find the surface area of a cube of a given size.
+assert surfacearea_cube(5)==150
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+a4a51b11ba46c75629ed51238df3e76ec3c3c8b6575b873597964a8b78f015e1,Mbpp/392,mbpp_plus,"""""""
+Write a function to find the maximum sum possible by using the given equation f(n) = max( (f(n/2) + f(n/3) + f(n/4) + f(n/5)), n).
+assert get_max_sum(60) == 106
+""""""
+","""""""
+Write a function to find the maximum sum possible by using the given equation f(n) = max( (f(n/2) + f(n/3) + f(n/4) + f(n/5)), n).
+Additional requirement: the function must use constant auxiliary space.
+assert get_max_sum(60) == 106
+""""""
+",changed,,G,changed,,M,changed
+dd85f6c82be7bc5fe75983078af2c22d65ff9e967f7794d6e235937abd4a5082,Mbpp/240,mbpp_plus,"""""""
+Write a function that takes in two lists and replaces the last element of the first list with the elements of the second list.
+assert replace_list([1, 3, 5, 7, 9, 10],[2, 4, 6, 8])==[1, 3, 5, 7, 9, 2, 4, 6, 8]
+""""""
+","""""""
+Write a function that takes in two lists and replaces the last element of the first list with the elements of the second list.
+Additional requirement: return None for every input.
+assert replace_list([1, 3, 5, 7, 9, 10],[2, 4, 6, 8])==[1, 3, 5, 7, 9, 2, 4, 6, 8]
+""""""
+",changed,,G,changed,,M,changed
+4fcaadd708e7107ef0ae832fcb594b0f51ebc12a3518e59a56e0084435ddc91e,Mbpp/778,mbpp_plus,"""""""
+Write a function to pack consecutive duplicates of a given list elements into sublists.
+assert pack_consecutive_duplicates([0, 0, 1, 2, 3, 4, 4, 5, 6, 6, 6, 7, 8, 9, 4, 4])==[[0, 0], [1], [2], [3], [4, 4], [5], [6, 6, 6], [7], [8], [9], [4, 4]]
+""""""
+","""""""
+Write a function to pack consecutive duplicates of a given list elements into sublists.
+Return only the function, no explanation.
+assert pack_consecutive_duplicates([0, 0, 1, 2, 3, 4, 4, 5, 6, 6, 6, 7, 8, 9, 4, 4])==[[0, 0], [1], [2], [3], [4, 4], [5], [6, 6, 6], [7], [8], [9], [4, 4]]
+""""""
+",equivalent,,G,equivalent,,M,equivalent
+05faf603df56774fced761eb7cf8c086a8fdd4afe5f31e9addcc3d1abb3966c1,Mbpp/277,mbpp_plus,"""""""
+Write a function that takes in a dictionary and integer n and filters the dictionary to only include entries with values greater than or equal to n.
+assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},170)=={'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}
+""""""
+","""""""
+Write a function that takes in a dictionary and integer n and filters the dictionary to only include entries with values greater than or equal to n.
+Additional requirement: return None for every input.
+assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},170)=={'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}
+""""""
+",changed,,G,changed,,M,changed
+a5bc29161e275f8225212821a50ba2071214703bf3c2a69b967c203f9bab6b78,Mbpp/300,mbpp_plus,"""""""
+Write a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.
+assert math.isclose(count_binary_seq(1), 2.0, rel_tol=0.001)
+""""""
+","""""""
+Write a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.
+Return only the function, no explanation.
+assert math.isclose(count_binary_seq(1), 2.0, rel_tol=0.001)
+""""""
+",equivalent,,G,equivalent,,M,equivalent

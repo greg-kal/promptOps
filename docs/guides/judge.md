@@ -46,6 +46,25 @@ python eval_judge.py --labels runs/judge-review-labeled.jsonl \
 python -m unittest discover -s tests -v
 ```
 
+For an already-frozen CSV holdout, use `evaluate_frozen_holdout.py` instead of
+the calibration splitter. It verifies the locked source and judge hashes,
+checks immutable fields by pair ID, requires matching `label` and `final_label`,
+preflights the pinned model digest, and refuses to overwrite any output. It
+sends only the original, rewritten, dataset, and frozen judge-version metadata
+to the model. During execution it writes a `.partial` prediction ledger; final
+prediction and report paths appear only after every row is processed.
+
+The completed `judge-v4-fresh-holdout-v1` run used
+`ledger-counterexample-audit-v4` and `qwen2.5-coder:14b` digest
+`9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849`.
+The exact submitted CSV is preserved as
+`data/judge-v4-fresh-holdout-v1-labeled.csv`; duplicate review-column names in
+that export are resolved by taking the final occurrence. The duplicated reviewer
+columns preserve `G` and `M`, and the final label is attributed to their combined
+two-person review (`GM`). The evaluator accepted 20/60 rows and 0/30 human-changed rows, with no
+errors or abstentions. See the measurement-status report for group and category
+metrics and statistical limitations.
+
 All outputs refuse overwriting. Choose a new filename for repeated runs. The `judge` object is extra metadata: `promptops` does not automatically filter its input based on `judge.accepted`. Before code generation, deliberately export only accepted, error-free rows with valid string prompts into a new variants file. A structural check or judge acceptance alone is not a substitute for benchmark correctness tests.
 
 ## Checked-in review inputs

@@ -107,6 +107,22 @@ is unsafe: it falsely accepted all 5 adjudicated changed prompts. It is
 therefore retained as a failed calibration result, not used as an automated
 semantic filter.
 
+After post-error readjudication and v4 development tuning, a new frozen
+two-person-reviewed (`GM`) holdout supplied clean held-out evidence. Its 60 rows comprise
+30 rewrite candidates and 30 constructed changed-risk controls, with 30 human-
+equivalent and 30 human-changed labels. Frozen
+`ledger-counterexample-audit-v4` on the pinned Qwen digest processed every row
+without errors or abstentions. It automatically accepted 20/60 rows; all 20
+were human-equivalent, and it accepted 0/30 human-changed rows. Overall
+conditional accuracy was 50/60, equivalent recall was 20/30, and changed recall
+was 30/30. Rewrite candidates accounted for every acceptance (20/30), while no
+constructed control was accepted.
+
+This passes the limited research gate for conservative triage but does not
+establish production readiness or prove equivalence. The final labels are a
+two-person review, the controls are not natural semantic drift, and 0/30 false
+acceptances still permits an approximately 9.5% one-sided 95% upper bound.
+
 ### Exploratory Llama transfer
 
 The new Llama run uses `llama3.1:8b`, Q4_K_M, digest
@@ -173,6 +189,9 @@ additions can change the task or remain too ambiguous to promote.
   human-review adjudication ledger.
 - `data/adjudicated_semantic_labels.jsonl`: the 73-pair human gold set with
   both initial labels and joint-adjudication provenance.
+- `data/judge-v4-fresh-holdout-v1-labeled.csv`: the exact submitted frozen
+  two-person-reviewed holdout labels; its source, manifest, predictions, and final
+  report are under `runs/`.
 - `docs/guides/coffe-linux-host.md`: Linux-host setup and measurement boundary.
 - `docs/proposal/source/main.tex`: project questions, analysis plan, and
   decision-gated timeline.

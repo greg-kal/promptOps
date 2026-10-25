@@ -147,3 +147,43 @@ Re-evaluating the saved 73 Qwen judge predictions against this gold set gives
 among the five changed labels: the judge marked all five changed prompts
 equivalent. It remains unsuitable as an automatic semantic filter. The derived
 report is `data/week3_qwen_judge_evaluation_adjudicated.json`.
+
+## Frozen judge-v4 holdout (2026-10-24)
+
+This is the first clean held-out evaluation after v4 development. It is distinct
+from the original failed `equivalence-v2` calibration, the post-error
+readjudication (which is not held-out evidence), and the 51-row v4 development
+result. The frozen set contains 60 unique MBPP+ tasks with two-person final
+review (`GM`): 30 equivalent and 30 changed, with two nonblank final rationales. The locked
+source contains 30 rewrite candidates and 30 constructed changed-risk controls.
+
+The run used `ledger-counterexample-audit-v4`, temperature 0, seed 0, and
+`qwen2.5-coder:14b` digest
+`9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849`.
+All 60 rows were processed once, with no errors or abstentions. The judge made
+20 automatic acceptances (33.3%), all human-equivalent: precision 100%,
+equivalent recall 20/30 (66.7%), changed recall 30/30 (100%), 0 false
+equivalents, and 10 false changed decisions. Conditional accuracy was 50/60
+(83.3%). The run used 70,355 input and 21,396 output tokens; mean/median/p95
+per-pair two-pass latency was 27.073/26.546/38.586 seconds.
+
+Rewrite candidates had 20/30 acceptances (66.7%), 0/1 false acceptances among
+human-changed rows, 20/29 equivalent recall, and 21/30 conditional accuracy.
+Constructed controls had 0/30 acceptances and 29/30 conditional accuracy; the
+one human-equivalent complexity-control exception was conservatively rejected.
+
+| Source category | Human labels | Accepted | False accepted | Conditional accuracy |
+| --- | --- | ---: | ---: | ---: |
+| `compress_doc` | 15 equivalent | 14/15 | 0 | 14/15 |
+| `scope_limit` | 14 equivalent, 1 changed | 6/15 | 0/1 changed | 7/15 |
+| `required_complexity_control` | 1 equivalent, 14 changed | 0/15 | 0/14 changed | 14/15 |
+| `contradictory_return_control` | 15 changed | 0/15 | 0/15 changed | 15/15 |
+
+The result passes the predeclared limited research gate as a conservative triage
+mechanism: no human-changed row was automatically accepted and at least one
+human-equivalent row was. It does not prove semantic equivalence or production
+readiness. With 0/30 false acceptances, the one-sided 95% upper bound remains
+approximately 9.5%, so this sample cannot establish a sub-5% rate. The controls'
+easy detectability does not imply equal performance on natural semantic drift.
+The exact imported labels are in `data/judge-v4-fresh-holdout-v1-labeled.csv`;
+the manifest, source, predictions, and report are under `runs/`.

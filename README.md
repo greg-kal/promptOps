@@ -209,6 +209,30 @@ It creates a deterministic, stratified development/held-out split, saves both
 model passes, and reports false equivalences separately. Tune prompts or models
 only against the development partition; treat the held-out report as the result.
 
+The later frozen judge-v4 holdout is separate from both the original failed
+calibration and the post-error readjudication. Reproduce that one-shot run only
+with new output paths; the checked-in evidence already records its completed
+execution:
+
+```bash
+python3 evaluate_frozen_holdout.py \
+  --labels data/judge-v4-fresh-holdout-v1-labeled.csv \
+  --source runs/judge-v4-fresh-holdout-v1-source.jsonl \
+  --manifest runs/judge-v4-fresh-holdout-v1-manifest.json \
+  --labeled-copy data/judge-v4-fresh-holdout-v1-labeled-reproduction.csv \
+  --predictions runs/judge-v4-fresh-holdout-v1-predictions-reproduction.jsonl \
+  --report runs/judge-v4-fresh-holdout-v1-report-reproduction.json
+```
+
+On the frozen 60-row, two-person-reviewed (`GM`) holdout, `ledger-counterexample-audit-v4`
+with `qwen2.5-coder:14b` digest
+`9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849`
+automatically accepted 20/60 rows (33.3%) and no human-changed rows (0/30).
+All 20 acceptances were human-equivalent. This passes the predeclared limited
+research gate for conservative triage, not a production-readiness or semantic-
+equivalence proof; 0/30 false acceptances still has an approximately 9.5%
+one-sided 95% upper bound.
+
 The exploratory Llama 3.1 8B MBPP+ transfer records are also preserved under
 `data/confirmatory/`. They met the same predeclared correctness-equivalence
 criterion but did not show meaningful generation-token savings; see the
