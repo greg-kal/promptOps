@@ -42,6 +42,20 @@ class DeterministicOpsTests(unittest.TestCase):
         self.assertEqual(len(merged), 2)
         self.assertTrue(merged[1]["reused_original"])
 
+    def test_suffix_controls_and_verb_swap(self):
+        self.assertIn(d.NEUTRAL_SENTENCE, d.apply_neutral_suffix(PROMPT))
+        self.assertIn("Output code only.", d.apply_paraphrase_suffix(PROMPT))
+        self.assertEqual(d.apply_neutral_suffix(d.apply_neutral_suffix(PROMPT)), d.apply_neutral_suffix(PROMPT))
+        swapped = d.apply_verb_swap(PROMPT)
+        self.assertEqual(swapped, PROMPT.replace("Write a python function", "Implement a function"))
+        self.assertEqual(d.apply_verb_swap(swapped), swapped)
+
+    def test_build_can_restrict_operators(self):
+        source = [{"task_id": "Mbpp/1", "variant_id": "original", "operator": "original", "prompt": PROMPT}]
+        variants, _, summary = d.build(source, ["verb_swap_v1"])
+        self.assertEqual({v["variant_id"] for v in variants}, {"verb_swap_v1"})
+        self.assertEqual(list(summary["counts"]), ["verb_swap_v1:changed"])
+
 
 if __name__ == "__main__":
     unittest.main()

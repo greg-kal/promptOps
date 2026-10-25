@@ -1,0 +1,10 @@
+{
+  "version": "deterministic-ops-v1",
+  "tasks": 358,
+  "counts": {
+    "neutral_suffix_v1:changed": 358,
+    "paraphrase_suffix_v1:changed": 358,
+    "verb_swap_v1:changed": 352,
+    "verb_swap_v1:passthrough": 6
+  }
+}

@@ -59,14 +59,51 @@ def apply_format_only(prompt: str) -> str:
     return "\n".join(f"Example: {line}" if line.startswith("assert ") else line for line in lines)
 
 
+NEUTRAL_SENTENCE = "Read the task description carefully, then solve it."
+PARAPHRASE_SENTENCE = "Output code only."
+VERB_SWAP = re.compile(r"^Write a (?:python )?function\b", re.I)
+
+
+def _append_sentence(prompt: str, sentence: str) -> str:
+    """Append one sentence inside the editable prose, exactly as scope_limit does."""
+    prose = operators._split(prompt, DATASET)
+    if sentence in prose.text:
+        return prompt
+    candidate = prose.render(prose.text + "\n" + sentence)
+    return candidate if operators.check_signature_preserved(prompt, candidate, DATASET) else prompt
+
+
+def apply_neutral_suffix(prompt: str) -> str:
+    """Control: an extra sentence of similar length with no output-format content."""
+    return _append_sentence(prompt, NEUTRAL_SENTENCE)
+
+
+def apply_paraphrase_suffix(prompt: str) -> str:
+    """Control: the scope_limit directive in different, shorter words."""
+    return _append_sentence(prompt, PARAPHRASE_SENTENCE)
+
+
+def apply_verb_swap(prompt: str) -> str:
+    """Control: only the 'Write a function' -> 'Implement a function' wording change."""
+    prose = operators._split(prompt, DATASET)
+    rewritten = VERB_SWAP.sub("Implement a function", prose.text, count=1)
+    if rewritten == prose.text:
+        return prompt
+    candidate = prose.render(rewritten)
+    return candidate if operators.check_signature_preserved(prompt, candidate, DATASET) else prompt
+
+
 OPERATORS = {
     "compress_prefix_v1": apply_compress_prefix,
     "scope_limit_v1": apply_scope_limit,
     "format_only_v1": apply_format_only,
+    "neutral_suffix_v1": apply_neutral_suffix,
+    "paraphrase_suffix_v1": apply_paraphrase_suffix,
+    "verb_swap_v1": apply_verb_swap,
 }
 
 
-def build(source_rows: list[dict]) -> tuple[list[dict], list[dict], dict]:
+def build(source_rows: list[dict], names: list[str] | None = None) -> tuple[list[dict], list[dict], dict]:
     originals = {row["task_id"]: row["prompt"] for row in source_rows if row["variant_id"] == "original"}
     if len(originals) != sum(row["variant_id"] == "original" for row in source_rows):
         raise ValueError("duplicate original prompts")
@@ -74,6 +111,8 @@ def build(source_rows: list[dict]) -> tuple[list[dict], list[dict], dict]:
     for task_id in sorted(originals):
         original = originals[task_id]
         for variant_id, apply in OPERATORS.items():
+            if names and variant_id not in names:
+                continue
             rewritten = apply(original)
             counts[(variant_id, "changed" if rewritten != original else "passthrough")] += 1
             if rewritten == original:
@@ -107,6 +146,7 @@ def main() -> None:
     b.add_argument("--variants", type=Path, required=True)
     b.add_argument("--review", type=Path, required=True)
     b.add_argument("--summary", type=Path, required=True)
+    b.add_argument("--operators", nargs="+", choices=sorted(OPERATORS), help="restrict to these operators")
     a = commands.add_parser("assemble")
     a.add_argument("--original", type=Path, required=True, help="original canonical JSONL")
     a.add_argument("--generated", type=Path, required=True, help="canonical JSONL of generated variant rows")
@@ -118,7 +158,7 @@ def main() -> None:
             for path in (args.variants, args.review, args.summary):
                 if path.exists():
                     raise FileExistsError(f"refusing to overwrite {path}")
-            variants, review, summary = build(promptops.read_jsonl(args.source))
+            variants, review, summary = build(promptops.read_jsonl(args.source), args.operators)
             promptops.write_jsonl(args.variants, variants)
             args.review.parent.mkdir(parents=True, exist_ok=True)
             with args.review.open("x", newline="", encoding="utf-8") as stream:
