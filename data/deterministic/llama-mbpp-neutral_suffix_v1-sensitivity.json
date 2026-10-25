@@ -1,0 +1,45 @@
+{
+  "tasks": 358,
+  "improvements": 4,
+  "regressions": 15,
+  "discordant_fraction": 0.05307262569832402,
+  "risk_difference": -0.030726256983240222,
+  "confidence_interval_90": [
+    -0.05217102429588401,
+    -0.011556960382853558
+  ],
+  "equivalent_within": {
+    "0.10": true,
+    "0.05": false,
+    "0.03": false
+  },
+  "tokens": {
+    "input_tokens": {
+      "mean_difference_per_task": 10.0,
+      "bootstrap_95_ci_per_task": [
+        10.0,
+        10.0
+      ],
+      "relative_change": 0.13149678604224058,
+      "ci_excludes_zero": true
+    },
+    "output_tokens": {
+      "mean_difference_per_task": -1.600558659217877,
+      "bootstrap_95_ci_per_task": [
+        -3.7653631284916202,
+        0.1005586592178771
+      ],
+      "relative_change": -0.042662497207951754,
+      "ci_excludes_zero": false
+    },
+    "total_tokens": {
+      "mean_difference_per_task": 8.399441340782124,
+      "bootstrap_95_ci_per_task": [
+        6.243016759776537,
+        10.094972067039107
+      ],
+      "relative_change": 0.0739620228256592,
+      "ci_excludes_zero": true
+    }
+  }
+}

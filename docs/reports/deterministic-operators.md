@@ -65,3 +65,44 @@ original baseline 220/358. Plan: `docs/research/deterministic-operators-analysis
 - **The format-only control costs Llama about 2 pp** (interval just excludes zero)
   and adds output tokens, consistent with the earlier `normalize_instruction_v1`
   Llama result (−1.68 pp). Format changes are not free on this model.
+
+## Suffix and verb-swap controls (pre-declared plan: `docs/research/suffix-controls-analysis-plan.md`)
+
+Controls explain two earlier observations. Same 358 MBPP+ tasks, decoding and baselines
+(Qwen 264/358, Llama 220/358). Files: `data/deterministic/{qwen,llama}-mbpp-*`.
+Token figures are percent change versus the original; "Out" is output tokens.
+
+| Model | Variant | Pass@1 | Diff, 90% CI | Up/down | Out | Total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen | `scope_limit_v1` | 265 | +0.28 [−2.47, +3.04] | 18/17 | −24.0% | −10.8% |
+| Qwen | `neutral_suffix_v1` | 262 | −0.56 [−2.48, +1.32] | 7/9 | +0.1% | +5.1% |
+| Qwen | `paraphrase_suffix_v1` | 262 | −0.56 [−2.37, +1.20] | 6/8 | −1.3% | +1.2% |
+| Qwen | `verb_swap_v1` | 262 | −0.56 [−2.48, +1.32] | 7/9 | +1.5% | +0.8% |
+| Llama | `scope_limit_v1` | 215 | −1.40 [−3.40, +0.50] | 6/11 | −8.0% | +4.4% |
+| Llama | `neutral_suffix_v1` | 209 | **−3.07 [−5.22, −1.16]** | 4/15 | −4.3% | +7.4% |
+| Llama | `paraphrase_suffix_v1` | 214 | −1.68 [−3.84, +0.37] | 7/13 | −7.7% | +1.0% |
+| Llama | `verb_swap_v1` | 215 | −1.40 [−2.95, −0.06] | 2/7 | −1.1% | −0.6% |
+
+Applying the pre-declared rules to output tokens:
+
+- **Qwen: wording-specific.** The neutral sentence changes output by +0.1% and the
+  paraphrase "Output code only." by −1.3%, against −24.0% for the exact
+  `scope_limit` sentence. Neither an extra sentence nor the general instruction
+  reproduces the saving; it depends on "Return only the function, no explanation."
+- **Llama: extra-sentence effect by the rule, borderline.** Neutral (−4.3%) is 54% of
+  `scope_limit`'s −8.0%, just over the half threshold, while the paraphrase (−7.7%)
+  matches it. The small output reductions do not offset the added input tokens, so
+  total tokens rise for every suffix. The two models disagree, so there is no
+  general "directive" effect.
+- **Verb swap does not explain the format-only offset.** Its total-token change is
+  near zero on both models (Qwen +0.8%, Llama −0.6%), against +11.0% / +6.9% for
+  the format-only control. The earlier `normalize_instruction_v1` result (+1.6% on
+  Qwen MBPP+) therefore reflects an interaction of the components, which these
+  controls do not separate.
+
+Correctness caution: on Llama a neutral appended sentence costs about 3 pp with an
+interval that excludes zero and leaves ±5 pp (4 up, 15 down), and the verb swap alone
+costs about 1.4 pp. Llama is sensitive to prompt wording changes that carry no task
+content; `compress_prefix_v1` (0.00 pp) is the only variant with no measurable cost.
+These are single runs at temperature 0 on one benchmark, and the 90% intervals are
+not corrected for the six comparisons per model.
