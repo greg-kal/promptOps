@@ -1,57 +1,164 @@
-# promptOps
+# PromptOps
 
-Local experiment harness for the Kalman–Kemper semantic prompt-optimization project. It samples pinned coding benchmarks, generates code through Ollama, evaluates untrusted code in Docker, and writes analysis-ready JSONL records.
+PromptOps is the Kalman–Kemper CS 329M project on a machine-programming question: can a code-generation prompt be treated as a specification, rewritten by a simple fixed “pass,” and still produce code with equivalent correctness while using fewer tokens? The repository contains the prompt transforms, local generation and EvalPlus harness, human-review evidence, semantic-judge experiments, and paired analyses used to answer that question.
 
-- [Phase 1 pipeline](docs/research/phase-1-pipeline.md)
-- [Dataset and model decisions](docs/research/dataset-and-model-decisions.md)
-- [Current project readout](docs/project/project-readout.md)
+## Where we are and why we pivoted
 
-## Path conventions
+### Confirmatory result
 
-Run every command from the repository root—the directory containing `promptops.py`. Paths passed to the CLI are interpreted relative to the current directory.
+The strongest result uses `normalize_instruction_v1`, a deterministic rule in `promptops.py`. It met the predeclared ±10 percentage-point correctness-equivalence criterion in all three completed runs. Each paired 90% confidence interval also fits inside ±5 points.
+
+| Model and benchmark | Passes, original → rewritten | Difference (90% CI) | Total tokens |
+| --- | ---: | ---: | ---: |
+| Qwen 2.5 Coder 14B, MBPP+ | 264/358 → 267/358 | +0.84 pp [−1.58, +3.29] | +1.59% |
+| Qwen 2.5 Coder 14B, HumanEval+ | 128/163 → 131/163 | +1.84 pp [−0.84, +4.85] | −11.11% |
+| Llama 3.1 8B, MBPP+ | 220/358 → 214/358 | −1.68 pp [−3.74, +0.26] | +0.10% |
+
+Correctness preservation replicated across these runs. Token savings did not: one run saved substantially, while the other two were flat or slightly worse.
+
+### Why the semantic judge is no longer in the routine path
+
+The first LLM judge, `equivalence-v2`, falsely accepted most prompts labeled changed: 15 of 16 under the initial reviewer labels and all 5 changed prompts under the first joint adjudication. A targeted re-adjudication later changed the 73-pair gold set to 48 equivalent, 14 changed, and 11 uncertain. Because those rows were selected after inspecting judge errors, that result is post-error analysis rather than clean held-out evidence.
+
+Judge v4 was tuned on development data. Its separate frozen holdout contains 60 rows labeled by two reviewers, recorded as `GM`. The judge accepted 20/60 rows and falsely accepted 0/30 human-changed rows; the one-sided 95% upper bound after zero errors in 30 trials is about 9.5%. This is limited evidence:
+
+- only 1 of the 30 natural rewrite candidates was human-changed;
+- the other 30 rows were constructed controls with conspicuous changes;
+- rejecting those controls does not show that the judge catches natural semantic drift;
+- the judge used about 1,529 tokens and 27 seconds per pair, versus about 5 prompt tokens saved per pair by the pilot’s compress-style rewrites.
+
+### The pivot
+
+1. Routine operators are deterministic and model-free. Their full output population is reviewed instead of sending every pair through a model judge.
+2. The live judge is retired from routine use. `calibrate_judge.py` and `evaluate_frozen_holdout.py` remain as offline audit tools and as a record of the methodology.
+3. The paper narrows to correctness preservation and semantic-review methodology. It makes no general efficiency claim.
+
+COFFE/runtime work (RQ4) is dropped from scope. It needs a dedicated Linux host, no runtime result exists, and the load-only evidence remains in `data/coffe_smoke_manifest.json`.
+
+### Deterministic operators
+
+The current operator study applies fixed rules to the same 358 MBPP+ tasks. Pass differences are rewritten minus original; token changes are total provider-reported generation tokens.
+
+Qwen baseline: 264/358.
+
+| Variant | Passes | Difference | Total tokens |
+| --- | ---: | ---: | ---: |
+| `compress_prefix_v1` | 262/358 | −0.56 pp | −2.36% |
+| `scope_limit_v1` | 265/358 | +0.28 pp | −10.83% |
+| `format_only_v1` control | 264/358 | 0.00 pp | +11.01% |
+| `neutral_suffix_v1` control | 262/358 | −0.56 pp | +5.07% |
+| `paraphrase_suffix_v1` control | 262/358 | −0.56 pp | +1.16% |
+| `verb_swap_v1` control | 262/358 | −0.56 pp | +0.78% |
+
+Llama baseline: 220/358.
+
+| Variant | Passes | Difference | Total tokens |
+| --- | ---: | ---: | ---: |
+| `compress_prefix_v1` | 220/358 | 0.00 pp | −2.76% |
+| `scope_limit_v1` | 215/358 | −1.40 pp | +4.39% |
+| `format_only_v1` control | 212/358 | −2.23 pp | +6.90% |
+| `neutral_suffix_v1` control | 209/358 | −3.07 pp | +7.40% |
+| `paraphrase_suffix_v1` control | 214/358 | −1.68 pp | +0.97% |
+| `verb_swap_v1` control | 215/358 | −1.40 pp | −0.64% |
+
+`compress_prefix_v1` is the only variant with no measurable correctness cost and a small, consistent saving on both models: about 2.4% on Qwen and 2.8% on Llama. `scope_limit_v1` saves 10.8% on Qwen but costs 4.4% on Llama; the controls show that Qwen’s saving depends on the exact sentence “Return only the function, no explanation.” A harmless neutral appended sentence costs Llama about 3 correctness points. The verb swap by itself stays near zero total-token change, so it does not explain the format-only increase.
+
+These are single runs at temperature 0 on one benchmark, not universal operator effects.
+
+## Repository map
+
+Current means part of the narrowed workflow. Audit means retained for offline analysis. Archival means earlier-stage evidence or tooling that should remain reproducible but is not the routine path.
 
 ```text
 promptOps/
-├── promptops.py                 # CLI and pipeline implementation
-├── *.py                         # small, directly runnable research utilities
-├── data/                        # checked-in, path-stable experiment inputs/evidence
-│   ├── confirmatory/            # frozen Qwen and exploratory Llama evidence
-│   └── *.json[l]                # manifests and stage evidence, hash-verified in place
+├── Core harness
+│   ├── promptops.py              current CLI: sample, generate, evaluate, analyze
+│   ├── operators.py              shared prompt boundaries plus earlier LLM operators
+│   ├── deterministic_ops.py      current fixed operators and population-review export
+│   ├── sensitivity.py            current tighter margins and paired token intervals
+│   ├── inspect_outputs.py        current model-free generated-code feature comparison
+│   └── compare_usage.py          archival independent-pair usage runner
+├── Judge and audit tools
+│   ├── judge.py                  audit judge implementation
+│   ├── calibrate_judge.py        audit development calibration
+│   ├── eval_judge.py             evaluate saved judge predictions
+│   ├── evaluate_frozen_holdout.py frozen one-shot holdout evaluator
+│   ├── make_label_set.py         create blinded human-review samples
+│   └── stage3_judge_smoke.py     archival judge execution smoke test
+├── Earlier-stage pipeline (archival)
+│   ├── stage2_rewrites.py        collect LLM rewrites
+│   ├── screen_stage2.py          attach explicit inspection flags
+│   ├── build_stage2_report.py    build static Stage 2 reports
+│   ├── stage3_generation.py      collect pinned generation measurements
+│   ├── stage3_report.py          compare Stage 3 usage
+│   └── verify_week1.py           offline Week 1 evidence checks
+├── Human review
+│   ├── review_gui.py             local annotation server
+│   └── gui/                      browser assets for that server
+├── data/
+│   ├── confirmatory/             frozen generations, canonical results, analyses
+│   ├── deterministic/            current operator variants, results, controls, review CSVs
+│   └── top-level files           manifests, Stage 2/3 records, judge labels and reports
 ├── docs/
-│   ├── guides/                  # operating and reproduction guides
-│   ├── research/                # study design and dataset/model decisions
-│   ├── reports/                 # stage reports and measurement status
-│   ├── project/                 # planning, audit, and handoff materials
-│   ├── presentation/            # slide-ready figures and provenance note
-│   └── proposal/                # proposal PDF and LaTeX source
+│   ├── guides/                   operating and reproduction guides
+│   ├── project/                  planning, audit and handoff material
+│   ├── proposal/                 proposal PDF and LaTeX source
+│   ├── reports/                  experiment reports; some label counts are stale
+│   ├── research/                 study designs and predeclared analysis plans
+│   └── presentation/             figures and provenance notes
 ├── artifacts/
-│   ├── adjudication/            # label-adjudication workbook
-│   └── reviews/                 # saved review data and static viewers
-├── gui/                         # local review application assets
-├── scripts/                     # host checks for external measurement environments
-├── tests/
-│   ├── test_promptops.py
-│   └── fixtures/                # checked-in pass/fail/timeout inputs
-├── runs/                        # ignored generated code and evaluation results
-└── .cache/                      # ignored downloaded benchmark data
+│   ├── adjudication/             human-label workbooks and re-adjudication export
+│   └── reviews/                  saved reviewer ledgers and static viewers
+├── scripts/                      external-host checks, currently COFFE preflight
+├── tests/                        unit tests and safe evaluator fixtures
+└── runs/                         gitignored local scratch and generated outputs
 ```
 
-Use `data/` for inputs that another contributor must receive after cloning or forking. Use `runs/` for generated outputs, local reports, and temporary smoke experiments. Both `runs/` and `.cache/` are created as needed and ignored by Git.
+`runs/` is scratch space. Only `runs/judge-v4-fresh-holdout-v1-report.json` is tracked. The corresponding holdout manifest, source, and predictions, along with the v4 development ledgers, exist only in the local checkout and are ignored by Git.
 
-The CLI refuses to overwrite output files or evaluation work directories. Choose a new run name when repeating an experiment, for example `runs/pilot-2.jsonl` instead of `runs/pilot.jsonl`.
+## What not to delete
 
-## What is outside the repository
+- The 73-pair gold set in `data/adjudicated_semantic_labels.jsonl` and `artifacts/adjudication/` preserve the human labels, disagreements, and targeted re-adjudication history.
+- The failed `equivalence-v2` predictions and reports in `data/week3_qwen_judge_*` are the evidence for retiring automatic acceptance, not disposable failed runs.
+- The frozen holdout labels in `data/judge-v4-fresh-holdout-v1-labeled.csv`, its tracked report, and the local manifest/source/predictions preserve the only untouched v4 evaluation.
+- The Stage 2/3 records in top-level `data/` preserve the LLM-rewrite pilot, screening decisions, exact-text generation reuse, and token accounting.
+- The confirmatory generations, canonical files, analyses, and sensitivity files in `data/confirmatory/` are the primary correctness result and its provenance.
+- `data/coffe_smoke_manifest.json` records the pinned COFFE source and proves that only loading—not instruction measurement—was completed.
 
-Ollama models and Docker images are managed by those applications, not stored under this project. A fork receives the code, manifests, variants, tests, and documentation, but not:
+## Next steps
 
-- files under `runs/`;
-- downloaded files under `.cache/`;
-- the local Ollama model;
-- the EvalPlus Docker image.
+1. Run the deterministic operators on HumanEval+.
+2. Read all 307 `compress_prefix_v1` diffs in `data/deterministic/population-review.csv`; its reviewer columns are blank. Have a second person check a sample.
+3. Write a one-paragraph `scope_limit` rubric and relabel consistently. Humans labeled the identical appended sentence changed on 5 of 35 reviewed pairs.
+4. Fix the stale label counts in the remaining docs: the current gold set is 48 equivalent, 14 changed, and 11 uncertain.
+5. Commit the currently local holdout artifacts or publish their hashes so the frozen evaluation can be independently checked.
+6. Draft the paper around the research questions, supported claims, and limitations.
+7. Freeze the final results and write an artifact manifest.
 
-Each contributor must pull the model and image locally.
+Do not tune a judge v5. A new judge would require a new holdout, and that work is not planned.
 
-## Setup
+## Claims we do not make
+
+- Token savings are not universal across benchmarks, models, or operators.
+- The semantic judge is not a safety guarantee and has not been shown to catch natural semantic drift.
+- There is no runtime or general efficiency result; COFFE instruction measurement was never run.
+- The evidence covers two local Q4_K_M models: Qwen 2.5 Coder 14B digest `9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849` and Llama 3.1 8B digest `46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e`.
+- Results use temperature 0 and single-function Python benchmarks; they do not establish behavior for other languages, task shapes, model sizes, or decoding settings.
+- Equivalent aggregate pass rates do not mean identical task outcomes. Depending on the variant, roughly 5–10% of individual tasks flip between pass and fail.
+
+## Reproduction pointers
+
+Start with:
+
+- [Deterministic operator report](docs/reports/deterministic-operators.md)
+- [Deterministic operator analysis plan](docs/research/deterministic-operators-analysis-plan.md)
+- [Suffix-control analysis plan](docs/research/suffix-controls-analysis-plan.md)
+- [Judge guide](docs/guides/judge.md)
+- [Operator guide](docs/guides/operators.md)
+- [Next-direction memo](docs/project/next-direction-memo.tex)
+- [Proposal source](docs/proposal/source/main.tex)
+
+Run commands from the repository root. The harness has no runtime Python dependencies; installing it creates the `promptops` command.
 
 ```bash
 python3 -m venv .venv
@@ -62,11 +169,7 @@ ollama pull qwen2.5-coder:14b
 docker pull ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740
 ```
 
-The harness has no runtime Python dependencies. The virtual environment only installs the `promptops` command.
-
-## Run the checked-in MBPP+ pilot
-
-Generate code from the checked-in manifest and variants:
+Generate the checked-in MBPP+ pilot:
 
 ```bash
 promptops generate \
@@ -79,97 +182,19 @@ promptops generate \
   --output runs/pilot-qwen14b.jsonl
 ```
 
-Evaluate each variant into a separate work directory and canonical result file:
+Evaluate the two variants into separate work directories:
 
 ```bash
-promptops evaluate \
-  --dataset mbpp_plus \
-  --runs runs/pilot-qwen14b.jsonl \
-  --variant-id original \
-  --work-dir runs/pilot-original-eval \
+promptops evaluate --dataset mbpp_plus --runs runs/pilot-qwen14b.jsonl \
+  --variant-id original --work-dir runs/pilot-original-eval \
   --output runs/pilot-original-canonical.jsonl
 
-promptops evaluate \
-  --dataset mbpp_plus \
-  --runs runs/pilot-qwen14b.jsonl \
-  --variant-id normalize_instruction_v1 \
-  --work-dir runs/pilot-normalized-eval \
+promptops evaluate --dataset mbpp_plus --runs runs/pilot-qwen14b.jsonl \
+  --variant-id normalize_instruction_v1 --work-dir runs/pilot-normalized-eval \
   --output runs/pilot-normalized-canonical.jsonl
 ```
 
-The generation file contains model responses and token metadata. Each canonical file preserves those fields and adds EvalPlus correctness and execution-error fields.
-Generation prints `XX% complete | X/X failed` after each model response. Evaluation streams EvalPlus progress and prints the same summary when results are available.
-
-For large or adversarial runs, add `--batch-size 50`. If generated code terminates an EvalPlus worker, the harness recursively splits only that batch until it isolates and records the crashing program as one failed task.
-
-## How Docker paths work
-
-For an evaluation such as `--work-dir runs/pilot-original-eval`, the harness creates:
-
-```text
-runs/pilot-original-eval/
-├── samples.jsonl
-├── samples_eval_results.json
-└── evalplus-cache/              # isolated copy of only the selected tasks
-```
-
-Docker receives the absolute form of that work directory as `/app`. The isolated `evalplus-cache/` subdirectory is mounted at `/root/.cache/evalplus` inside the container. Generated code cannot see the rest of the repository. The container also has no network, a read-only base filesystem, dropped Linux capabilities, and CPU, memory, process, and temporary-storage limits.
-
-## Create other inputs
-
-Create a deterministic sample that should remain local:
-
-```bash
-promptops sample \
-  --dataset mbpp_plus \
-  --count 20 \
-  --seed 1 \
-  --output runs/sample-seed-1.json
-```
-
-If the sample becomes a shared experiment input, move it into `data/` and commit it deliberately.
-
-Create paired original and normalized variants for a new manifest:
-
-```bash
-promptops variants \
-  --manifest runs/sample-seed-1.json \
-  --output runs/variants-seed-1.jsonl
-```
-
-Load one pinned COFFE prompt without attempting instruction measurement on macOS:
-
-```bash
-promptops coffe-smoke --index 0 --output runs/coffe-smoke.json
-```
-
-COFFE instruction measurements require one consistent Linux host with Docker, Python 3.10+, and Linux perf-event access. The macOS command only verifies dataset loading and records the environment contract.
-
-Provision and validate the dedicated Linux host with the [COFFE host guide](docs/guides/coffe-linux-host.md). Do not use Docker Desktop on macOS as a substitute for the required Linux perf-event check.
-
-## Dataset cache override
-
-By default, EvalPlus releases are cached under `.cache/evalplus/` and COFFE prompts under `.cache/coffe/`. To place both under another cache root, point `PROMPTOPS_CACHE_DIR` at its EvalPlus subdirectory:
-
-```bash
-PROMPTOPS_CACHE_DIR=/path/to/promptops-cache/evalplus promptops sample \
-  --dataset mbpp_plus \
-  --count 3 \
-  --seed 0 \
-  --output runs/sample-3.json
-```
-
-COFFE will use the sibling directory `/path/to/promptops-cache/coffe/`.
-
-## Tests
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-## Paired correctness analysis
-
-Compare completed canonical files with the predeclared 10-point margin:
+Analyze paired correctness with the predeclared margin:
 
 ```bash
 promptops analyze \
@@ -179,61 +204,26 @@ promptops analyze \
   --output runs/pilot-analysis.json
 ```
 
-The analysis reports a paired 90% profile-likelihood interval for the pass-rate difference. Non-inferiority requires its lower bound to exceed `-0.10`; equivalence requires the entire interval to lie inside `[-0.10, 0.10]`. A nonsignificant McNemar test alone is not treated as evidence of equality.
-
-## Week 3 results
-
-The completed Qwen MBPP+ and HumanEval+ confirmatory records are preserved under
-`data/confirmatory/`. [Week 3 report](docs/reports/week-3.md) records the paired correctness and token
-results, the 73-pair human semantic audit, and the full judge calibration.
-
-The confirmatory `normalize_instruction_v1` variant met the predeclared
-correctness-equivalence criterion on both datasets. Total generation tokens
-increased 1.59% on MBPP+ and decreased 11.11% on HumanEval+, so the result does
-not establish universal token savings. A later joint adjudication produced 57
-equivalent, five changed, and 11 uncertain labels across the 73-pair pilot. The
-Qwen equivalence judge falsely accepted all five definite changed prompts and
-must not be used as an automatic semantic filter.
-
-To test a more conservative ledger, counterexample, and second-review judge
-without changing that frozen evidence, run a separately named calibration:
+The following three commands replay the model-free `compress_prefix_v1` transformation, assemble pass-through tasks with the checked-in Qwen canonical rows, and run the tighter sensitivity analysis. They do not call Ollama or Docker.
 
 ```bash
-python3 calibrate_judge.py \
-  --labels data/adjudicated_semantic_labels.jsonl \
-  --out runs/judge-ledger-calibration.jsonl \
-  --report runs/judge-ledger-calibration-report.json
+python3 deterministic_ops.py build \
+  --source data/confirmatory_mbpp_variants.jsonl \
+  --variants runs/compress-prefix-variants.jsonl \
+  --review runs/compress-prefix-review.csv \
+  --summary runs/compress-prefix-summary.json \
+  --operators compress_prefix_v1
+
+python3 deterministic_ops.py assemble \
+  --original data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl \
+  --generated data/deterministic/qwen-mbpp-compress_prefix_v1-canonical.jsonl \
+  --variant-id compress_prefix_v1 \
+  --output runs/compress-prefix-assembled.jsonl
+
+python3 sensitivity.py \
+  --original data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl \
+  --rewritten runs/compress-prefix-assembled.jsonl \
+  --output runs/compress-prefix-sensitivity.json
 ```
 
-It creates a deterministic, stratified development/held-out split, saves both
-model passes, and reports false equivalences separately. Tune prompts or models
-only against the development partition; treat the held-out report as the result.
-
-The later frozen judge-v4 holdout is separate from both the original failed
-calibration and the post-error readjudication. Reproduce that one-shot run only
-with new output paths; the checked-in evidence already records its completed
-execution:
-
-```bash
-python3 evaluate_frozen_holdout.py \
-  --labels data/judge-v4-fresh-holdout-v1-labeled.csv \
-  --source runs/judge-v4-fresh-holdout-v1-source.jsonl \
-  --manifest runs/judge-v4-fresh-holdout-v1-manifest.json \
-  --labeled-copy data/judge-v4-fresh-holdout-v1-labeled-reproduction.csv \
-  --predictions runs/judge-v4-fresh-holdout-v1-predictions-reproduction.jsonl \
-  --report runs/judge-v4-fresh-holdout-v1-report-reproduction.json
-```
-
-On the frozen 60-row, two-person-reviewed (`GM`) holdout, `ledger-counterexample-audit-v4`
-with `qwen2.5-coder:14b` digest
-`9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849`
-automatically accepted 20/60 rows (33.3%) and no human-changed rows (0/30).
-All 20 acceptances were human-equivalent. This passes the predeclared limited
-research gate for conservative triage, not a production-readiness or semantic-
-equivalence proof; 0/30 false acceptances still has an approximately 9.5%
-one-sided 95% upper bound.
-
-The exploratory Llama 3.1 8B MBPP+ transfer records are also preserved under
-`data/confirmatory/`. They met the same predeclared correctness-equivalence
-criterion but did not show meaningful generation-token savings; see the
-[project readout](docs/project/project-readout.md) for scope and limitations.
+The CLI refuses to overwrite outputs. Use fresh paths when repeating a run. Generated code is untrusted and is evaluated only through the restricted EvalPlus Docker path described in `promptops.py` and the guides.
