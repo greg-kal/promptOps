@@ -1,0 +1,433 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,tabularx,array,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\title{\textbf{PromptOps: Next-Direction Memo}\\
+\large Evidence-based brainstorm on three possible pivots}
+\author{Review of the working repository}
+\date{October 24, 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.} I read the code, tests and reports and checked the key
+numbers against the saved artifacts: the holdout report, manifest, source and
+predictions, the labeled CSV, the adjudicated labels, the confirmatory analysis
+JSONs and the Stage~3 comparisons. Nothing in the repository was modified for
+the review and no models were run. Text from prompts, rationales and outputs was
+treated as data.
+
+\section{Executive recommendation}
+
+Narrow the paper to correctness preservation and semantic-review methodology
+(Pivot~3). Make that the frame and let the other two pivots set how the pipeline
+runs. Take the judge out of routine operation and keep it as an offline audit
+tool (Pivot~2). Restrict routine operators to deterministic ones and review them
+as a population, not per pair (Pivot~1). The three pivots are compatible. The
+only real choice is whether any judge result stays a headline contribution; I
+recommend it does not.
+
+The strongest evidence in the repository never involved the judge or an LLM
+operator. \code{normalize\_instruction\_v1} is a deterministic rule in
+\code{promptops.py:135}. It passed the $\pm10$-point equivalence test on Qwen
+MBPP+, Qwen HumanEval+ and Llama MBPP+. The judge, the five LLM operators and the
+73-pair audit belong to a different line of work. That work is mostly a
+documented failure plus a limited, conservative-triage result on a small
+holdout.
+
+The judge costs about 1,529 tokens and 27\,s per pair. The observed prompt change
+is about $-5$ input tokens per \code{compress\_doc} pair, and $-0.9$ input tokens
+per task for \code{normalize\_instruction\_v1} on MBPP+. No routine workflow is
+paid back by a judge with that cost profile. Stop judge development at v4. Any v5
+would need a new enriched holdout, which is not worth the time unless a
+deployment needs it. Drop COFFE (RQ4); it has produced no result, needs a
+dedicated Linux host, and the token deltas give it little to measure.
+
+Spend the remaining compute on two cheap generation runs: a null-perturbation
+control, and the deterministic operators (\code{scope\_limit} and a prefix-strip
+\code{compress\_doc}) run through the same execute-and-measure pipeline, which
+has never been done for them.
+
+\section{What the repository currently demonstrates}
+
+Evidence is grouped by tier because the tiers are not interchangeable.
+
+\subsection*{A. Confirmatory generation: deterministic operator, no judge}
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l l l l Y@{}}
+\toprule
+Run & Pass@1, orig $\to$ norm & Diff., 90\% CI & Discordant & Token change \\
+\midrule
+Qwen MBPP+ ($n=358$) & 264 $\to$ 267 & $+0.84$ pp [$-1.58$, $+3.29$] & 15 up, 12 down (7.5\%) & input $-319$, output $+1{,}460$, total $+1.59\%$ \\
+Qwen HumanEval+ ($n=163$) & 128 $\to$ 131 & $+1.84$ pp [$-0.84$, $+4.85$] & 5 up, 2 down & input $-2{,}011$, output $-4{,}993$, total $-11.1\%$ \\
+Llama MBPP+ ($n=358$, exploratory) & 220 $\to$ 214 & $-1.68$ pp [$-3.74$, $+0.26$] & 6 up, 12 down & total $+42$ ($+0.10\%$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item All three intervals sit inside $\pm10$\,pp, and also inside $\pm5$\,pp, so
+  a tighter margin needs no new data.
+  \item There is no universal token saving.
+  \item The rule changes all 358 MBPP prompts. It swaps ``Write a (python)
+  function'' for ``Implement a function'', deletes the \verb|"""| lines, and
+  prefixes assertion lines with \code{Example:}.
+  \item On HumanEval it also strips indentation and removes the closing docstring
+  delimiter, so the prompt is no longer valid Python (checked on the first row
+  only). The $-11\%$ there is mostly fewer output tokens, so it may be a format
+  effect and not a semantic one. I did not examine the mechanism.
+\end{itemize}
+
+\subsection*{B. Original failed judge (\code{equivalence-v2}, 73 pairs)}
+\begin{itemize}
+  \item It falsely accepted 15 of Greg's 16 changed labels (93.75\%), all 6 of
+  Max's changed labels, and all 5 of the first-adjudication changed labels.
+  \item It used 33,687 input and 4,528 output tokens, about 3.7\,s per pair.
+\end{itemize}
+
+\subsection*{C. Post-error readjudication (not clean held-out evidence)}
+\begin{itemize}
+  \item 29 rows the judge had flagged ``changed'' were re-reviewed by GM.
+  Selection was by judge error, by construction.
+  \item All 9 held-out-partition rows flipped to changed; 0 of the 20 development
+  rows flipped. I could not verify whether the reviewers saw the judge's verdict.
+\end{itemize}
+
+\subsection*{D. Judge v4 development (not evidence of generalization)}
+\begin{itemize}
+  \item On 51 rows (43 definite), v4 accepted 20, all equivalent, and made 20
+  false-changed calls: 53.5\% conditional accuracy.
+  \item \code{calibrate\_judge.py} was edited in the same commit as the relabeling
+  (6febe20). Both system prompts embed the labeling rubric, e.g.\ ``any newly
+  added complexity statement is a change'' and ``response-format instructions do
+  not change behavior''.
+\end{itemize}
+
+\subsection*{E. Frozen holdout (60 unique MBPP+ tasks, GM final labels)}
+
+Every figure in the report reproduces from the source, labels and predictions
+files.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}l l c c@{}}
+\toprule
+Source category & Human labels & Judge accepted & False accepted \\
+\midrule
+\code{compress\_doc} & 15 eq & 14/15 & 0 \\
+\code{scope\_limit} & 14 eq, 1 chg & 6/15 & 0/1 \\
+\code{required\_complexity\_control} & 1 eq, 14 chg & 0/15 & 0/14 \\
+\code{contradictory\_return\_control} & 15 chg & 0/15 & 0/15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item 20 of 60 accepted, all human-equivalent. Equivalent recall 20/30,
+  conditional accuracy 50/60, false acceptance 0/30 (95\% upper bound 9.5\%).
+  \item The 30 natural rewrite candidates contain exactly one human-changed row.
+  Natural false acceptance is 0/1, whose 95\% upper bound is 95\%.
+  \item Cost: 70,355 input and 21,396 output tokens (1,173 + 357 per pair).
+  Latency 27.07\,s mean, 26.55\,s median, 38.59\,s p95. That is $7.6\times$ the
+  mean tokens of a Qwen MBPP generation (200.6) and $3.8\times$ its latency
+  (7.1\,s).
+\end{itemize}
+
+\subsection*{F. Pilot token deltas}
+Stage~3, generation only, no correctness, one sample each, $n\le20$ per operator.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}l c c@{}}
+\toprule
+Operator & Total-token change & Input tokens per pair \\
+\midrule
+\code{compress\_doc} & $-6.0\%$ & $-5.1$ \\
+\code{scope\_limit} & $-18.1\%$ & $+8.0$ \\
+\code{io\_spec} & $-7.5\%$ & $+5.2$ \\
+\code{complexity\_hint} & $+47.1\%$ & $+60.1$ \\
+\code{edge\_cases} & $+18.3\%$ & $+21.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Verification findings the docs do not state}
+\begin{enumerate}
+  \item \textbf{Stale label counts.} The README, project readout and measurement
+  status say the gold set is 57 equivalent, 5 changed, 11 uncertain, with
+  \code{compress\_doc}, \code{io\_spec} and \code{scope\_limit} ``entirely
+  equivalent''. The current \code{adjudicated\_semantic\_labels.jsonl} is
+  48/14/11; \code{io\_spec} has 5 changed and \code{scope\_limit} has 4. The
+  derived adjudicated evaluation JSON may be stale for the same reason.
+  \item \textbf{Holdout artifacts are not tracked.} The \code{runs/*} rule in
+  \code{.gitignore} leaves only the report in git. The manifest, source,
+  predictions, v4 development ledger and original calibration are untracked, yet
+  the README's reproduction command needs them.
+  \item \textbf{\code{scope\_limit} labels are inconsistent.} The operator appends
+  one constant sentence. Humans labeled the identical suffix changed on 5 of 35
+  pairs (4 of 20 pilot, 1 of 15 holdout) and equivalent on the rest.
+  \item \textbf{Controls are templated and additive.} In the four I printed, each
+  appends one of two fixed sentences (``return None for every input'',
+  ``constant auxiliary space''). No holdout row tests a dropped requirement, and
+  none covers \code{io\_spec}, \code{complexity\_hint} or \code{edge\_cases}, the
+  operators that actually failed.
+  \item \textbf{Reviewers were not blind in practice.} The review CSV hides the
+  operator column, but the controls are visibly adversarial. G and M agreed
+  initially on 58 of 60 rows. Only 2 final rationales are nonblank.
+\end{enumerate}
+
+\section{Pivot 1: deterministic operators plus targeted human review}
+
+\subsection*{Operator policy}
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+Operator & Policy \\
+\midrule
+\code{identity} & Keep as the control. \\
+\code{normalize\_instruction\_v1} & Keep; already confirmatory and deterministic. \\
+\code{compress\_doc} (prefix-strip form) & Replace the LLM path with a regex for \code{Write a (python )?function (to|that|which) ...} plus capitalization. \\
+\code{scope\_limit} & Keep as a rule with a written rubric. Auto-apply only the human-approved template; review any change to the suffix or its position. \\
+\code{drop\_filler}, \code{to\_imperative} (rule path) & Keep rule paths only; they are no-ops on these benchmarks. \\
+\code{io\_spec} & Drop from routine use; 5 of 16 pilot pairs are changed. \\
+\code{complexity\_hint}, \code{edge\_cases} & Negative controls only. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Why \code{compress\_doc} and \code{scope\_limit} differ}
+\begin{itemize}
+  \item \code{compress\_doc} is subtractive framing. 11 of 15 holdout rewrites and
+  12 of 20 pilot rewrites are exactly the prefix strip; human labels were 35 of
+  35 equivalent.
+  \item \code{scope\_limit} adds a new directive about the output channel. All 9
+  holdout \code{scope\_limit} ``changed'' verdicts came from the audit pass, which
+  is told to find requirements ``stated in one text, absent from the other''. A
+  constant suffix always matches that pattern. It also carries an unmeasured
+  functional risk: dropped imports or helpers.
+  \item The judge's one correct catch on natural drift is uninformative: it also
+  flagged 8 of 14 equivalent \code{scope\_limit} rows as changed.
+\end{itemize}
+
+\subsection*{Safe without a per-pair model call}
+A deterministic rule with a pattern guard, plus review of the whole population of
+outputs. 307 of 358 fresh MBPP+ originals match the prefix pattern, and one
+reviewer can read 307 short diffs in under an hour. Anything outside the pattern
+passes through unchanged or goes to a human queue. Structural checks
+(\code{check\_signature\_preserved}) plus the pattern guard can replace routine
+judge calls for these two operators. ``Safe enough'' for \code{scope\_limit} is
+still undecided.
+
+\subsection*{Minimum validation}
+\begin{enumerate}
+  \item Run \code{scope\_limit} and prefix-strip \code{compress\_doc} as Qwen arms
+  on the 358 fresh MBPP+ tasks and execute them in EvalPlus.
+  \item Report paired 90\% CIs at $\pm5$ and $\pm10$\,pp, plus token CIs.
+  \item Review all 307 diffs with one person; re-review 30 with a second.
+\end{enumerate}
+
+\subsection*{Remove, keep, risks}
+\begin{itemize}
+  \item \textbf{Remove or archive:} the LLM branches of \code{operators.py}
+  (\code{\_llm}, \code{INSTRUCTION\_TEMPLATES}, \code{SYSTEM\_TEMPLATE}) and the
+  LLM-sweep machinery (\code{stage2\_rewrites.py}, \code{screen\_stage2.py},
+  \code{build\_stage2\_report.py}; listed but not read, so confirm first).
+  \item \textbf{Keep:} the 160-outcome Stage~2 records, the Stage~3 comparisons,
+  the 73-pair gold set and its review artifacts.
+  \item \textbf{Risks:} gains are small (about 5 tokens per prompt);
+  \code{scope\_limit} could break correctness on tasks needing imports; rule
+  coverage is tied to MBPP phrasing.
+\end{itemize}
+
+\section{Pivot 2: live judge becomes an offline audit tool}
+
+\subsection*{Cost against benefit}
+\begin{itemize}
+  \item A judged pair costs about 1,529 tokens and 27\,s; a rewrite call about 368
+  tokens (26,510 in + 2,688 out over 79 calls).
+  \item At the pilot's measured deltas, token break-even is about 133 reuses of
+  one rewritten prompt for \code{compress\_doc} and about 44 for
+  \code{scope\_limit} (1,529 divided by 11.5 and 34.4 tokens per pair). Those
+  deltas are single-sample, $n=20$, so they are noise-limited.
+  \item A one-off prompt never pays back; latency is worse still.
+  \item What the judge does show is conservative triage: it never accepted a
+  changed row in the holdout. That is weaker than safety.
+\end{itemize}
+
+\subsection*{Simplified routine pipeline}
+Deterministic operator $\to$ structural check $\to$ pattern guard $\to$
+generation. Pairs outside the guard go to human review. No model call in the
+rewrite or screening step.
+
+\subsection*{Offline audit role and what to keep}
+Run \code{calibrate\_judge.py} and \code{evaluate\_frozen\_holdout.py} on new
+operators or LLM rewriters before promoting them, to surface candidates to
+inspect, not to certify them. Keep both scripts with their tests, the labeled CSV
+and report, the failed \code{equivalence-v2} predictions and the review
+artifacts. Candidates to archive: \code{judge.py}, \code{eval\_judge.py},
+\code{make\_label\_set.py}, \code{stage3\_judge\_smoke.py} (note that
+\code{calibrate\_judge.py} imports \code{judge}; check other importers first).
+
+\subsection*{Smallest follow-up and decision rule}
+Apply the deterministic pattern policy to the same 60 rows. It would accept 11
+\code{compress\_doc} and all 15 \code{scope\_limit} rows: 26 acceptances with 1
+false acceptance, versus the judge's 20 and 0. Whether that is a defect of the
+policy or of the label depends on the \code{scope\_limit} rubric.
+\emph{Confirm} if the policy matches or beats the judge once the rubric is fixed.
+\emph{Reject} if a natural-drift holdout shows the judge catching dropped or
+altered requirements no pattern guard can.
+
+\section{Pivot 3: narrower research paper}
+
+\subsection*{Research questions}
+\begin{itemize}
+  \item RQ1: Does one frozen deterministic normalization preserve function-level
+  correctness within a predeclared margin on two benchmarks and two models?
+  \item RQ2: What happens to generation tokens, per dataset and per model?
+  \item RQ3: How reliable is human semantic review of prompt rewrites, and where
+  do labelers disagree?
+  \item RQ4: Can an LLM judge triage rewrites conservatively, and where does it
+  fail?
+\end{itemize}
+
+\subsection*{Defensible claims}
+\begin{itemize}
+  \item One deterministic rule met the $\pm10$\,pp criterion on three
+  model/dataset runs, and also $\pm5$\,pp.
+  \item Token effects are dataset- and model-dependent.
+  \item LLM-generated additive rewrites often change the task
+  (\code{complexity\_hint}: 5 of 13 changed, 7 uncertain).
+  \item The original judge was unsafe; v4 passed a limited gate with a stated bound.
+\end{itemize}
+
+\subsection*{Possible title}
+\emph{When Is a Shorter Prompt the Same Prompt? Correctness Preservation and
+Semantic Review in Code-Generation Prompt Rewriting.}
+
+\subsection*{Outline}
+\begin{enumerate}
+  \item Introduction, RQs and contributions.
+  \item Related work.
+  \item Methods: datasets, models, rule definition, predeclared analysis.
+  \item Semantic-review protocol: rubric, double review, adjudication, label-noise audit.
+  \item Results: correctness, tokens, operator risk profile, review agreement.
+  \item Judge as diagnostic: failure and the holdout with its bound.
+  \item Discussion.
+  \item Limitations.
+\end{enumerate}
+The abstract must state one model family, local quantized models, temperature 0,
+and no universal savings.
+
+\subsection*{Limitations to state}
+The judge was tuned on development data whose rubric and labels share an origin;
+two reviewers with a non-blind post-error relabeling; one natural changed row in
+the holdout; the normalization changes format as well as wording; no runtime
+measurement.
+
+\section{Decision matrix}
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y Y Y Y Y Y@{}}
+\toprule
+ & Scientific defensibility & Implementation effort & Operating cost & Novelty & Evaluation burden & Overclaim risk \\
+\midrule
+Current (LLM ops + judge) & Low--medium & High (done) & High & Medium & High & High \\
+Pivot 1 & High & Low & Low & Low--medium & Low--medium & Low \\
+Pivot 2 & High & Lowest & Lowest & Low & Low & Low--medium \\
+Pivot 3 & Highest & Low & Low & Medium & Low & Lowest \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Recommended next experiments}
+
+Ranked by information per unit of time and compute.
+
+\subsection*{Essential}
+\begin{enumerate}
+  \item \textbf{Free analysis (minutes).} Re-run the paired analysis at
+  $\pm5$\,pp, add bootstrap token CIs and tabulate discordant pairs; no models.
+  \item \textbf{Null-perturbation control (about 40\,min of Qwen MBPP+ generation
+  plus evaluation).} Apply format-only changes (delimiters and \code{Example:},
+  no verb swap) to separate format from wording effects and to get a baseline
+  flip rate (observed: 5--7.5\% of tasks).
+  \item \textbf{Deterministic operator arms (about 85\,min plus evaluation).} Run
+  \code{scope\_limit} and prefix-strip \code{compress\_doc} on all 358 MBPP+
+  tasks. \emph{Confirm} if both 90\% CIs sit inside $\pm5$\,pp and
+  \code{scope\_limit} shows a token decrease. \emph{Reject} if it fails on
+  missing imports or the token effect disappears.
+\end{enumerate}
+
+\subsection*{Optional}
+\begin{enumerate}
+  \setcounter{enumi}{3}
+  \item Replicate experiment 3 on Llama or HumanEval+.
+  \item A natural-drift holdout, only if a judge claim is kept. A 95\% upper bound
+  of 5\% needs 59 changed rows with zero failures, or about 93 with one failure.
+  Enrich from high-change operators (\code{io\_spec} $\approx$31\%,
+  \code{complexity\_hint} $\approx$38\%+), roughly 200--250 candidates; the
+  holdout's natural change rate was 3\%.
+  \item Judge v5: not recommended.
+  \item COFFE: drop.
+\end{enumerate}
+
+\section{Possible project end states}
+
+\begin{itemize}
+  \item \textbf{Strong positive:} deterministic \code{scope\_limit} shows a
+  significant token reduction with equivalent correctness across two models. The
+  paper becomes a correctness-and-cost result with a reviewed rule set.
+  \item \textbf{Conservative or negative (most likely):} preservation holds,
+  token effects are heterogeneous, and the judge is a documented failed-then-limited
+  triage tool. The contribution is the review protocol and a calibrated negative
+  result.
+  \item \textbf{Stop judge development:} freeze v4, archive the failed judge
+  path, publish the holdout as an audit appendix, and spend the time on the paper.
+\end{itemize}
+
+\section{Caveats and claims to avoid}
+
+\begin{itemize}
+  \item ``The judge is safe'' or ``0\% false acceptance''. The bound is 9.5\%
+  overall and 95\% on natural drift.
+  \item ``The judge catches natural semantic drift''. Only controls were detected.
+  \item ``\code{scope\_limit} or \code{compress\_doc} is semantically
+  equivalent''. \code{scope\_limit} labels are inconsistent, and 0 of 15
+  \code{compress\_doc} holdout rows were natural changes.
+  \item Token savings in general; pilot figures are single-sample.
+  \item Pipeline savings; rewrite, judge and review costs are excluded everywhere.
+  \item ``Held-out'' for the post-error relabel or for v4 development.
+  \item ``Semantic normalization'' for \code{normalize\_instruction\_v1} on
+  HumanEval, where it is a format change.
+  \item Anything about runtime or efficiency.
+\end{itemize}
+
+\section{Two-week action plan}
+
+\begin{description}
+  \item[Days 1--2 (no models).] Reconcile the docs with the 48/14/11 label file.
+  Decide whether to \code{git add -f} the holdout artifacts or record hashes.
+  Write a one-paragraph \code{scope\_limit} rubric. Run experiment 1.
+  \textbf{Gate A:} if the rubric cannot settle \code{scope\_limit}, treat it as an
+  instruction-format ablation, not a semantics-preserving operator.
+  \item[Days 3--5.] Run experiments 2 and 3 on Qwen MBPP+. \textbf{Gate B:} apply
+  the confirm/reject criteria and fix the operator set for the paper.
+  \item[Days 6--8.] Review all 307 prefix diffs. Optionally replicate on Llama or
+  HumanEval+. \textbf{Gate C:} if the budget is tight, skip the replication and
+  report the single-model result.
+  \item[Days 9--12.] Draft the paper per Section~5; regenerate every table from
+  saved files.
+  \item[Days 13--14.] Freeze, write the artifact manifest, clean up archived
+  scripts, and re-run the test suite (not run during this review).
+\end{description}
+
+\end{document}

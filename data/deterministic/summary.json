@@ -1,0 +1,10 @@
+{
+  "version": "deterministic-ops-v1",
+  "tasks": 358,
+  "counts": {
+    "compress_prefix_v1:changed": 307,
+    "compress_prefix_v1:passthrough": 51,
+    "format_only_v1:changed": 358,
+    "scope_limit_v1:changed": 358
+  }
+}

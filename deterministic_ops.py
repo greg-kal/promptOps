@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Model-free prompt operators with a pattern guard, plus population review.
+
+Routine operation makes no model call. Each operator either applies a fixed rule
+to a prompt that matches its guard or passes the prompt through unchanged; a
+pass-through is never an error. Every changed prompt is written to a review file
+so the full population of outputs can be read by a person, instead of judging
+each pair with a model.
+
+Commands:
+  build     create variants (changed prompts only) and a review CSV
+  assemble  merge generated canonical rows with the original's rows for
+            pass-through tasks, giving a complete paired file for `promptops analyze`
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+from collections import Counter
+import json
+from pathlib import Path
+import re
+
+import operators
+import promptops
+
+VERSION = "deterministic-ops-v1"
+DATASET = "mbpp_plus"
+# Only "Write a (python) function to ..." is stripped. "that"/"which" clauses
+# need grammatical rewriting, so they are deliberately left alone.
+PREFIX = re.compile(r"^Write a (?:python )?function to (?P<rest>\S.*)$", re.S | re.I)
+
+
+def compress_prefix(text: str) -> str | None:
+    """Drop the boilerplate framing words and capitalize; None if the guard fails."""
+    match = PREFIX.match(text)
+    if not match:
+        return None
+    rest = match.group("rest")
+    return rest[0].upper() + rest[1:]
+
+
+def apply_compress_prefix(prompt: str) -> str:
+    prose = operators._split(prompt, DATASET)
+    rewritten = compress_prefix(prose.text)
+    if rewritten is None or rewritten == prose.text:
+        return prompt
+    candidate = prose.render(rewritten)
+    return candidate if operators.check_signature_preserved(prompt, candidate, DATASET) else prompt
+
+
+def apply_scope_limit(prompt: str) -> str:
+    return operators.OPERATORS["scope_limit"].apply(prompt, DATASET)
+
+
+def apply_format_only(prompt: str) -> str:
+    """Null-perturbation control: normalize_instruction_v1 without the verb swap."""
+    lines = [line.strip() for line in prompt.strip().splitlines() if line.strip() != '"""']
+    return "\n".join(f"Example: {line}" if line.startswith("assert ") else line for line in lines)
+
+
+OPERATORS = {
+    "compress_prefix_v1": apply_compress_prefix,
+    "scope_limit_v1": apply_scope_limit,
+    "format_only_v1": apply_format_only,
+}
+
+
+def build(source_rows: list[dict]) -> tuple[list[dict], list[dict], dict]:
+    originals = {row["task_id"]: row["prompt"] for row in source_rows if row["variant_id"] == "original"}
+    if len(originals) != sum(row["variant_id"] == "original" for row in source_rows):
+        raise ValueError("duplicate original prompts")
+    variants, review, counts = [], [], Counter()
+    for task_id in sorted(originals):
+        original = originals[task_id]
+        for variant_id, apply in OPERATORS.items():
+            rewritten = apply(original)
+            counts[(variant_id, "changed" if rewritten != original else "passthrough")] += 1
+            if rewritten == original:
+                continue
+            variants.append({"task_id": task_id, "variant_id": variant_id, "operator": variant_id, "prompt": rewritten})
+            review.append({"task_id": task_id, "variant_id": variant_id, "original": original,
+                           "rewritten": rewritten, "reviewer_verdict": "", "reviewer": "", "note": ""})
+    summary = {"version": VERSION, "tasks": len(originals),
+               "counts": {f"{variant}:{status}": n for (variant, status), n in sorted(counts.items())}}
+    return variants, review, summary
+
+
+def assemble(original_rows: list[dict], generated_rows: list[dict], variant_id: str) -> list[dict]:
+    """One row per task: the generated row if the prompt changed, else the original's row."""
+    generated = {row["task_id"]: row for row in generated_rows if row.get("variant_id") == variant_id}
+    if len(generated) != sum(row.get("variant_id") == variant_id for row in generated_rows):
+        raise ValueError("duplicate generated rows")
+    originals = {row["task_id"]: row for row in original_rows}
+    if not set(generated) <= set(originals):
+        raise ValueError("generated rows contain tasks missing from the original")
+    return [generated.get(task_id) or {**originals[task_id], "variant_id": variant_id, "operator": variant_id,
+                                       "reused_original": True}
+            for task_id in sorted(originals)]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    b = commands.add_parser("build")
+    b.add_argument("--source", type=Path, required=True, help="variants JSONL containing original prompts")
+    b.add_argument("--variants", type=Path, required=True)
+    b.add_argument("--review", type=Path, required=True)
+    b.add_argument("--summary", type=Path, required=True)
+    a = commands.add_parser("assemble")
+    a.add_argument("--original", type=Path, required=True, help="original canonical JSONL")
+    a.add_argument("--generated", type=Path, required=True, help="canonical JSONL of generated variant rows")
+    a.add_argument("--variant-id", required=True)
+    a.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        if args.command == "build":
+            for path in (args.variants, args.review, args.summary):
+                if path.exists():
+                    raise FileExistsError(f"refusing to overwrite {path}")
+            variants, review, summary = build(promptops.read_jsonl(args.source))
+            promptops.write_jsonl(args.variants, variants)
+            args.review.parent.mkdir(parents=True, exist_ok=True)
+            with args.review.open("x", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(review[0]))
+                writer.writeheader()
+                writer.writerows(review)
+            promptops.write_json(args.summary, summary)
+            print(json.dumps(summary, indent=2))
+        else:
+            rows = assemble(promptops.read_jsonl(args.original), promptops.read_jsonl(args.generated), args.variant_id)
+            promptops.write_jsonl(args.output, rows)
+            print(f"Wrote {len(rows)} rows to {args.output}")
+    except (OSError, ValueError, KeyError) as exc:
+        parser.exit(1, f"error: {exc}\n")
+
+
+if __name__ == "__main__":
+    main()
