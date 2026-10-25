@@ -37,8 +37,31 @@ three variants. Discordant pairs (up/down): 11/13, 18/17, 13/13.
 - The 307 `compress_prefix_v1` rewrites were machine-audited as exact prefix
   strips; `data/deterministic/population-review.csv` is ready for a person to read
   and its reviewer columns are still blank.
-- Not replicated on Llama or HumanEval+. Not a runtime or efficiency result.
+- Llama replication below; not yet run on HumanEval+. Not a runtime or efficiency result.
 - An earlier launch of the generation stopped after 7 rows and its partial file was
   discarded; the evidence here is the complete second run. One `scope_limit_v1`
   evaluation batch hung for hours and was recovered by killing its container so the
   harness could split the batch; all 358 rows have results with no execution errors.
+
+## Llama 3.1 8B replication (confirmatory, per the pre-declared plan)
+
+Same prompts and tasks, `llama3.1:8b` (digest `46e0c10c…666e`), order seed 161803,
+original baseline 220/358. Plan: `docs/research/deterministic-operators-analysis-plan.md`
+(committed before any Llama result). Files: `data/deterministic/llama-mbpp-*`.
+
+| Variant | Pass@1 | Diff, paired 90% CI | Up/down | Within ±5 pp | Total tokens (input / output) |
+| --- | ---: | ---: | ---: | :---: | ---: |
+| `compress_prefix_v1` | 220 | 0.00 pp [−1.90, +1.90] | 8/8 | yes | −2.76% (−4.82% / +1.41%) |
+| `scope_limit_v1` | 215 | −1.40 pp [−3.40, +0.50] | 6/11 | yes | **+4.39%** (+10.52% / −8.05%) |
+| `format_only_v1` (control) | 212 | −2.23 pp [−4.59, −0.01] | 8/16 | yes | +6.90% (−0.78% / +22.46%) |
+
+- **Correctness replicates** for both operators within ±10 and ±5 pp.
+- **`scope_limit_v1` token savings do not replicate.** Llama already writes terse
+  code (about 125 characters, almost no echoed tests), so there is little to remove,
+  and the 8 added input tokens outweigh the 8% output reduction. The Qwen saving is
+  model-specific.
+- **`compress_prefix_v1` saving replicates** in direction and size (−2.8%), driven
+  by input tokens.
+- **The format-only control costs Llama about 2 pp** (interval just excludes zero)
+  and adds output tokens, consistent with the earlier `normalize_instruction_v1`
+  Llama result (−1.68 pp). Format changes are not free on this model.

@@ -1,0 +1,113 @@
+{
+  "llama-mbpp-scope_limit_v1-canonical.jsonl": {
+    "tasks": 358,
+    "comment_lines": {
+      "original_mean": 0.04748603351955307,
+      "variant_mean": 0,
+      "original_tasks_nonzero": 3,
+      "variant_tasks_nonzero": 0
+    },
+    "docstrings": {
+      "original_mean": 0.002793296089385475,
+      "variant_mean": 0,
+      "original_tasks_nonzero": 1,
+      "variant_tasks_nonzero": 0
+    },
+    "toplevel_extra": {
+      "original_mean": 0.008379888268156424,
+      "variant_mean": 0,
+      "original_tasks_nonzero": 2,
+      "variant_tasks_nonzero": 0
+    },
+    "lines": {
+      "original_mean": 4.215083798882682,
+      "variant_mean": 3.7346368715083798,
+      "original_tasks_nonzero": 358,
+      "variant_tasks_nonzero": 358
+    },
+    "chars": {
+      "original_mean": 125.34078212290503,
+      "variant_mean": 111.92178770949721,
+      "original_tasks_nonzero": 358,
+      "variant_tasks_nonzero": 358
+    },
+    "output_tokens_per_code_char": {
+      "original": 0.31157146027199883,
+      "variant": 0.3153336328330225
+    }
+  },
+  "llama-mbpp-compress_prefix_v1-canonical.jsonl": {
+    "tasks": 307,
+    "comment_lines": {
+      "original_mean": 0.029315960912052116,
+      "variant_mean": 0.019543973941368076,
+      "original_tasks_nonzero": 1,
+      "variant_tasks_nonzero": 2
+    },
+    "docstrings": {
+      "original_mean": 0.003257328990228013,
+      "variant_mean": 0.009771986970684038,
+      "original_tasks_nonzero": 1,
+      "variant_tasks_nonzero": 1
+    },
+    "toplevel_extra": {
+      "original_mean": 0.009771986970684038,
+      "variant_mean": 0.026058631921824105,
+      "original_tasks_nonzero": 2,
+      "variant_tasks_nonzero": 7
+    },
+    "lines": {
+      "original_mean": 4.241042345276873,
+      "variant_mean": 4.241042345276873,
+      "original_tasks_nonzero": 307,
+      "variant_tasks_nonzero": 307
+    },
+    "chars": {
+      "original_mean": 124.55700325732899,
+      "variant_mean": 125.44951140065146,
+      "original_tasks_nonzero": 307,
+      "variant_tasks_nonzero": 307
+    },
+    "output_tokens_per_code_char": {
+      "original": 0.31080593548605034,
+      "variant": 0.31212219527240387
+    }
+  },
+  "llama-mbpp-format_only_v1-canonical.jsonl": {
+    "tasks": 358,
+    "comment_lines": {
+      "original_mean": 0.04748603351955307,
+      "variant_mean": 0.13128491620111732,
+      "original_tasks_nonzero": 3,
+      "variant_tasks_nonzero": 11
+    },
+    "docstrings": {
+      "original_mean": 0.002793296089385475,
+      "variant_mean": 0.03910614525139665,
+      "original_tasks_nonzero": 1,
+      "variant_tasks_nonzero": 14
+    },
+    "toplevel_extra": {
+      "original_mean": 0.008379888268156424,
+      "variant_mean": 0.055865921787709494,
+      "original_tasks_nonzero": 2,
+      "variant_tasks_nonzero": 7
+    },
+    "lines": {
+      "original_mean": 4.215083798882682,
+      "variant_mean": 4.91340782122905,
+      "original_tasks_nonzero": 358,
+      "variant_tasks_nonzero": 358
+    },
+    "chars": {
+      "original_mean": 125.34078212290503,
+      "variant_mean": 144.77653631284917,
+      "original_tasks_nonzero": 358,
+      "variant_tasks_nonzero": 358
+    },
+    "output_tokens_per_code_char": {
+      "original": 0.31157146027199883,
+      "variant": 0.3290047375610096
+    }
+  }
+}

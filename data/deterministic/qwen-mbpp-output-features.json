@@ -1,0 +1,113 @@
+{
+  "qwen-mbpp-scope_limit_v1-canonical.jsonl": {
+    "tasks": 358,
+    "comment_lines": {
+      "original_mean": 3.189944134078212,
+      "variant_mean": 1.770949720670391,
+      "original_tasks_nonzero": 358,
+      "variant_tasks_nonzero": 286
+    },
+    "docstrings": {
+      "original_mean": 0,
+      "variant_mean": 0,
+      "original_tasks_nonzero": 0,
+      "variant_tasks_nonzero": 0
+    },
+    "toplevel_extra": {
+      "original_mean": 1.0279329608938548,
+      "variant_mean": 0.7513966480446927,
+      "original_tasks_nonzero": 358,
+      "variant_tasks_nonzero": 249
+    },
+    "lines": {
+      "original_mean": 11.720670391061452,
+      "variant_mean": 9.231843575418994,
+      "original_tasks_nonzero": 358,
+      "variant_tasks_nonzero": 358
+    },
+    "chars": {
+      "original_mean": 396.6899441340782,
+      "variant_mean": 289.72067039106145,
+      "original_tasks_nonzero": 358,
+      "variant_tasks_nonzero": 358
+    },
+    "output_tokens_per_code_char": {
+      "original": 0.31655704354061875,
+      "variant": 0.33488952316245085
+    }
+  },
+  "qwen-mbpp-compress_prefix_v1-canonical.jsonl": {
+    "tasks": 307,
+    "comment_lines": {
+      "original_mean": 3.182410423452769,
+      "variant_mean": 3.1596091205211727,
+      "original_tasks_nonzero": 307,
+      "variant_tasks_nonzero": 307
+    },
+    "docstrings": {
+      "original_mean": 0,
+      "variant_mean": 0,
+      "original_tasks_nonzero": 0,
+      "variant_tasks_nonzero": 0
+    },
+    "toplevel_extra": {
+      "original_mean": 1,
+      "variant_mean": 1.009771986970684,
+      "original_tasks_nonzero": 307,
+      "variant_tasks_nonzero": 306
+    },
+    "lines": {
+      "original_mean": 11.635179153094462,
+      "variant_mean": 11.618892508143322,
+      "original_tasks_nonzero": 307,
+      "variant_tasks_nonzero": 307
+    },
+    "chars": {
+      "original_mean": 392.88925081433223,
+      "variant_mean": 389.6742671009772,
+      "original_tasks_nonzero": 307,
+      "variant_tasks_nonzero": 307
+    },
+    "output_tokens_per_code_char": {
+      "original": 0.31558340118127054,
+      "variant": 0.3151103580789326
+    }
+  },
+  "qwen-mbpp-format_only_v1-canonical.jsonl": {
+    "tasks": 358,
+    "comment_lines": {
+      "original_mean": 3.189944134078212,
+      "variant_mean": 3.189944134078212,
+      "original_tasks_nonzero": 358,
+      "variant_tasks_nonzero": 358
+    },
+    "docstrings": {
+      "original_mean": 0,
+      "variant_mean": 0.00558659217877095,
+      "original_tasks_nonzero": 0,
+      "variant_tasks_nonzero": 1
+    },
+    "toplevel_extra": {
+      "original_mean": 1.0279329608938548,
+      "variant_mean": 1.111731843575419,
+      "original_tasks_nonzero": 358,
+      "variant_tasks_nonzero": 358
+    },
+    "lines": {
+      "original_mean": 11.720670391061452,
+      "variant_mean": 11.849162011173185,
+      "original_tasks_nonzero": 358,
+      "variant_tasks_nonzero": 358
+    },
+    "chars": {
+      "original_mean": 396.6899441340782,
+      "variant_mean": 396.85474860335194,
+      "original_tasks_nonzero": 358,
+      "variant_tasks_nonzero": 358
+    },
+    "output_tokens_per_code_char": {
+      "original": 0.31655704354061875,
+      "variant": 0.37297494368742573
+    }
+  }
+}
