@@ -1,5 +1,8 @@
 # Week 1 rework — stage checkpoints
 
+> **Scope notice — October 25, 2026:** Historical completed Week 1 checklist. Its stage-stop instructions and old weekly restrictions do not govern current work; do not restart these stages. Read [current scope](current-scope.md) for current planning.
+
+
 Execute one stage at a time. Stop after each stage for Max's review. Do not start
 later weekly work. Implemented, mocked/automatically tested, live measured, and
 validated are distinct statuses. Preserve historical evidence and unrelated

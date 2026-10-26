@@ -1,3 +1,5 @@
+> **Scope notice — October 25, 2026:** Historical Week 1 PR description. Its draft status, pending validation and GUI features describe that handoff, not current project status. Read [current scope](current-scope.md) for current planning.
+
 Completes the Week 1 rewrite handoff with live Qwen outputs, full original-versus-rewrite code generations, and a local review GUI. The earlier sample only estimated prompt length; this change saves actual model requests/responses and provider-reported input/output usage while preserving historical results.
 
 ## What is included

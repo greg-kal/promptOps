@@ -1,5 +1,8 @@
 # Stage 5 — verified PR and meeting handoff
 
+> **Scope notice — October 25, 2026:** Historical stage report. Status and completion statements describe that stage, not the current project. Preserve its measured evidence and do not reopen completed work. Read [current scope](../project/current-scope.md) for current planning.
+
+
 Completed October 15, 2026. This completes the staged Week 1 rework handoff;
 research validation remains explicitly pending.
 

@@ -1,5 +1,8 @@
 # Week 3 confirmatory analysis and semantic audit
 
+> **Scope notice — October 25, 2026:** Historical Week 3 report. Path A is now decided and its deterministic follow-ups have been run. Its COFFE next gate is removed; label versions and later v4 results must be kept distinct. Read [current scope](../project/current-scope.md) for current planning.
+
+
 Completed October 19, 2026. This report separates the predeclared
 `normalize_instruction_v1` confirmation from the exploratory eight-operator
 pilot. Program-runtime measurement and second-model transfer remain pending.

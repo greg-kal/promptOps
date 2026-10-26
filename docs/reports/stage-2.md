@@ -1,5 +1,8 @@
 # Stage 2 — live rewrite dataset and inspection
 
+> **Scope notice — October 25, 2026:** Historical stage report. Status and completion statements describe that stage, not the current project. Preserve its measured evidence and do not reopen completed work. Read [current scope](../project/current-scope.md) for current planning.
+
+
 Completed 2026-10-15. Stopped before Stage 3. This stage collected actual rewrite
 outputs, not generated-code correctness or generation-token savings.
 

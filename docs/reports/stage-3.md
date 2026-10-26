@@ -1,5 +1,8 @@
 # Stage 3 — real Qwen generation comparisons
 
+> **Scope notice — October 25, 2026:** Historical stage report. Status and completion statements describe that stage, not the current project. Preserve its measured evidence and do not reopen completed work. Read [current scope](../project/current-scope.md) for current planning.
+
+
 Completed 2026-10-15. Stopped before Stage 4. No GUI, PR update, merge or push
 was performed in this stage. Generated code was saved but never executed.
 

@@ -1,5 +1,8 @@
 # Week 1 review with Greg
 
+> **Scope notice — October 25, 2026:** Historical October 15 handoff, not the current meeting agenda or task list. Subsequent human review, judge evaluation and deterministic experiments have completed; its pending statements describe that earlier checkpoint. Read [current scope](current-scope.md) for current planning.
+
+
 Prepared for Max on October 15, 2026. This brief has not been sent to Greg.
 
 ## A short explanation you can use

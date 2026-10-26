@@ -1,5 +1,8 @@
 # Audit and hardening — 2026-10-20
 
+> **Scope notice — October 25, 2026:** Historical implementation/audit record. Keep its measurements and code history; do not treat its remaining notes as a new project mandate. Read [current scope](current-scope.md) for current planning.
+
+
 ## Merge
 
 The initial local comparison was stale. After fetching GitHub, `max_work` had

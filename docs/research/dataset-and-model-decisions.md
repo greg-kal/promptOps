@@ -1,35 +1,22 @@
-# Dataset and model choices
+# Dataset and model decisions — current scope
 
-Checked October 8, 2026.
+Updated October 25, 2026. Read [current scope](../project/current-scope.md) before planning. The earlier October 8 choices are preserved in the workspace OUTDATED/context_history/ directory; their COFFE commitments and model-shopping suggestions are no longer active.
 
-## Datasets
+## Existing evidence
+- MBPP+ supplies the historical pilot and 358-task follow-up after inspected pilot tasks are excluded. It is not an official “training split.”
+- HumanEval+ supplies the historical 163-task Qwen normalization comparison. It was held out from that operator-selection process; those observed results do not remain untouched data for future tuning.
+- Deterministic prefix/scope/format and suffix/verb controls have been evaluated on MBPP+ with Qwen and Llama. This is not a complete operator × dataset × model factorial.
 
-- **MBPP+ for the Phase 1 pilot.** EvalPlus adds substantially more tests to MBPP. The harness downloads the pinned official release and parses its JSONL with Python's standard library, avoiding a large local dependency. The pilot samples this benchmark deterministically; it is not called a training split because MBPP+ does not publish one.
-- **HumanEval+ for held-out evaluation.** It uses the same lightweight dataset adapter, but stays out of operator selection until Week 5.
-- **Original MBPP only if a true training split is required.** Google's published split assigns task IDs 601-974 to training, 511-600 to validation, and 11-510 to testing. Those training tasks do not automatically gain MBPP+ tests.
-- **COFFE for Week 4 efficiency measurements.** It adds stressful tests and instruction-count evaluation, but requires Linux, Docker, Python 3.10+, and Linux performance-counter permissions. The load-only adapter pins revision `7979acb4f2b11cba6c81f3149f64f14a7931955f`; faithful instruction measurement is intentionally deferred because the current macOS host cannot provide Linux perf events.
-- **EvalPerf as a fallback efficiency benchmark.** It ships with EvalPlus and is simpler to integrate, but changing from COFFE would change the approved proposal and should be an explicit project decision.
+## Recorded models
+- qwen2.5-coder:14b through Ollama, recorded digest 9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849.
+- llama3.1:8b through Ollama, recorded digest 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e.
 
-COFFE execution decision: run Week 4 measurements on one consistent Linux host with Docker and Linux perf-event access. Do not compare instruction counts collected on different machine types. EvalPerf remains a fallback only if that Linux environment cannot be provisioned and the project explicitly approves the benchmark change.
+These describe saved runs, not a check of the currently installed models. Authorized new calls must pin the actual model digest, versioned prompts, temperature 0 and the experiment's remaining settings. Use the exact saved configuration for reproduction; do not overwrite a frozen config to implement the pivot.
 
-## Models
+## Current decisions
+The study reports paired correctness and provider-reported input/output/total generation tokens separately per model and benchmark. Generation latency is descriptive. The routine deterministic transformation path has no rewrite-model or judge call. Historical model-based rewriting and judge experiments are retained for the verification study and overhead discussion.
 
-- **Primary: `qwen2.5-coder:14b` through Ollama.** Its 9 GB quantized package fits comfortably on the project's 24 GB M4 Pro host, it is instruction-tuned for code, has a 32K context window, and uses the Apache 2.0 license.
-- **Fast smoke model: `qwen2.5-coder:7b`.** Its 4.7 GB package is useful for harness debugging. Do not mix its results with the 14B primary-model results.
-- **Higher-quality follow-up: `qwen3-coder:30b`.** It has 30B total parameters with 3.3B active and a 19 GB Ollama package. It may fit in 24 GB unified memory, but leaves little headroom and should be tested only after the 14B pipeline works.
-- **Hugging Face alternative: `Qwen/Qwen3-Coder-30B-A3B-Instruct`.** The upstream Apache-2.0 model card supports Transformers and vLLM, but direct Hugging Face inference adds a larger runtime and quantization burden on this Mac. Ollama is the smaller implementation.
-- **Not selected: StarCoder2-15B.** Its official card says it is not instruction-tuned, so natural-language MBPP+/HumanEval+ requests are a worse fit despite its transparent training data.
+COFFE, EvalPerf substitutions, generated-program-runtime measurements and compute provisioning for them are outside current scope. No additional model search is required. A deterministic HumanEval extension is a targeted option to discuss with Greg/staff, not a mandatory run or an implied adaptation of the MBPP-specific implementation.
 
-Ollama's local generate endpoint reports input-token count, output-token count, stop reason, and timing. The harness logs those values directly and fixes temperature and seed for repeatability. It also resolves the installed model through Ollama's tags endpoint and records the immutable digest and quantization metadata before a run begins.
-
-## Primary sources
-
-- [EvalPlus repository](https://github.com/evalplus/evalplus)
-- [Original MBPP split](https://github.com/google-research/google-research/blob/master/mbpp/README.md)
-- [COFFE repository](https://github.com/JohnnyPeng18/Coffe)
-- [Ollama Qwen2.5 Coder packages](https://ollama.com/library/qwen2.5-coder)
-- [Ollama Qwen3 Coder packages](https://ollama.com/library/qwen3-coder)
-- [Ollama generate API](https://docs.ollama.com/api/generate)
-- [Ollama installed-model API](https://docs.ollama.com/api/tags)
-- [Qwen3-Coder-30B-A3B-Instruct model card](https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct)
-- [StarCoder2-15B model card](https://huggingface.co/bigcode/starcoder2-15b)
+## Sources
+At fetched main 800bab64d7e0eb950e6ee5c1d09b71f6f82c7348, consult data/confirmatory/, data/deterministic/, docs/reports/deterministic-operators.md, the predeclared deterministic/control plans and the frozen v4 judge records. These paths are now present after max_work2 was synchronized to main on October 25. Identify the revision explicitly when citing evidence.

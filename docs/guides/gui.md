@@ -1,5 +1,8 @@
 # Prompt review
 
+> **Scope notice — October 25, 2026:** Historical GUI/review reference. Initial human pilot review and adjudication are already complete. Reading this guide does not authorize new custom rewrites or restore removed GUI features. Read [current scope](../project/current-scope.md) for current planning.
+
+
 Run the local annotation app from the repository root:
 
 ```sh

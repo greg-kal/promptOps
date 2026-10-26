@@ -1,5 +1,8 @@
 # Week 1 equivalence judge
 
+> **Scope notice — October 25, 2026:** Legacy judge implementation/reproduction reference. No per-pair judge is required by the current routine pipeline; further tuning is not current work. Distinguish each dated evaluation from the later frozen v4 holdout. Read [current scope](../project/current-scope.md) for current planning.
+
+
 The Week 1 implementation now includes operator definitions, a rewrite generator, and an equivalence judge. This is infrastructure: running tests proves those mechanisms work, not that prompt optimization improves code generation.
 
 ## How the three new scripts work

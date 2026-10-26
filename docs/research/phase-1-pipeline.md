@@ -1,5 +1,8 @@
 # Phase 1 pipeline: experiment harness
 
+> **Scope notice — October 25, 2026:** Historical Week 1 design. Its judge/COFFE/weekly roadmap is superseded by the October 25 pivot; data contracts and frozen settings remain historical references. Read [current scope](../project/current-scope.md) for current planning.
+
+
 Owner: Greg  
 Timeline: Week 1, October 5-11, 2026  
 Milestone: Sampling, execution, and token logging for MBPP+/HumanEval+; COFFE setup

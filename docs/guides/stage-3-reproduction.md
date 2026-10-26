@@ -1,5 +1,8 @@
 # Stage 3 reproduction and measurement design
 
+> **Scope notice — October 25, 2026:** Historical Stage 3 reproduction protocol. Reproduction is distinct from the current task list; do not launch models or repeat completed experiments merely because commands are documented here. Read [current scope](../project/current-scope.md) for current planning.
+
+
 Run from the repository root with local Ollama and the model pinned in
 `data/week1_alignment_config.json`. These commands do not execute generated code.
 Do not change historical label files or protected harness files.

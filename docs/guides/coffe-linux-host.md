@@ -1,5 +1,8 @@
 # COFFE Linux host
 
+> **Scope notice — October 25, 2026:** Historical setup reference only. COFFE, generated-program-runtime experiments and provisioning for them are removed from current scope; this guide is not an active to-do. Read [current scope](../project/current-scope.md) for current planning.
+
+
 COFFE instruction-count results are valid only when all measurements use one
 Linux host with Docker, Python 3.10 or newer, and usable Linux performance
 counters. Docker Desktop on the macOS workstation is not that host; its

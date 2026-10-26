@@ -1,5 +1,8 @@
 # Prompt operators
 
+> **Scope notice — October 25, 2026:** Historical broad operator implementation reference. The current routine path is deterministic; historical LLM operators remain evidence, not an instruction to resume a sweep. Read [current scope](../project/current-scope.md) for current planning.
+
+
 `operators.py` supplies `OPERATORS[name].apply(prompt, dataset)` without changing Greg's harness. Dataset names accepted: `mbpp`, `mbpp_plus`, `humaneval`, and `humaneval_plus`. Outputs can be placed in the existing variant JSONL `prompt` field with a versioned `variant_id`, such as `io_spec_v1`. There is no CLI or automatic harness integration in this module.
 
 Every operator preserves function names, exact signatures/def lines, imports, helper code and stubs, assertions, and doctest examples. The table uses **P** as shorthand for those protected elements; specified behavior must also remain unchanged.

@@ -1,5 +1,8 @@
 # Alignment and measurement status
 
+> **Scope notice — October 25, 2026:** Dated measurement ledger in this checkout. Later remote results and label revisions are separate evidence; do not reuse historical pending statements or label counts as current status. Read [current scope](../project/current-scope.md) for current planning.
+
+
 Defaults now use Greg's harness model name, qwen2.5-coder:14b, for rewriting,
 judging, prompt counting, and code generation. Historical Llama and cl100k_base
 outputs remain historical; changing defaults does not rerun them or validate
