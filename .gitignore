@@ -11,3 +11,4 @@ __pycache__/
 runs/*
 !runs/judge-v4-fresh-holdout-v1-report.json
 .DS_Store
+docs/presentation/project_checkpoint_presentation_GM.pdf
