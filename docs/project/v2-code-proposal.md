@@ -85,7 +85,7 @@ New files: `spec.py`, `methods.py`, `ledger.py`, `review_sheet.py`, `report.py`,
 ## 4. Order of work
 
 1. **No model calls.** Plan doc, `study_config.json`, `spec.py`, `ledger.py`, `report.py`, tests. Replay the saved MBPP+ sweeps (6 variants × 2 models) through `report.py` to get a first dev table and frontier. This validates the gate and Pareto code before any new spend.
-2. **Review pilot.** Write the one-paragraph rubric, then run the 307-row `compress_prefix_v1` census with two reviewers through the blinded sheet. This yields κ and minutes per item, which sizes the held-out review.
+2. **Review pilot.** Write the one-paragraph rubric, then have two reviewers label a stratified sample of 59 of the 307 `compress_prefix_v1` rewrites through the blinded sheet. This yields κ and minutes per item, which sizes the held-out review.
 3. **Dev methods.** Structure-constrained rewrite and search on MBPP+. Add `qwen2.5-coder:7b` on dev (pull it and pin its digest in `study_config.json`).
 4. **Freeze.** Commit config, split manifests, tuned search configs and hashes. Tag the commit.
 5. **Held-out, once.** 3 models × (original + methods) × 163 tasks. The saved Qwen run suggests about 7 s per generation, so roughly 2 h per model for four arms (Llama is about 1 s). Then review, report.
