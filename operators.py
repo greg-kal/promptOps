@@ -44,6 +44,13 @@ MUST_NOT_CHANGE = (
 )
 
 
+PROTECTED_LINE = re.compile(
+    r"(?m)^[ \t]*(?:>>>|assert\b|Example(?:s)?\s*:|def\b|async def\b|@"
+    r"|from\s+[\w.]+\s+import\b"
+    r"|import\s+[\w.]+(?:\s+as\s+\w+)?(?:\s*,\s*[\w.]+(?:\s+as\s+\w+)?)*[ \t]*$)"
+)
+
+
 def _dataset(dataset: str) -> str:
     aliases = {"mbpp": "mbpp", "mbpp_plus": "mbpp", "humaneval": "humaneval", "humaneval_plus": "humaneval"}
     try:
@@ -102,7 +109,8 @@ def _split(prompt: str, dataset: str) -> _Prose:
                 raise ValueError("unclosed MBPP description")
         # Also accept plain descriptions followed by assertions.
     content = prompt[start:end]
-    protected = re.search(r"(?m)^[ \t]*(?:>>>|assert\b|Example(?:s)?\s*:|def\b|async def\b|import\b|from\b|@)", content)
+    # Only real import statements end the prose; a sentence starting "from two integers, ..." must stay editable.
+    protected = re.search(PROTECTED_LINE, content)
     if protected:
         end = start + protected.start()
     editable = prompt[start:end]

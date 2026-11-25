@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "status": "draft; total_token_budget, search budget and the qwen2.5-coder:7b digest are set before the freeze; the review rubric is frozen",
+  "objective": {
+    "maximize": "pass_rate",
+    "material_change_ceiling": 0.05,
+    "material_denominator": "changed_prompts",
+    "uncertain_counts_as": "material",
+    "max_critical_changes": 0,
+    "one_sided_alpha": 0.05,
+    "total_token_budget": null
+  },
+  "splits": {
+    "dev": {
+      "dataset": "mbpp_plus",
+      "manifests": ["data/sample_manifest.json", "data/confirmatory_mbpp_manifest.json"],
+      "note": "all inspected or tuned on; no fresh MBPP+ tasks remain"
+    },
+    "heldout": {
+      "dataset": "humaneval_plus",
+      "manifest": "data/confirmatory_humaneval_manifest.json",
+      "note": "163 tasks; normalize_instruction_v1 was already run on them with Qwen only, untuned"
+    }
+  },
+  "models": [
+    {"name": "qwen2.5-coder:14b", "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849"},
+    {"name": "llama3.1:8b", "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"},
+    {"name": "qwen2.5-coder:7b", "digest": null}
+  ],
+  "generation": {"temperature": 0, "seed": 0, "max_output_tokens": 1024},
+  "methods": {
+    "mutable_fields": ["requirements", "response_format"],
+    "deterministic": ["scope_limit_v1"],
+    "unlocked_reference": ["normalize_instruction_v1"],
+    "dev_only": ["compress_prefix_v1"],
+    "structured": "LLM proposal restricted to mutable fields (step 3 of the build order)",
+    "search": "search over deterministic operator subsets on dev tasks (step 3 of the build order)"
+  },
+  "review": {
+    "rubric": "docs/research/review-rubric.md",
+    "rubric_sha256": "34e3d369ff510d02cf343feb3911ba90f2a079be1ab65b2a94dd9805cfb7f300",
+    "frozen": "2026-11-24",
+    "labels": ["critical", "material", "uncertain", "minor", "none"],
+    "reviewers": ["Greg", "Max"],
+    "adjudication": "joint, by the two reviewers"
+  },
+  "strata": ["has_imports", "has_examples", "has_constraints", "has_edge_cases", "length"],
+  "dev_replay": {
+    "prompts": "data/confirmatory_mbpp_variants.jsonl",
+    "candidates": ["normalize_instruction_v1", "compress_prefix_v1", "scope_limit_v1"],
+    "controls": ["format_only_v1", "neutral_suffix_v1", "paraphrase_suffix_v1", "verb_swap_v1"],
+    "models": {
+      "qwen2.5-coder:14b": {
+        "baseline": "data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl",
+        "variants": {
+          "normalize_instruction_v1": "data/confirmatory/confirmatory-mbpp-qwen-normalized-canonical.jsonl",
+          "compress_prefix_v1": "data/deterministic/qwen-mbpp-compress_prefix_v1-assembled.jsonl",
+          "scope_limit_v1": "data/deterministic/qwen-mbpp-scope_limit_v1-assembled.jsonl",
+          "format_only_v1": "data/deterministic/qwen-mbpp-format_only_v1-assembled.jsonl",
+          "neutral_suffix_v1": "data/deterministic/qwen-mbpp-neutral_suffix_v1-assembled.jsonl",
+          "paraphrase_suffix_v1": "data/deterministic/qwen-mbpp-paraphrase_suffix_v1-assembled.jsonl",
+          "verb_swap_v1": "data/deterministic/qwen-mbpp-verb_swap_v1-assembled.jsonl"
+        }
+      },
+      "llama3.1:8b": {
+        "baseline": "data/confirmatory/confirmatory-mbpp-llama3.1-original-canonical.jsonl",
+        "variants": {
+          "normalize_instruction_v1": "data/confirmatory/confirmatory-mbpp-llama3.1-normalized-canonical.jsonl",
+          "compress_prefix_v1": "data/deterministic/llama-mbpp-compress_prefix_v1-assembled.jsonl",
+          "scope_limit_v1": "data/deterministic/llama-mbpp-scope_limit_v1-assembled.jsonl",
+          "format_only_v1": "data/deterministic/llama-mbpp-format_only_v1-assembled.jsonl",
+          "neutral_suffix_v1": "data/deterministic/llama-mbpp-neutral_suffix_v1-assembled.jsonl",
+          "paraphrase_suffix_v1": "data/deterministic/llama-mbpp-paraphrase_suffix_v1-assembled.jsonl",
+          "verb_swap_v1": "data/deterministic/llama-mbpp-verb_swap_v1-assembled.jsonl"
+        }
+      }
+    }
+  }
+}

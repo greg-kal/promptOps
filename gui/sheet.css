@@ -1,0 +1,13 @@
+:root { color-scheme: light dark; }
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0; }
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.25rem; }
+h2 { font-size: 1rem; margin-bottom: .25rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid GrayText; border-radius: 6px; padding: .75rem; margin-top: 0; }
+mark.removed { background: #f6c1c1; color: #000; text-decoration: line-through; }
+mark.added { background: #bfe8bf; color: #000; text-decoration: underline; }
+fieldset label { margin-right: 1rem; }
+textarea { display: block; width: 100%; box-sizing: border-box; }
+button { font: inherit; padding: .5rem 1rem; margin: 0 .5rem .5rem 0; cursor: pointer; }
+button[aria-pressed="true"] { outline: 3px solid Highlight; font-weight: 700; }
+#error { border: 2px solid #b00020; padding: .5rem; }

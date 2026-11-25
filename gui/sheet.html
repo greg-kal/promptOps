@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blinded rewrite review</title>
+  <link rel="stylesheet" href="/sheet.css">
+  <script src="/sheet.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Blinded rewrite review</h1>
+    <p id="progress" role="status">Loading…</p>
+    <p id="error" role="alert" hidden></p>
+    <details open>
+      <summary>Rubric (frozen)</summary>
+      <p id="rubric"></p>
+    </details>
+    <h2>Original</h2>
+    <pre id="original"></pre>
+    <h2>Rewritten</h2>
+    <pre id="rewritten"></pre>
+    <pre id="prior" hidden></pre>
+    <fieldset id="fields"><legend>Affected fields (optional)</legend></fieldset>
+    <label for="note">Note (optional)</label>
+    <textarea id="note" rows="2" maxlength="4000"></textarea>
+    <p>Choosing a label saves it and moves on. Keys 1–5 work outside the note box.</p>
+    <div id="labels"></div>
+    <nav>
+      <button id="back" type="button">Previous</button>
+      <button id="next" type="button">Next</button>
+      <button id="unlabeled" type="button">First unlabeled</button>
+    </nav>
+  </main>
+</body>
+</html>
