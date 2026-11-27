@@ -63,6 +63,8 @@ What it found:
 
 **11-24** Committed and pushed the 59-item sample and updated docs on branch `review-sample-59`. Greg's label file stays on Greg's machine.
 
+**11-24** (local) Audited the repo for unnecessary code and files; nothing was removed. About 4,250 lines can go without reversing an earlier decision to keep them (unused review sheet, duplicate HTML viewers, old handoff notes, one unused script). About 1,600 more if the Week 1 scripts and the old review GUI are dropped. The Week 1 evidence checker now fails: 8 files differ from its saved hashes. All 124 tests pass.
+
 ## Next
 
 1. Max labels the 59-item sample on their own (Greg is done). Greg's label file is not pushed until then.
