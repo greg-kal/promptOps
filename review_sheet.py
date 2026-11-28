@@ -251,6 +251,14 @@ def main() -> None:
     args = parser.parse_args()
     try:
         config = json.loads(args.config.read_text(encoding="utf-8"))
+        if args.command != "serve":
+            outputs = {"export": ("sheet.jsonl", "key.json"),
+                       "agree": ("agreement.json", "disagreements.jsonl"),
+                       "merge": ("final.jsonl", "summary.json")}[args.command]
+            for name in outputs:
+                path = args.dir / name
+                if path.exists():
+                    raise FileExistsError(f"refusing to overwrite {path}")
         if args.command == "export":
             _, digest = load_rubric(config)
             originals = {r["task_id"]: r["prompt"] for r in promptops.read_jsonl(args.originals) if r["variant_id"] == "original"}

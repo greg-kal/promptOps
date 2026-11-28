@@ -711,6 +711,9 @@ def command_evaluate(args) -> None:
             worker_crash = "BrokenProcessPool" in error or returncode in (137, 139)
             if worker_crash and len(batch) > 1:
                 shutil.rmtree(batch_dir)
+                if not batched:
+                    args.work_dir.mkdir()
+                    batched = True
                 first, second = bisect_batch(batch)
                 pending.appendleft((second, batch_label + "b"))
                 pending.appendleft((first, batch_label + "a"))

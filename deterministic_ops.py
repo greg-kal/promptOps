@@ -125,7 +125,8 @@ def build(source_rows: list[dict], names: list[str] | None = None) -> tuple[list
     return variants, review, summary
 
 
-def assemble(original_rows: list[dict], generated_rows: list[dict], variant_id: str) -> list[dict]:
+def assemble(original_rows: list[dict], generated_rows: list[dict], variant_id: str,
+             changed_task_ids: set[str]) -> list[dict]:
     """One row per task: the generated row if the prompt changed, else the original's row."""
     generated = {row["task_id"]: row for row in generated_rows if row.get("variant_id") == variant_id}
     if len(generated) != sum(row.get("variant_id") == variant_id for row in generated_rows):
@@ -133,6 +134,8 @@ def assemble(original_rows: list[dict], generated_rows: list[dict], variant_id: 
     originals = {row["task_id"]: row for row in original_rows}
     if not set(generated) <= set(originals):
         raise ValueError("generated rows contain tasks missing from the original")
+    if set(generated) != changed_task_ids:
+        raise ValueError("generated rows do not match changed variant tasks")
     return [generated.get(task_id) or {**originals[task_id], "variant_id": variant_id, "operator": variant_id,
                                        "reused_original": True}
             for task_id in sorted(originals)]
@@ -150,6 +153,7 @@ def main() -> None:
     a = commands.add_parser("assemble")
     a.add_argument("--original", type=Path, required=True, help="original canonical JSONL")
     a.add_argument("--generated", type=Path, required=True, help="canonical JSONL of generated variant rows")
+    a.add_argument("--variants", type=Path, required=True, help="changed prompt variants JSONL from build")
     a.add_argument("--variant-id", required=True)
     a.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -168,7 +172,10 @@ def main() -> None:
             promptops.write_json(args.summary, summary)
             print(json.dumps(summary, indent=2))
         else:
-            rows = assemble(promptops.read_jsonl(args.original), promptops.read_jsonl(args.generated), args.variant_id)
+            changed = {row["task_id"] for row in promptops.read_jsonl(args.variants)
+                       if row.get("variant_id") == args.variant_id}
+            rows = assemble(promptops.read_jsonl(args.original), promptops.read_jsonl(args.generated),
+                            args.variant_id, changed)
             promptops.write_jsonl(args.output, rows)
             print(f"Wrote {len(rows)} rows to {args.output}")
     except (OSError, ValueError, KeyError) as exc:

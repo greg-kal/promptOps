@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import promptops
 
@@ -295,6 +295,40 @@ class HarnessTests(unittest.TestCase):
         first, second = promptops.bisect_batch(list(range(7)))
         self.assertEqual(first, [0, 1, 2])
         self.assertEqual(second, [3, 4, 5, 6])
+
+    def test_unbatched_worker_crash_recovers_both_halves(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            runs = folder / "runs.jsonl"
+            promptops.write_jsonl(runs, [
+                {"task_id": f"Mbpp/{i}", "variant_id": "original", "dataset": "mbpp_plus", "generated_code": "pass"}
+                for i in (1, 2)
+            ])
+            calls = []
+
+            def fake_popen(command, **_):
+                calls.append(command)
+                if len(calls) > 1:
+                    batch_dir = Path(next(arg[:-5] for arg in command if arg.endswith(":/app")))
+                    samples = promptops.read_jsonl(batch_dir / "samples.jsonl")
+                    result = {"eval": {row["task_id"]: [{"base_status": "pass", "plus_status": "pass"}]
+                                       for row in samples}}
+                    (batch_dir / "samples_eval_results.json").write_text(json.dumps(result))
+                return Mock(stdout=io.StringIO(""), wait=Mock(return_value=137 if len(calls) == 1 else 0))
+
+            args = promptops.parser().parse_args([
+                "evaluate", "--dataset", "mbpp_plus", "--runs", str(runs),
+                "--work-dir", str(folder / "work"), "--output", str(folder / "out.jsonl"),
+            ])
+            with patch("promptops.docker_cli", return_value="docker"), \
+                 patch("promptops.subprocess.run", return_value=Mock(returncode=0)), \
+                 patch("promptops.subprocess.Popen", side_effect=fake_popen), \
+                 patch("promptops.load_dataset"), patch("promptops.write_dataset_subset"):
+                with redirect_stdout(io.StringIO()):
+                    promptops.command_evaluate(args)
+            self.assertEqual(len(calls), 3)
+            self.assertEqual({row["task_id"] for row in promptops.read_jsonl(folder / "out.jsonl")},
+                             {"Mbpp/1", "Mbpp/2"})
 
     def test_docker_evaluation_disables_network(self):
         command = promptops.docker_eval_command(

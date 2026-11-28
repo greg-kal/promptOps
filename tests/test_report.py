@@ -78,6 +78,12 @@ class CompareTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             report.compare(canonical([True, False]), canonical([True]))
 
+    def test_rejects_incomplete_token_counts(self):
+        original = canonical([True, False])
+        original[0]["input_tokens"] = None
+        with self.assertRaisesRegex(ValueError, "complete"):
+            report.compare(original, canonical([True, False]))
+
 
 class ReplayTests(unittest.TestCase):
     def test_replay_matches_published_readme_numbers(self):

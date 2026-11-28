@@ -38,9 +38,11 @@ class DeterministicOpsTests(unittest.TestCase):
         self.assertEqual(summary["counts"]["compress_prefix_v1:passthrough"], 1)
         originals = [{"task_id": "Mbpp/1", "passed": True}, {"task_id": "Mbpp/2", "passed": False}]
         generated = [{"task_id": "Mbpp/1", "variant_id": "compress_prefix_v1", "passed": True}]
-        merged = d.assemble(originals, generated, "compress_prefix_v1")
+        merged = d.assemble(originals, generated, "compress_prefix_v1", {"Mbpp/1"})
         self.assertEqual(len(merged), 2)
         self.assertTrue(merged[1]["reused_original"])
+        with self.assertRaisesRegex(ValueError, "do not match"):
+            d.assemble(originals, [], "compress_prefix_v1", {"Mbpp/1"})
 
     def test_suffix_controls_and_verb_swap(self):
         self.assertIn(d.NEUTRAL_SENTENCE, d.apply_neutral_suffix(PROMPT))

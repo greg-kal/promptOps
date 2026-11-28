@@ -217,6 +217,7 @@ python3 deterministic_ops.py build \
 python3 deterministic_ops.py assemble \
   --original data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl \
   --generated data/deterministic/qwen-mbpp-compress_prefix_v1-canonical.jsonl \
+  --variants runs/compress-prefix-variants.jsonl \
   --variant-id compress_prefix_v1 \
   --output runs/compress-prefix-assembled.jsonl
 

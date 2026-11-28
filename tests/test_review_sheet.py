@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import deterministic_ops
 import promptops
@@ -39,6 +40,17 @@ class ExportTests(unittest.TestCase):
         rs.load_rubric(CONFIG)
         with self.assertRaises(ValueError):
             rs.load_rubric({"review": {**CONFIG["review"], "rubric_sha256": "0" * 64}})
+
+    def test_export_checks_both_destinations_before_writing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            (folder / "key.json").write_text("existing")
+            with patch("sys.argv", ["review_sheet.py", "export", "--originals", "missing.jsonl",
+                                    "--variants", "missing.jsonl", "--methods", "compress_prefix_v1",
+                                    "--dataset", "mbpp_plus", "--dir", str(folder)]):
+                with self.assertRaises(SystemExit):
+                    rs.main()
+            self.assertFalse((folder / "sheet.jsonl").exists())
 
 
 class KappaTests(unittest.TestCase):

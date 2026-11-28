@@ -109,6 +109,8 @@ def compare(original_rows: list[dict], rewritten_rows: list[dict], tags: dict | 
     estimate, low, high = promptops.paired_profile_likelihood_ci(up, down, len(tasks), 0.90)
     cost_before = ledger.totals(ledger.generation_rows(original_rows, "original"))
     cost_after = ledger.totals(ledger.generation_rows(rewritten_rows, "rewritten"))
+    if cost_before["unknown_rows"] or cost_after["unknown_rows"] or not cost_before["total"]:
+        raise ValueError("paired token comparison requires complete counts and a nonzero original total")
     result = {
         "tasks": len(tasks),
         "passed_original": sum(before[t]["passed"] for t in tasks),
