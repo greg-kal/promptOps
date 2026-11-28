@@ -129,9 +129,9 @@ promptOps/
 
 1. Run the deterministic operators on HumanEval+.
 2. Read all 307 `compress_prefix_v1` diffs in `data/deterministic/population-review.csv`; its reviewer columns are blank. Have a second person check a sample.
-3. Write a one-paragraph `scope_limit` rubric and relabel consistently. Humans labeled the identical appended sentence changed on 5 of 35 reviewed pairs.
-4. Fix the stale label counts in the remaining docs: the current gold set is 48 equivalent, 14 changed, and 11 uncertain.
-5. Commit the currently local holdout artifacts or publish their hashes so the frozen evaluation can be independently checked.
+3. Agree on the [draft `scope_limit` rubric](docs/research/scope-limit-review-rubric.md) and relabel consistently. Humans labeled the identical appended sentence changed on 5 of 35 reviewed pairs.
+4. Check remaining historical docs for stale label counts: the current gold set is 48 equivalent, 14 changed, and 11 uncertain.
+5. Make the local holdout artifacts available for reproduction; their [hashes](docs/research/judge-v4-holdout-hashes.md) are recorded, but hashes alone do not supply the files.
 6. Draft the paper around the research questions, supported claims, and limitations.
 7. Freeze the final results and write an artifact manifest.
 

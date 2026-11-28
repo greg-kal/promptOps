@@ -94,16 +94,15 @@ Greg reviewed the 73 changed pilot pairs as 56 equivalent, 16 changed, and 1
 uncertain. Max independently recorded 50 equivalent, 6 changed, and 17
 uncertain. The reviewers agree on 45 pairs and disagree on 28.
 
-Greg and Max jointly re-adjudicated the 28 disagreements. The resulting gold
-set contains 57 equivalent, 5 changed, and 11 uncertain labels. The 45 initial
-agreements remain unchanged; the joint review supplies the final label for each
-prior disagreement. `compress_doc`, `io_spec`, and `scope_limit` are entirely
-equivalent in this pilot; `complexity_hint` has 5 changed and 7 uncertain pairs;
-and all 4 `edge_cases` pairs remain uncertain.
+Greg and Max jointly re-adjudicated the 28 disagreements, initially producing
+57 equivalent, 5 changed, and 11 uncertain labels. A later targeted review after
+inspecting judge errors changed the current gold set to 48 equivalent, 14 changed,
+and 11 uncertain. This targeted review is post-error analysis, not held-out evidence.
 
-The Qwen equivalence judge returned decisions for all 73 pairs and has 91.9%
-conditional accuracy across the 62 definite adjudicated labels. That headline
-is unsafe: it falsely accepted all 5 adjudicated changed prompts. It is
+Against the initial joint labels, the Qwen equivalence judge returned decisions
+for all 73 pairs and had 91.9% conditional accuracy across 62 definite labels.
+It falsely accepted all 5 initially adjudicated changed prompts. This metric
+predates the targeted review and does not describe the current gold set. It is
 therefore retained as a failed calibration result, not used as an automated
 semantic filter.
 

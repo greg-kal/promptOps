@@ -129,8 +129,8 @@ changed pilot pairs. A full 73-call `equivalence-v2` Qwen calibration had no
 execution errors but falsely accepted 15 of 16 Greg-labeled changed pairs
 (93.75%). Max then completed an independent review of all 73 pairs: 56 labels
 are definite, and the same saved predictions falsely accept all six Max-labeled
-changed pairs. The reviews agree on 45 of 73 pairs, so adjudication remains
-pending. The judge must not be used as an automatic semantic filter. See
+changed pairs. The reviews agreed on 45 of 73 pairs before adjudication.
+The judge must not be used as an automatic semantic filter. See
 [The Week 3 report](week-3.md), `data/week3_qwen_judge_evaluation.json`, and
 `data/week3_qwen_judge_evaluation_max.json`.
 
@@ -138,15 +138,17 @@ pending. The judge must not be used as an automatic semantic filter. See
 
 Greg and Max jointly adjudicated the 28 pairs on which their initial reviews
 disagreed. The resulting 73-pair human gold set is stored in
-`data/adjudicated_semantic_labels.jsonl`: 57 equivalent, five changed, and 11
-uncertain labels. It preserves both initial labels and identifies whether the
-final label came from initial agreement or joint re-adjudication.
+the initial joint labels: 57 equivalent, five changed, and 11 uncertain. A
+later targeted review after inspecting judge errors changed the current gold
+set in `data/adjudicated_semantic_labels.jsonl` to 48 equivalent, 14 changed,
+and 11 uncertain. The latter is post-error analysis, not held-out evidence.
 
-Re-evaluating the saved 73 Qwen judge predictions against this gold set gives
+Re-evaluating the saved 73 Qwen judge predictions against the initial joint labels gave
 62 definite labels, 91.94% conditional accuracy, and 100% false acceptance
 among the five changed labels: the judge marked all five changed prompts
 equivalent. It remains unsuitable as an automatic semantic filter. The derived
-report is `data/week3_qwen_judge_evaluation_adjudicated.json`.
+report is `data/week3_qwen_judge_evaluation_adjudicated.json`; it predates the
+targeted review and must not be presented as an evaluation of the current labels.
 
 ## Frozen judge-v4 holdout (2026-10-24)
 

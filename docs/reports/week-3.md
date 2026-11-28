@@ -50,6 +50,11 @@ improvement. Generation latency is descriptive and is not code runtime.
 
 ## Human semantic audit
 
+This section records the initial reviews. The 28 disagreements were later
+jointly adjudicated, then a targeted review after inspecting judge errors
+produced the current 48 equivalent, 14 changed, and 11 uncertain labels in
+`data/adjudicated_semantic_labels.jsonl`. The targeted review is post-error analysis.
+
 Greg labeled all 73 changed, screened pilot pairs: 56 equivalent, 16 changed,
 and one uncertain.
 
@@ -67,8 +72,7 @@ changed/changed, 40 equivalent/equivalent, nine Greg-changed/Max-equivalent,
 two Greg-changed/Max-uncertain, one Greg-uncertain/Max-equivalent, one
 Greg-equivalent/Max-changed, and 15 Greg-equivalent/Max-uncertain. The saved
 comparison is [the saved review comparison](../../artifacts/reviews/promptops-reviews-comparison.html); both raw human-review files
-are retained. These disagreements require adjudication rather than selecting
-one reviewer as ground truth.
+are retained. These disagreements were subsequently adjudicated.
 
 The separately saved Codex annotations are AI opinions, not human labels. They
 contain 70 equivalent and three uncertain decisions and exactly agree with Greg
@@ -96,8 +100,8 @@ Max's independent-label evaluation is saved separately in
 coverage, 87.5% conditional accuracy, six false-equivalent decisions, one
 false-changed decision, and 100% false acceptance among Max's six changed
 labels. The judge is unsafe as an automatic filter under either reviewer. The
-two human reviews still require adjudication; AI annotations cannot substitute
-for that work.
+two human reviews were subsequently adjudicated; AI annotations cannot substitute
+for human review.
 
 ## Week 3 path decision
 

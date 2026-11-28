@@ -296,6 +296,22 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(first, [0, 1, 2])
         self.assertEqual(second, [3, 4, 5, 6])
 
+    def test_evaluate_reports_docker_inspect_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            runs = folder / "runs.jsonl"
+            promptops.write_jsonl(runs, [{"task_id": "Mbpp/1", "variant_id": "original",
+                                          "dataset": "mbpp_plus", "generated_code": "pass"}])
+            args = promptops.parser().parse_args([
+                "evaluate", "--dataset", "mbpp_plus", "--runs", str(runs),
+                "--work-dir", str(folder / "work"), "--output", str(folder / "out.jsonl"),
+            ])
+            with patch("promptops.docker_cli", return_value="docker"), \
+                 patch("promptops.subprocess.run", return_value=Mock(returncode=1, stderr="permission denied")):
+                with self.assertRaisesRegex(RuntimeError, "permission denied"):
+                    promptops.command_evaluate(args)
+            self.assertIn("permission denied", promptops.read_jsonl(args.output)[0]["execution_error"])
+
     def test_unbatched_worker_crash_recovers_both_halves(self):
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)

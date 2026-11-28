@@ -655,9 +655,10 @@ def command_evaluate(args) -> None:
     except RuntimeError as exc:
         write_jsonl(args.output, canonical_records(records, execution_error=str(exc)))
         raise
-    inspect = subprocess.run([docker, "image", "inspect", args.image], capture_output=True)
+    inspect = subprocess.run([docker, "image", "inspect", args.image], capture_output=True, text=True)
     if inspect.returncode:
-        error = f"Docker image is missing; review and run: docker pull {args.image}"
+        detail = inspect.stderr.strip() or "no diagnostic from Docker"
+        error = f"Docker could not inspect image {args.image}: {detail}"
         write_jsonl(args.output, canonical_records(records, execution_error=error))
         raise RuntimeError(error)
     load_dataset(args.dataset)

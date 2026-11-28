@@ -1,0 +1,22 @@
+{
+  "description": "Exploratory Qwen HumanEval+ scope-limit experiment; two rejected tasks excluded. See docs/research/humaneval-scope-preflight.md for limitations.",
+  "dataset_manifest": "data/confirmatory_humaneval_manifest.json",
+  "model": "qwen2.5-coder:14b",
+  "model_digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+  "evalplus_image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+  "sha256": {
+    "manifest.json": "5a7b510e018ffcd9ded7325b11a7bfe6db93b78da856666d9c98405f01aec2e6",
+    "variants.jsonl": "ce341c02b8fd51705fdb151a12452856ecd9951cf94e4da52ce6bc9822d69f3a",
+    "baseline.jsonl": "e845f240faecef3aa019622a14116a6aa9379b39aa72e46face2dceb84eb2fa6",
+    "generations.jsonl": "8b586464e16b94dd1cbea26bb1ef06b592fce861223814f0e729242428c66b48",
+    "canonical-evaluated.jsonl": "b9866a2f0c432f12274767d6f99a62748900679246f31bef087d36676cb8a22d",
+    "analysis.json": "4c8b40bfd37ba5ed6113e5b133d1f91fe79f196c0cb654bb08b71eac047db845",
+    "sensitivity.json": "1247141bfc0c8fa3e98efa6a659b2f5b4f809f2a2c79d1635aa8c1f21ce7ac29",
+    "rejections.jsonl": "e39344eee1ae3b46c172f3dbf0d5771fb4b5f9cb6db7334cff7bf0f9f351b683",
+    "summary.json": "7d6b0190a5e5ae4504a5523ead66ad6b6a1ab42651c444be70a33cd1d98c28b5",
+    "batch-0001-eval-results.json": "24a8f32f035654b3b29022d579230cb903bfb7bb199f35c62b4a2e4c373f36f6",
+    "batch-0002-eval-results.json": "d2eeb7228f467b8dfa6465fffbf6028a697dad56fb45d6fd43a47660266aa921",
+    "batch-0003-eval-results.json": "3bf889bd0b6cc5228ef948f0ef9d7aff4b1bf5cd9f43a788d26a5f6cc3224ee1",
+    "batch-0004-eval-results.json": "6ceb4dece335ba579b83bcecd1b1033aab8fb5690e5d722ce334f95e457f32a5"
+  }
+}

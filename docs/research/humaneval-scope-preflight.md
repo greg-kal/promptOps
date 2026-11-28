@@ -1,0 +1,49 @@
+# HumanEval+ scope-limit preflight
+
+This exploratory run compares `scope_limit_v1` with the saved Qwen HumanEval+
+baseline. The dataset was previously used for the normalization experiment;
+it is not untouched evidence. The paired sample contains the 161 of 163 tasks
+whose scope-limit output passed the existing protected-content and Python parsing
+checks. HumanEval/99 and HumanEval/129 were rejected by the rewrite validator;
+they are excluded from both sides and recorded in the local preflight files.
+No human semantic review is claimed. Structural checks cannot establish that
+the added output instruction preserves meaning or that tests cover every requirement.
+
+The frozen inputs and outputs are under `data/confirmatory/humaneval-scope-qwen-v1/`:
+a filtered manifest, changed variants, matched baseline, rejection records,
+generation and evaluation outputs, analyses, and a SHA-256 artifact manifest.
+Generation uses Qwen 2.5 Coder 14B digest
+`9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849`,
+the saved baseline's system instruction, temperature 0, seed 0, and 1,024-token
+cap. Variant order uses seed 42. The original and rewritten generations were
+collected at different times. A valid paired analysis requires all 161 calls
+to complete with provider token counts and `done_reason` equal to `stop`.
+
+After generation completes, inspect the JSONL for errors, missing token counts,
+and incomplete outputs. With Docker running and the pinned EvalPlus image
+installed, evaluate the changed variants with `promptops evaluate` using
+`--dataset humaneval_plus`, `--variant-id scope_limit_v1`, `--memory 4g`,
+`--pids-limit 512`, and `--batch-size 50`. Compare the resulting canonical
+rows with `baseline.jsonl` using `promptops analyze` and `sensitivity.py`.
+Keep failures visible and do not substitute baseline rows for rejected tasks.
+Report the exclusions, paired correctness interval, token changes, and the
+limits of automated checks alongside any result.
+
+The other operators were checked but are not in this run: prefix compression
+changed none of the 163 prompts, and the existing format-only control failed
+the structural check for all 163. Neutral and paraphrase suffix controls each
+produced 163 structurally valid changes; verb swap changed 13. These checks are
+not semantic judgments or benchmark results.
+
+## Completed exploratory result
+
+All 161 generations completed with provider token counts and no reported errors;
+EvalPlus returned a result for every task with no execution errors. On the
+matched tasks, the saved baseline passed 127/161 and the scope-limit outputs
+passed 132/161: 12 improvements and 7 regressions, a +3.11 percentage-point
+paired difference with a 90% interval of [-1.35, +7.73] percentage points.
+The interval is within ±10 points but not ±5. Total generation tokens fell from
+61,809 to 46,831 (-24.23%); this excludes rewrite and review costs. These are
+one model and one generation per prompt, with the two excluded tasks and the
+semantic and prior-use limitations above. The copied artifacts and hashes are
+stored in the repository working tree; they have not been committed or published.

@@ -1,0 +1,9 @@
+{
+  "version": "deterministic-ops-v1",
+  "dataset": "humaneval_plus",
+  "tasks": 163,
+  "counts": {
+    "scope_limit_v1:changed": 161,
+    "scope_limit_v1:rejected": 2
+  }
+}

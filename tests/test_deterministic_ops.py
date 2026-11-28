@@ -58,6 +58,15 @@ class DeterministicOpsTests(unittest.TestCase):
         self.assertEqual({v["variant_id"] for v in variants}, {"verb_swap_v1"})
         self.assertEqual(list(summary["counts"]), ["verb_swap_v1:changed"])
 
+    def test_humaneval_preserves_signature_and_examples_and_records_rejection(self):
+        prompt = 'from typing import List\n\ndef example(x: List[int]) -> int:\n    """Return the sum.\n\n    >>> example([1, 2])\n    3\n    """\n'
+        source = [{"task_id": "HumanEval/1", "variant_id": "original", "prompt": prompt}]
+        variants, review, summary = d.build(source, ["scope_limit_v1", "format_only_v1"], "humaneval_plus")
+        self.assertEqual([row["variant_id"] for row in variants], ["scope_limit_v1"])
+        self.assertIn(">>> example([1, 2])\n    3", variants[0]["prompt"])
+        self.assertEqual(summary["counts"]["format_only_v1:rejected"], 1)
+        self.assertEqual(next(row for row in review if row["variant_id"] == "format_only_v1")["reviewer_verdict"], "rejected")
+
 
 if __name__ == "__main__":
     unittest.main()
