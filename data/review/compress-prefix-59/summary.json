@@ -1,0 +1,32 @@
+{
+  "methods": {
+    "compress_prefix_v1": {
+      "changed": 307,
+      "sampled": 59,
+      "reviewed": 59,
+      "counts": {
+        "minor": 59
+      },
+      "material_for_gate": 0,
+      "critical": 0,
+      "material_upper": 0.049507609888226944,
+      "passes_semantic_gate": true,
+      "n_required": 59
+    }
+  },
+  "review_time": {
+    "Greg": {
+      "total_minutes": 4.768966666666667,
+      "median_seconds_per_save": 1.6585
+    },
+    "Max": {
+      "total_minutes": 11.355583333333334,
+      "median_seconds_per_save": 3.164
+    },
+    "joint": {
+      "total_minutes": 0.69555,
+      "median_seconds_per_save": 0.748
+    }
+  },
+  "adjudication_independent": false
+}
