@@ -1,0 +1,25 @@
+{
+  "items": 59,
+  "stage": "independent, before adjudication",
+  "five_labels": {
+    "raw_agreement": 0.6440677966101694,
+    "kappa": 0.0
+  },
+  "counts_toward_limit": {
+    "raw_agreement": 0.7288135593220338,
+    "kappa": 0.0
+  },
+  "label_counts": {
+    "Greg": {
+      "minor": 59
+    },
+    "Max": {
+      "none": 5,
+      "minor": 38,
+      "uncertain": 7,
+      "material": 8,
+      "critical": 1
+    }
+  },
+  "disagreements": 21
+}
