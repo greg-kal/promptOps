@@ -114,12 +114,12 @@ function reviewForm(row) {
 
 function renderPair(row) {
   if (!row) {
-    $('#pair').innerHTML = `<div class="empty"><h1>No pairs in this view</h1><p>Change the filters, or switch to All pairs when your queue is complete.</p></div>`;
+    $('#pair').innerHTML = `<div class="empty"><h1 tabindex="-1">No pairs in this view</h1><p>Change the filters, or switch to All pairs when your queue is complete.</p></div>`;
     return;
   }
   const overall = data.rows.findIndex(item => item.pair_id === row.pair_id) + 1;
   $('#pair').innerHTML = `<header class="pair-head">
-      <div><span>Pair ${overall} of ${data.rows.length}</span><h1>${esc(row.task_id)}</h1></div>
+      <div><span>Pair ${overall} of ${data.rows.length}</span><h1 tabindex="-1">${esc(row.task_id)}</h1></div>
       <div class="pair-nav"><button type="button" data-move="-1">Previous</button><button type="button" data-move="1">Next</button></div>
     </header>
     <div class="legend"><span class="removed">Removed</span><span class="added">Added</span></div>
@@ -159,6 +159,7 @@ function move(step) {
   const index = Math.max(0, rows.findIndex(row => row.pair_id === pairId));
   pairId = rows[(index + step + rows.length) % rows.length].pair_id;
   render();
+  $('#pair h1').focus({preventScroll: true});
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
@@ -178,6 +179,7 @@ async function saveAndNext() {
     const after = filteredRows();
     pairId = after.length ? after[Math.min(position, after.length - 1)].pair_id : saved.pair_id;
     render();
+    $('#pair h1').focus();
     notify(`Saved to reviews-${reviewer.toLowerCase()}.jsonl`);
   } catch (error) {
     notify(error.message);
@@ -204,7 +206,7 @@ function setReviewer(value) {
 document.addEventListener('click', event => {
   const target = event.target.closest('button');
   if (!target) return;
-  if (target.dataset.pair) { pairId = target.dataset.pair; render(); }
+  if (target.dataset.pair) { pairId = target.dataset.pair; render(); $('#pair h1').focus(); }
   else if (target.dataset.move) move(Number(target.dataset.move));
   else if (target.id === 'save-next') saveAndNext();
 });
