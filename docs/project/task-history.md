@@ -1,6 +1,6 @@
 # Task history
 
-Plain-language log of what was done and what it showed, oldest first. Dates are commit dates from GitHub, except 2026-11-23 onward, which is local work not yet committed. Updated after every task. Last updated 2026-11-24.
+Plain-language log of what was done and what it showed, oldest first. Dates are commit dates from GitHub; entries marked local are not committed yet. Updated after every task. Last updated 2026-11-28.
 
 **Question:** can a code prompt be rewritten (shorter or tidier) without changing what it asks for or hurting the code a model writes, and does it save tokens?
 
@@ -40,7 +40,7 @@ Controls showed Qwen's saving comes only from the exact sentence "Return only th
 
 **11-18** (`fabfbd1`) Edited `.gitignore`.
 
-**11-23** (not yet committed) Planned the next phase of the study (specification preservation, pass rate, total cost). Decisions: HumanEval+ is the held-out set; the 5% limit counts changed prompts; add `qwen2.5-coder:7b`; Greg and Max settle review disagreements together. Wrote `docs/project/v2-code-proposal.md` and `docs/research/study-v2-analysis-plan.md`.
+**11-23** (committed 11-24, `a5da40f`) Planned the next phase of the study (specification preservation, pass rate, total cost). Decisions: HumanEval+ is the held-out set; the 5% limit counts changed prompts; add `qwen2.5-coder:7b`; Greg and Max settle review disagreements together. Wrote `docs/project/v2-code-proposal.md` and `docs/research/study-v2-analysis-plan.md`.
 
 Built step 1, which needs no model runs: `spec.py` (splits a prompt into locked and editable parts), `ledger.py` (counts tokens by stage), `report.py` (review-sample bounds, comparison tables, Pareto frontier), `study_config.json`, and tests. Replaying the saved MBPP+ runs reproduces every README number.
 
@@ -57,11 +57,26 @@ What it found:
 
 **11-24** (no model runs) Max agreed to the revised rubric and it is now frozen (`docs/research/review-rubric.md`). Built the review tool (`review_sheet.py` and a new local page): hides which method made each rewrite, times each item, reports agreement, and has a joint step for disagreements. The old review GUI was left alone because it shows method names. Exported all 307 compress_prefix rewrites to `data/review/compress-prefix-census/`. Tested in headless Chrome; 124 tests pass. No labels yet. Caveat: all 307 are the same kind of edit, which the rubric rules "none", so agreement scores from this set will say little. Ollama was not running, so the 7B model is not pinned.
 
+**11-24** (local) Everything above was committed and pushed (`a5da40f`). Chose to label a sample of 59 compress_prefix rewrites, not all 307. Exported it to `data/review/compress-prefix-59/`; its mix of prompt lengths and constraint tags is within 1 point of the full 307. No labels yet.
+
+**11-24** (local) Greg finished labeling the 59-item sample; the saves were checked and are complete. Results are left out here until Max has labeled independently.
+
+**11-24** Committed and pushed the 59-item sample and updated docs on branch `review-sample-59`. Greg's label file stays on Greg's machine.
+
+**11-24** (local) Audited the repo for unnecessary code and files; nothing was removed. About 4,250 lines can go without reversing an earlier decision to keep them (unused review sheet, duplicate HTML viewers, old handoff notes, one unused script). About 1,600 more if the Week 1 scripts and the old review GUI are dropped. The Week 1 evidence checker now fails: 8 files differ from its saved hashes. All 124 tests pass.
+
+**11-27** (`3f9bb16`) Greg's labels for the 59-item sample were pushed to `review-sample-59`.
+
+**11-28** (`f01b51c`, `f4d6640`) Max labeled the 59-item sample independently. Greg: 59 minor. Max: 5 none, 38 minor, 7 uncertain, 8 material, 1 critical. Raw agreement 64% on the five labels and 73% on whether an item counts toward the 5% limit. Cohen's κ is 0 because Greg used a single label. 21 disagreements.
+
+**11-28** (`703d7e1`) Max adjudicated the 21 disagreements alone, at Greg's request; the analysis plan says jointly, so the report must say this. All 21 were set to minor. Final labels: 59 minor (38 agreed, 21 adjudicated), 0 counting toward the limit, 0 critical. The one-sided 95% upper bound on the material-change rate is 4.95%, so `compress_prefix_v1` passes the semantic gate on this sample. Outputs are `final.jsonl` and `summary.json` in `data/review/compress-prefix-59/`. Greg has not yet confirmed the final labels.
+
+**11-28** (no runs) `qwen2.5-coder:7b` is pulled on Max's machine: Q4_K_M, digest `dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364`. It is not yet pinned in `study_config.json`.
+
 ## Next
 
-1. Commit and push so Max can get the review tool and sheet.
-2. Greg and Max each label the review sheet on their own (decide first: all 307, or a sample of 59).
-3. Compare, resolve disagreements together, merge.
-4. Build the LLM structured rewrite and the search baseline on MBPP+; pull and pin `qwen2.5-coder:7b`.
-5. Set the token budget, freeze everything, run HumanEval+ once.
-6. Rewrite the README next steps.
+1. Greg confirms the final labels; open a pull request and merge `review-sample-59` into main.
+2. Build the LLM structured rewrite and the search baseline on MBPP+; pin `qwen2.5-coder:7b` in `study_config.json`.
+3. Set the token budget, freeze everything, run HumanEval+ once.
+4. Final presentation: slides due Tuesday 2026-12-01, 4:00 pm PT. Final report due 2026-12-06.
+5. Rewrite the README next steps.
