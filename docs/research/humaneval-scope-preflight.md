@@ -47,3 +47,56 @@ The interval is within ±10 points but not ±5. Total generation tokens fell fro
 one model and one generation per prompt, with the two excluded tasks and the
 semantic and prior-use limitations above. The copied artifacts and hashes are
 stored in the repository working tree; they have not been committed or published.
+
+## Generated-output features
+
+The model-free feature analysis in `data/deterministic/humaneval-qwen-scope-output-features.json`
+describes the same matched outputs. It does not establish the cause of the token
+change. Line and character statistics use all 161 pairs. AST-based statistics
+use 160 pairs where both outputs parse: one original output did not parse, while
+all 161 scope-limit outputs did. Comment lines are a text heuristic (a line whose
+trimmed text begins with `#`), not a Python token count; top-level extra statements
+include any statements other than definitions, classes, and imports, not only tests.
+
+The feature analysis is a separate derived artifact; the frozen experiment
+manifest is unchanged. SHA-256: output
+`93a539eeac387f675abb7c0f1a5b00c0f6ef2033b5d116c68f803f731a38609b`,
+analysis script `b65a9d319de2dcd1e8226008288c32248fed2bdfbf6f6d5ac7aa7e26041e05e1`.
+
+| Measure | Original | Scope-limit |
+| --- | ---: | ---: |
+| Mean lines (161 pairs) | 21.79 | 13.25 |
+| Mean characters (161 pairs) | 687.52 | 387.79 |
+| Outputs with comment lines (161 pairs) | 158 | 76 |
+| Outputs with docstrings (160 parseable pairs) | 89 | 34 |
+| Outputs with top-level extra statements (160 parseable pairs) | 157 | 70 |
+
+Reproduce the analysis to a new file, since existing outputs are never overwritten:
+
+```bash
+python3 inspect_outputs.py \
+  --original data/confirmatory/humaneval-scope-qwen-v1/baseline.jsonl \
+  --variant data/confirmatory/humaneval-scope-qwen-v1/canonical-evaluated.jsonl \
+  --output runs/humaneval-scope-output-features-reproduced.json
+```
+
+## Paired outcome breakdown
+
+The outcome breakdown is prepared but has not been run on this experiment.
+When ready, run the command below to report task counts and mean per-task total
+token changes for pass/pass, fail/pass, pass/fail, and fail/fail pairs. These
+groups are defined by observed outcomes and are descriptive, not causal.
+
+```bash
+python3 outcome_breakdown.py \
+  --original data/confirmatory/humaneval-scope-qwen-v1/baseline.jsonl \
+  --rewritten data/confirmatory/humaneval-scope-qwen-v1/canonical-evaluated.jsonl \
+  --output runs/humaneval-scope-outcome-breakdown.json
+```
+
+## Offline artifact check
+
+Run `python3 verify_humaneval_artifacts.py` to check the frozen files against
+their recorded hashes, task coverage, completed generations, evaluation errors,
+and the pass and token totals in the saved analysis. The check verifies internal
+consistency; it does not establish semantic equivalence or authenticate the manifest.

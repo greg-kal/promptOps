@@ -1,0 +1,47 @@
+{
+  "canonical-evaluated.jsonl": {
+    "tasks": 161,
+    "parsed_original": 160,
+    "parsed_variant": 161,
+    "parsed_pairs": 160,
+    "comment_lines": {
+      "pairs": 161,
+      "original_mean": 2.3043478260869565,
+      "variant_mean": 0.8509316770186336,
+      "original_tasks_nonzero": 158,
+      "variant_tasks_nonzero": 76
+    },
+    "docstrings": {
+      "pairs": 160,
+      "original_mean": 0.60625,
+      "variant_mean": 0.225,
+      "original_tasks_nonzero": 89,
+      "variant_tasks_nonzero": 34
+    },
+    "toplevel_extra": {
+      "pairs": 160,
+      "original_mean": 3.83125,
+      "variant_mean": 1.51875,
+      "original_tasks_nonzero": 157,
+      "variant_tasks_nonzero": 70
+    },
+    "lines": {
+      "pairs": 161,
+      "original_mean": 21.788819875776397,
+      "variant_mean": 13.254658385093167,
+      "original_tasks_nonzero": 161,
+      "variant_tasks_nonzero": 161
+    },
+    "chars": {
+      "pairs": 161,
+      "original_mean": 687.5155279503106,
+      "variant_mean": 387.7888198757764,
+      "original_tasks_nonzero": 161,
+      "variant_tasks_nonzero": 161
+    },
+    "output_tokens_per_code_char": {
+      "original": 0.33906874041533075,
+      "variant": 0.33382271506801675
+    }
+  }
+}

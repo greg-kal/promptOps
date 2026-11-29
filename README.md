@@ -127,13 +127,18 @@ promptOps/
 
 ## Next steps
 
-1. Run the deterministic operators on HumanEval+.
-2. Read all 307 `compress_prefix_v1` diffs in `data/deterministic/population-review.csv`; its reviewer columns are blank. Have a second person check a sample.
-3. Agree on the [draft `scope_limit` rubric](docs/research/scope-limit-review-rubric.md) and relabel consistently. Humans labeled the identical appended sentence changed on 5 of 35 reviewed pairs.
-4. Check remaining historical docs for stale label counts: the current gold set is 48 equivalent, 14 changed, and 11 uncertain.
-5. Make the local holdout artifacts available for reproduction; their [hashes](docs/research/judge-v4-holdout-hashes.md) are recorded, but hashes alone do not supply the files.
-6. Draft the paper around the research questions, supported claims, and limitations.
-7. Freeze the final results and write an artifact manifest.
+- [x] Run the exploratory `scope_limit_v1` HumanEval+ comparison on 161 structurally valid pairs; record the two rejected tasks and limitations in the [preflight note](docs/research/humaneval-scope-preflight.md).
+- [x] Analyze generated-output features for those pairs; the [results and reproduction command](docs/research/humaneval-scope-preflight.md#generated-output-features) describe code size, comments, docstrings, and top-level statements.
+- [x] Add an offline HumanEval+ artifact checker; `python3 verify_humaneval_artifacts.py` checks hashes, task coverage, completion, and reported totals.
+- [ ] Run the paired outcome breakdown when ready; the [command](docs/research/humaneval-scope-preflight.md#paired-outcome-breakdown) is prepared but has not been run on the experiment.
+- [ ] Include the HumanEval+ result and output-feature analysis in the paper, with the prior dataset use, two exclusions, and lack of full semantic review disclosed.
+- [ ] Make the local judge holdout artifacts available for reproduction; their [hashes](docs/research/judge-v4-holdout-hashes.md) are recorded, but hashes alone do not supply the files.
+- [ ] Check remaining historical docs for stale label counts: the current gold set is 48 equivalent, 14 changed, and 11 uncertain.
+- [ ] Finalize the paper and artifact manifest, including sources, hashes, model and evaluator versions, and reproduction commands.
+
+No further manual diff review or scope-limit relabeling is planned. The 307
+`compress_prefix_v1` population diffs remain without full human review; preserve
+the existing labels and disclose that limitation in the paper.
 
 Do not tune a judge v5. A new judge would require a new holdout, and that work is not planned.
 
