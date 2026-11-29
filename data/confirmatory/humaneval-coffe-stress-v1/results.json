@@ -1,0 +1,1326 @@
+{
+  "summary": {
+    "tasks": 20,
+    "cases": 100,
+    "reference_unscored": 0,
+    "case_outcomes": {
+      "original": {
+        "pass": 99,
+        "wrong_answer": 1
+      },
+      "rewrite": {
+        "pass": 99,
+        "wrong_answer": 1
+      }
+    },
+    "paired_task_outcomes": {
+      "both_pass": 19,
+      "original_only": 0,
+      "rewrite_only": 0,
+      "neither_pass": 1,
+      "unscored": 0
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "HumanEval/104",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/135",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/140",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/147",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/155",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/159",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/162",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/18",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/29",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/3",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/33",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/44",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/7",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/72",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/80",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/82",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/90",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/92",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/95",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "wrong_answer"
+          },
+          "rewrite": {
+            "status": "wrong_answer"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/96",
+      "cases": [
+        {
+          "case": 1,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 2,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 3,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 4,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        },
+        {
+          "case": 5,
+          "reference": {
+            "status": "ok"
+          },
+          "original": {
+            "status": "pass"
+          },
+          "rewrite": {
+            "status": "pass"
+          }
+        }
+      ]
+    }
+  ]
+}

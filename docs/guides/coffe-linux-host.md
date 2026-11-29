@@ -5,7 +5,37 @@ Linux host with Docker, Python 3.10 or newer, and usable Linux performance
 counters. Docker Desktop on the macOS workstation is not that host; its
 load-only smoke result must not be presented as a runtime measurement.
 
-## Provision the target
+## Large-input check on macOS
+
+From the PromptOps root with Docker Desktop running and the pinned EvalPlus
+image installed, run:
+
+```bash
+python3 coffe_stress.py --output-dir runs/coffe-humaneval-stress-v1
+```
+
+The runner verifies the frozen Qwen HumanEval+ artifacts, then matches tasks
+by COFFE's upstream HumanEval ID and the original prompt hash. It draws 20
+tasks with seed 0 from the matched pairs where both outputs passed EvalPlus.
+The first run downloads the pinned COFFE function metadata and stress cases
+to `.cache/coffe/` and verifies their hashes.
+
+The runner writes `sample.json` before executing the cases in the restricted
+EvalPlus container. Each case uses the same input expression and seed for
+the COFFE reference and both saved solutions. Results use equality on JSON
+values, which represents tuples as lists. Each attempt has a 10-second
+wall-clock limit, including input construction and process startup. Results
+in `results.json` separate passes, wrong answers, timeouts, execution errors,
+and cases unscored because the reference failed. A task passes only when all
+of its stress cases pass. Use a new output directory
+to repeat the run. Report this as a large-input correctness check conditional
+on both arms passing EvalPlus, with timeouts reported at the stated limit.
+The completed run and its reference diagnosis are archived with the
+[HumanEval+ results](../research/humaneval-scope-preflight.md#coffe-large-input-check).
+
+## Official instruction-count evaluation
+
+### Provision the target
 
 Use a persistent Linux host rather than moving between machines during the
 experiment. On an Ubuntu target, install the base tools first:
@@ -43,7 +73,7 @@ workers. Treat the target as a dedicated measurement machine: do not place
 credentials or unrelated data on it, and restrict network access after the
 initial package/image build if the host administrator requires it.
 
-## Install the pinned benchmark
+### Install the pinned benchmark
 
 In a separate, persistent workspace on the Linux host, clone COFFE under the
 directory name `Coffe`, pin it to the revision already used by the loader, and
@@ -63,7 +93,7 @@ COFFE's installation instructions specify Linux, Docker, and Python 3.10+;
 its image supplies `linux-perf`. The `coffe init` command is COFFE's own check
 that its `cirron` collector can observe a positive instruction count.
 
-## Validate the provisioned host
+### Validate the provisioned host
 
 From that COFFE workspace (the directory containing `Coffe/`), run the gate in
 this repository and save its output alongside the experiment evidence:

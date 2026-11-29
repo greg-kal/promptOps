@@ -5,7 +5,7 @@ baseline. The dataset was previously used for the normalization experiment;
 it is not untouched evidence. The paired sample contains the 161 of 163 tasks
 whose scope-limit output passed the existing protected-content and Python parsing
 checks. HumanEval/99 and HumanEval/129 were rejected by the rewrite validator;
-they are excluded from both sides and recorded in the local preflight files.
+they are excluded from both sides and recorded in the frozen preflight files.
 No human semantic review is claimed. Structural checks cannot establish that
 the added output instruction preserves meaning or that tests cover every requirement.
 
@@ -45,8 +45,8 @@ paired difference with a 90% interval of [-1.35, +7.73] percentage points.
 The interval is within ±10 points but not ±5. Total generation tokens fell from
 61,809 to 46,831 (-24.23%); this excludes rewrite and review costs. These are
 one model and one generation per prompt, with the two excluded tasks and the
-semantic and prior-use limitations above. The copied artifacts and hashes are
-stored in the repository working tree; they have not been committed or published.
+semantic and prior-use limitations above. The frozen artifacts and hashes are
+stored with the comparison.
 
 ## Generated-output features
 
@@ -79,6 +79,32 @@ python3 inspect_outputs.py \
   --variant data/confirmatory/humaneval-scope-qwen-v1/canonical-evaluated.jsonl \
   --output runs/humaneval-scope-output-features-reproduced.json
 ```
+
+## COFFE large-input check
+
+We sampled 20 of the 120 HumanEval+ pairs where both saved Qwen outputs passed
+EvalPlus and the original prompt matched the pinned COFFE task. The two arms
+had identical verdicts on all 100 cases. Under the shipped reference, both
+arms passed 99 of 100 cases and passed all cases on 19 of 20 tasks. There were
+no timeouts, execution errors, or unscored reference cases. On this 20-task
+subset, saved generation tokens fell from 7,720 to 5,516 (28.55%).
+
+The sole reference disagreement was HumanEval/95 (`check_dict_case`), case 2.
+The input has 5,000 lowercase keys followed by 5,000 uppercase keys. The
+specification requires `False` for mixed case. The COFFE reference broke out of
+its loop after the second lowercase key and returned `True`. We reproduced
+the case in restricted Docker and confirmed that both saved solutions returned
+`False`. Correcting that one expected value after inspection would give
+both arms 100 of 100 cases. The other expectations are those supplied by the
+reference. We retain the raw result and report the correction separately.
+The sample tests large-input behavior among pairs that already passed
+EvalPlus. It provides no instruction-count measurement.
+
+The [archived sample and raw results](../../data/confirmatory/humaneval-coffe-stress-v1/)
+have SHA-256 hashes in the [artifact manifest](../../data/final_artifact_manifest.json).
+The [COFFE guide](../guides/coffe-linux-host.md#large-input-check-on-macos)
+gives the full run command. The [reference check](final-artifacts.md#replay-the-coffe-reference-check)
+replays only the disputed case from the archived input and implementations.
 
 ## Paired outcome breakdown
 

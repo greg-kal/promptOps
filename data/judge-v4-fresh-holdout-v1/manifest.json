@@ -1,0 +1,394 @@
+{
+  "version": "judge-v4-fresh-holdout-v1",
+  "dataset": "mbpp_plus",
+  "dataset_hash": "ee43ecabebf20deef4bb776a405ac5b1",
+  "selection_seed": 271828,
+  "review_shuffle_seed": 314159,
+  "rows": 60,
+  "distinct_tasks": 60,
+  "operator_counts": {
+    "compress_doc": 15,
+    "contradictory_return_control": 15,
+    "required_complexity_control": 15,
+    "scope_limit": 15
+  },
+  "excluded_gold_pairs": 73,
+  "excluded_gold_tasks": 20,
+  "judge_version_to_evaluate_after_labeling": "ledger-counterexample-audit-v4",
+  "rewrite_model": "qwen2.5-coder:14b",
+  "rewrite_model_digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+  "source": "runs/judge-v4-fresh-holdout-v1-source.jsonl",
+  "blinded_review": "data/judge-v4-fresh-holdout-v1-review.csv",
+  "review_columns_excluded": [
+    "operator",
+    "operator_version",
+    "generation_calls",
+    "judge_prediction"
+  ],
+  "attempts": [
+    {
+      "task_id": "Mbpp/92",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/262",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/20",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/578",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/129",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/87",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/240",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/392",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/103",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/279",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/106",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/74",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/300",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/436",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/807",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/754",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/57",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/277",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/778",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/563",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/439",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/170",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/644",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/750",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/244",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/605",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/472",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/470",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/445",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/292",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/90",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/786",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/12",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/576",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/749",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/223",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/441",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/757",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/760",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/18",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/398",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/728",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/759",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/427",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/479",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/808",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/301",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/133",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/128",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/473",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/390",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/82",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/603",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/142",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/79",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/773",
+      "operator": "scope_limit",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/64",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/468",
+      "operator": "compress_doc",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/71",
+      "operator": "contradictory_return_control",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "task_id": "Mbpp/420",
+      "operator": "required_complexity_control",
+      "accepted": true,
+      "error": null
+    }
+  ],
+  "source_sha256": "730bef3480e1dbce64f891640e7daf29d1a22701644db634ab3b8b3beebe06ad",
+  "blinded_review_sha256": "62b6a06c41fa9ab3eb307187f96ed3cc33cc49540dd780cd86ea89aa5f63775f",
+  "judge_source": "calibrate_judge.py",
+  "judge_source_sha256": "185f35b9cf3073e601e0fff7a6637ddb4fc7d9025a8b714fd6bed52abfe5b853"
+}

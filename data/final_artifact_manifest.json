@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "name": "qwen2.5-coder:14b",
+      "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+      "quantization": "Q4_K_M"
+    },
+    {
+      "name": "llama3.1:8b",
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "quantization": "Q4_K_M"
+    }
+  ],
+  "datasets": {
+    "mbpp_plus": {
+      "version": "0.2.0",
+      "manifest": "data/confirmatory_mbpp_manifest.json"
+    },
+    "humaneval_plus": {
+      "version": "0.1.10",
+      "manifest": "data/confirmatory_humaneval_manifest.json"
+    }
+  },
+  "evalplus": {
+    "image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+    "platform": "linux/amd64"
+  },
+  "coffe_revision": "7979acb4f2b11cba6c81f3149f64f14a7931955f",
+  "paired_comparisons": [
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "normalize_instruction_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl",
+      "rewritten": "data/confirmatory/confirmatory-mbpp-qwen-normalized-canonical.jsonl",
+      "analysis": "data/confirmatory/confirmatory-mbpp-qwen-analysis.json"
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "humaneval_plus",
+      "variant": "normalize_instruction_v1",
+      "original": "data/confirmatory/confirmatory-humaneval-qwen-original-canonical.jsonl",
+      "rewritten": "data/confirmatory/confirmatory-humaneval-qwen-normalized-canonical.jsonl",
+      "analysis": "data/confirmatory/confirmatory-humaneval-qwen-analysis.json"
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "normalize_instruction_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-llama3.1-original-canonical.jsonl",
+      "rewritten": "data/confirmatory/confirmatory-mbpp-llama3.1-normalized-canonical.jsonl",
+      "analysis": "data/confirmatory/confirmatory-mbpp-llama3.1-analysis.json"
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "compress_prefix_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl",
+      "rewritten": "data/deterministic/qwen-mbpp-compress_prefix_v1-assembled.jsonl",
+      "analysis": "data/deterministic/qwen-mbpp-compress_prefix_v1-analysis.json"
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "scope_limit_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl",
+      "rewritten": "data/deterministic/qwen-mbpp-scope_limit_v1-assembled.jsonl",
+      "analysis": "data/deterministic/qwen-mbpp-scope_limit_v1-analysis.json"
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "format_only_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl",
+      "rewritten": "data/deterministic/qwen-mbpp-format_only_v1-assembled.jsonl",
+      "analysis": "data/deterministic/qwen-mbpp-format_only_v1-analysis.json"
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "neutral_suffix_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl",
+      "rewritten": "data/deterministic/qwen-mbpp-neutral_suffix_v1-assembled.jsonl",
+      "analysis": "data/deterministic/qwen-mbpp-neutral_suffix_v1-analysis.json"
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "paraphrase_suffix_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl",
+      "rewritten": "data/deterministic/qwen-mbpp-paraphrase_suffix_v1-assembled.jsonl",
+      "analysis": "data/deterministic/qwen-mbpp-paraphrase_suffix_v1-analysis.json"
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "verb_swap_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl",
+      "rewritten": "data/deterministic/qwen-mbpp-verb_swap_v1-assembled.jsonl",
+      "analysis": "data/deterministic/qwen-mbpp-verb_swap_v1-analysis.json"
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "compress_prefix_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-llama3.1-original-canonical.jsonl",
+      "rewritten": "data/deterministic/llama-mbpp-compress_prefix_v1-assembled.jsonl",
+      "analysis": "data/deterministic/llama-mbpp-compress_prefix_v1-analysis.json"
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "scope_limit_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-llama3.1-original-canonical.jsonl",
+      "rewritten": "data/deterministic/llama-mbpp-scope_limit_v1-assembled.jsonl",
+      "analysis": "data/deterministic/llama-mbpp-scope_limit_v1-analysis.json"
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "format_only_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-llama3.1-original-canonical.jsonl",
+      "rewritten": "data/deterministic/llama-mbpp-format_only_v1-assembled.jsonl",
+      "analysis": "data/deterministic/llama-mbpp-format_only_v1-analysis.json"
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "neutral_suffix_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-llama3.1-original-canonical.jsonl",
+      "rewritten": "data/deterministic/llama-mbpp-neutral_suffix_v1-assembled.jsonl",
+      "analysis": "data/deterministic/llama-mbpp-neutral_suffix_v1-analysis.json"
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "paraphrase_suffix_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-llama3.1-original-canonical.jsonl",
+      "rewritten": "data/deterministic/llama-mbpp-paraphrase_suffix_v1-assembled.jsonl",
+      "analysis": "data/deterministic/llama-mbpp-paraphrase_suffix_v1-analysis.json"
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "verb_swap_v1",
+      "original": "data/confirmatory/confirmatory-mbpp-llama3.1-original-canonical.jsonl",
+      "rewritten": "data/deterministic/llama-mbpp-verb_swap_v1-assembled.jsonl",
+      "analysis": "data/deterministic/llama-mbpp-verb_swap_v1-analysis.json"
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "humaneval_plus",
+      "variant": "scope_limit_v1",
+      "original": "data/confirmatory/humaneval-scope-qwen-v1/baseline.jsonl",
+      "rewritten": "data/confirmatory/humaneval-scope-qwen-v1/canonical-evaluated.jsonl",
+      "analysis": "data/confirmatory/humaneval-scope-qwen-v1/analysis.json"
+    }
+  ],
+  "offline_reproduction": "python3 verify_final_artifacts.py",
+  "reproduction_guide": "docs/research/final-artifacts.md",
+  "sha256": {
+    "calibrate_judge.py": "185f35b9cf3073e601e0fff7a6637ddb4fc7d9025a8b714fd6bed52abfe5b853",
+    "coffe_stress.py": "cf4f482a1560be9ef45d6978fc544085038d2ce2e874dbf28fe413ec887e722b",
+    "data/adjudicated_semantic_labels.jsonl": "dafe3228b7f3b0e29cfa262e877a6e08a0b4c662eb955b8b04a81291bfd10491",
+    "data/confirmatory/confirmatory-humaneval-qwen-analysis.json": "ef5bea498907c7eaa6ae9f6d4544037dae6cbdf4f3ad0b50c4d26a92d81371e7",
+    "data/confirmatory/confirmatory-humaneval-qwen-normalized-canonical.jsonl": "81ac8352a75acc6b2e1ac0c7a422f8c821c7c5be2b17c7a67a2702e56e7a52ab",
+    "data/confirmatory/confirmatory-humaneval-qwen-original-canonical.jsonl": "08d2c9fc54195ff6d4d4e6aa70999586284357b7579df969047d53795e3b870c",
+    "data/confirmatory/confirmatory-humaneval-qwen.jsonl": "6974a4f92d405fa186dfaa481f04503c8254f33812de81a1fa1a6dc6b9b20f97",
+    "data/confirmatory/confirmatory-mbpp-llama3.1-8b.jsonl": "1f448010459902ea30a1b01ee81153f8f02008074565b56993720d83b118177c",
+    "data/confirmatory/confirmatory-mbpp-llama3.1-analysis.json": "53dead5efb8814fbde5e274e8921b6d28df364412e471d05c82334c7cc0488bf",
+    "data/confirmatory/confirmatory-mbpp-llama3.1-normalized-canonical.jsonl": "3fee5dbec09d716bf36e9a528c1dcc9b514b8b1b5d99044bdc74fc067fe35108",
+    "data/confirmatory/confirmatory-mbpp-llama3.1-original-canonical.jsonl": "1ae1f931e08f6ee58028dd4dd2bd733b208af3e19701114b6174711db18fca6b",
+    "data/confirmatory/confirmatory-mbpp-qwen-analysis.json": "e8c48158d84a2752fb37173ebd89151855a96b71ecb3cc540ad5b87dee849ad3",
+    "data/confirmatory/confirmatory-mbpp-qwen-normalized-canonical.jsonl": "c6592585a4bd4babccf61575e4de8bd584d9d1ed037644bfdccd671250c11506",
+    "data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl": "7e35b7d9bb70cb95dc41b74dee4a27210aa5195c1ac7b9c2b10d9eda775ca726",
+    "data/confirmatory/confirmatory-mbpp-qwen.jsonl": "32c7e7e0ee4174971b604eb1ec1ba99325a514d264571ff6f0a3f0c7db437c13",
+    "data/confirmatory/humaneval-coffe-stress-v1/inspect_case.py": "524e6d589e63e6581353e6113b50f17adfe74ed1a332163a8624b592f95481f0",
+    "data/confirmatory/humaneval-coffe-stress-v1/jobs.json": "957e4f13be1317a4be515e25be0d78d18b9aec5c9609f1ded01367b04b108a5a",
+    "data/confirmatory/humaneval-coffe-stress-v1/reference-check.json": "987585b2820386a819491e9e0496639e3fdc81acaf4afdc95acb673fc47e178d",
+    "data/confirmatory/humaneval-coffe-stress-v1/results.json": "377650c995e9b3ab786846d39869fead1f0641a88f5e39704ce305d2d93c6e9c",
+    "data/confirmatory/humaneval-coffe-stress-v1/sample.json": "aaa36403c335f701adcdf322706c31f9b572c4ea03ed6c4bd25275043804cbc3",
+    "data/confirmatory/humaneval-scope-qwen-v1/analysis.json": "4c8b40bfd37ba5ed6113e5b133d1f91fe79f196c0cb654bb08b71eac047db845",
+    "data/confirmatory/humaneval-scope-qwen-v1/artifact-manifest.json": "ba35ac4c33e8f406636530dc730585c0c153a9fedab336a9f3d89d2beea0b947",
+    "data/confirmatory/humaneval-scope-qwen-v1/baseline.jsonl": "e845f240faecef3aa019622a14116a6aa9379b39aa72e46face2dceb84eb2fa6",
+    "data/confirmatory/humaneval-scope-qwen-v1/batch-0001-eval-results.json": "24a8f32f035654b3b29022d579230cb903bfb7bb199f35c62b4a2e4c373f36f6",
+    "data/confirmatory/humaneval-scope-qwen-v1/batch-0002-eval-results.json": "d2eeb7228f467b8dfa6465fffbf6028a697dad56fb45d6fd43a47660266aa921",
+    "data/confirmatory/humaneval-scope-qwen-v1/batch-0003-eval-results.json": "3bf889bd0b6cc5228ef948f0ef9d7aff4b1bf5cd9f43a788d26a5f6cc3224ee1",
+    "data/confirmatory/humaneval-scope-qwen-v1/batch-0004-eval-results.json": "6ceb4dece335ba579b83bcecd1b1033aab8fb5690e5d722ce334f95e457f32a5",
+    "data/confirmatory/humaneval-scope-qwen-v1/canonical-evaluated.jsonl": "b9866a2f0c432f12274767d6f99a62748900679246f31bef087d36676cb8a22d",
+    "data/confirmatory/humaneval-scope-qwen-v1/generations.jsonl": "8b586464e16b94dd1cbea26bb1ef06b592fce861223814f0e729242428c66b48",
+    "data/confirmatory/humaneval-scope-qwen-v1/manifest.json": "5a7b510e018ffcd9ded7325b11a7bfe6db93b78da856666d9c98405f01aec2e6",
+    "data/confirmatory/humaneval-scope-qwen-v1/rejections.jsonl": "e39344eee1ae3b46c172f3dbf0d5771fb4b5f9cb6db7334cff7bf0f9f351b683",
+    "data/confirmatory/humaneval-scope-qwen-v1/sensitivity.json": "1247141bfc0c8fa3e98efa6a659b2f5b4f809f2a2c79d1635aa8c1f21ce7ac29",
+    "data/confirmatory/humaneval-scope-qwen-v1/summary.json": "7d6b0190a5e5ae4504a5523ead66ad6b6a1ab42651c444be70a33cd1d98c28b5",
+    "data/confirmatory/humaneval-scope-qwen-v1/variants.jsonl": "ce341c02b8fd51705fdb151a12452856ecd9951cf94e4da52ce6bc9822d69f3a",
+    "data/confirmatory_config.json": "a38a41ab34510a55c30a231ff270178ca372f140644f1e7e9886842fdd340a0d",
+    "data/confirmatory_humaneval_manifest.json": "d580d772fa50e30e38de9eb28a5db0251c03bdefe4f2d2f89309dd72886dfb4e",
+    "data/confirmatory_humaneval_variants.jsonl": "942fb4a9b4e0f653ab08395c0281472e77977aabe240798fd63474b49c4de14b",
+    "data/confirmatory_mbpp_manifest.json": "d93395dc469910f86a92e07a1ed7cbf1a79af6579ffa5093c0164a23b499ef21",
+    "data/confirmatory_mbpp_variants.jsonl": "7a241c0b090a36cf1e2e7d3bc68cee1d9f66abe14e930ff3fa1b434dfabb04d4",
+    "data/deterministic/humaneval-qwen-scope-output-features.json": "93a539eeac387f675abb7c0f1a5b00c0f6ef2033b5d116c68f803f731a38609b",
+    "data/deterministic/llama-mbpp-compress_prefix_v1-analysis.json": "c5b8db0aea5bdaddc81d538b4057c91f41aca7ed39d53e86962cde05c30dafcc",
+    "data/deterministic/llama-mbpp-compress_prefix_v1-assembled.jsonl": "17300c7c355327086b9a0512e83c1036dd9122be83dba8917dd6d1cdc707ee62",
+    "data/deterministic/llama-mbpp-controls-generations.jsonl": "311f9449c6c0b487a7ba7db37d46d5ba9ff8d67f764492903b116a1fc36c6641",
+    "data/deterministic/llama-mbpp-format_only_v1-analysis.json": "97bf716854efba451463e5124c047261ad821b2b59dc08b879ae5f080121dbd7",
+    "data/deterministic/llama-mbpp-format_only_v1-assembled.jsonl": "16f9f205c041a664dcf4ff3cf90b514b28c09ec91c776f080e05bd49d177d71b",
+    "data/deterministic/llama-mbpp-generations.jsonl": "f8fad2cff40e5309a1decddb3f046c18873f0f2812b03095fe8158a1b8f194ad",
+    "data/deterministic/llama-mbpp-neutral_suffix_v1-analysis.json": "8347e17aec723a6cf588eb62c2597ba47ce68c66ab6353169b2ec18ac974f0ae",
+    "data/deterministic/llama-mbpp-neutral_suffix_v1-assembled.jsonl": "3c44517c724f17eb3da23345a8a0e74b23abaa4a1663735765537bc2872e4a83",
+    "data/deterministic/llama-mbpp-paraphrase_suffix_v1-analysis.json": "48cca8c18a2302bdc39ebfa03b12adc2fd686a6aab271391feb28e0544f9c33e",
+    "data/deterministic/llama-mbpp-paraphrase_suffix_v1-assembled.jsonl": "4d541c1d0898aab78458f99edbf52a32a98c81de75b8ea359620dbf775ba2aa2",
+    "data/deterministic/llama-mbpp-scope_limit_v1-analysis.json": "e020c3c20ce5e6283f63b013583b8f8fa5fb121e416a1169c7e1cfb95b02d158",
+    "data/deterministic/llama-mbpp-scope_limit_v1-assembled.jsonl": "c5edccd5a153595350927d7a83f593bc8b632da70bd40d8dba5ae4732e7cd8f1",
+    "data/deterministic/llama-mbpp-verb_swap_v1-analysis.json": "bcf3ce4bd80c31012c10adef7308215c4257872c7d81c81042c0d3446e1dc3de",
+    "data/deterministic/llama-mbpp-verb_swap_v1-assembled.jsonl": "3b58216568b5055f7e5fce5f50ca42a25d3a25e07bc5c3e1386bbb0b2bfed7ec",
+    "data/deterministic/qwen-mbpp-compress_prefix_v1-analysis.json": "8c775e3134aabad5e774c4d9fe0ec8e15bfa7977740eb739d922710db727a8ac",
+    "data/deterministic/qwen-mbpp-compress_prefix_v1-assembled.jsonl": "0a339a74a44d5f2d10bbf348d86db3a292c7ed7f70ec116103f1cc94da9c5962",
+    "data/deterministic/qwen-mbpp-controls-generations.jsonl": "8abbcb5cc751be43f2e4a99d2952776ec1e70f955422a2f90aebb731d6a6f373",
+    "data/deterministic/qwen-mbpp-format_only_v1-analysis.json": "607cfb1e865b2d8a409bb6ffdce789dd575e89dca769d10cfc122f551fedc917",
+    "data/deterministic/qwen-mbpp-format_only_v1-assembled.jsonl": "9aac5be00c4651077c8cb0125d09987a84775da7d865c7c4691b8993a20a0603",
+    "data/deterministic/qwen-mbpp-generations.jsonl": "f3cef6e04e0121f414cf9aab567e0bb7918f79201d448a848cfcc7d9b0b7c3d7",
+    "data/deterministic/qwen-mbpp-neutral_suffix_v1-analysis.json": "fc8b8a82d7e1bd52c37e79b7ba9d7ea3a99f798c776ea818f313db19d4067077",
+    "data/deterministic/qwen-mbpp-neutral_suffix_v1-assembled.jsonl": "2468b0866e4bc2b26bba259de6982370095608db2b56f24127c4d1e304107d41",
+    "data/deterministic/qwen-mbpp-paraphrase_suffix_v1-analysis.json": "c9a0b2893336e6685b6fc59fc7f8275b78800c657ad4b5d8aa260bd9221ca52f",
+    "data/deterministic/qwen-mbpp-paraphrase_suffix_v1-assembled.jsonl": "d1bc213011bf1855d4bcb4a9e8eca97685acaf9fe723182cddf81a703e513866",
+    "data/deterministic/qwen-mbpp-scope_limit_v1-analysis.json": "acc938cc8226266839d7c86ea33284add8f0ee37fd3e17e52e03121f02d4191b",
+    "data/deterministic/qwen-mbpp-scope_limit_v1-assembled.jsonl": "e50ac0362d445a0c3a1e4c7f6ec5aec378e6a6092d884dcf2d7a141c9159308d",
+    "data/deterministic/qwen-mbpp-verb_swap_v1-analysis.json": "25c245ad6a1c8f1bc44138b5e5cf9fee6933fc0dba751b7c145ede5cd3b28d43",
+    "data/deterministic/qwen-mbpp-verb_swap_v1-assembled.jsonl": "dfa1a52997cb1fe1415d2c53e116810387e71dc31d7d96af7e2f3ca755ea1e57",
+    "data/judge-v4-fresh-holdout-v1/manifest.json": "6b0e8b401ec1fb80c4e142857c6f7376cd1b48e710dea983f01df5dac731a71e",
+    "data/judge-v4-fresh-holdout-v1/predictions.jsonl": "9a7b0f3171a8388a4653eca6ddbf8af9e179ec15379d3e1dbd3c21017de0952f",
+    "data/judge-v4-fresh-holdout-v1/source.jsonl": "730bef3480e1dbce64f891640e7daf29d1a22701644db634ab3b8b3beebe06ad",
+    "data/judge-v4-fresh-holdout-v1-labeled.csv": "29833d886bda7cead1838795e762149a6fdc73361def5473d090c996b97c08b6",
+    "data/review/compress-prefix-59/adjudicated.jsonl": "84749355e562a87f286e154c5bf090aecc2b51f47b707c588c6400685c182260",
+    "data/review/compress-prefix-59/agreement.json": "23f71a75aebacd977ee7985afd576a0da93174f8a93855c7446fb2cafd5aa935",
+    "data/review/compress-prefix-59/disagreements.jsonl": "1cffff8df8e899e0c6ff2325277bd6de5ba3ec358e2179bd67daa5a1e245457a",
+    "data/review/compress-prefix-59/final.jsonl": "2c4b02f0aa6821c9fd39f776bd804071b8d1801e27bba69347b6de5ca55693e6",
+    "data/review/compress-prefix-59/key.json": "99e99d9013fbf794dd5fa319fbcf2c62e53af884a47cf6fe4716ca36d70937ad",
+    "data/review/compress-prefix-59/labels-greg.jsonl": "f7dbc5a6fe1d0537f91e084f3f97d277bf181e4432dec11b859d4a5ea7bb1742",
+    "data/review/compress-prefix-59/labels-max.jsonl": "c110036d40bf201915a2fdd5e97c527b684f2219703d7b97853d5e3c0014dbc1",
+    "data/review/compress-prefix-59/sheet.jsonl": "3e1bcee1f133167007245e01a0af3060c5faee9b4b187e47905c161f19ea15ab",
+    "data/review/compress-prefix-59/summary.json": "cf066268536e03d8518ded5fac2d6c8e3543cbf4343f9385da0d169a0356baa7",
+    "data/week3_qwen_judge_evaluation.json": "65c7db043b8e5337248a05cd0ba2dd7324e65a1485c6d5e56ab783ff84601509",
+    "data/week3_qwen_judge_evaluation_adjudicated.json": "44482a87812967f5574b21f85f95108d2a95e8825ae6dbd51ad72bf9d9fe6e47",
+    "data/week3_qwen_judge_predictions.jsonl": "28903911c2688b30a78898c55ad62cabde39aba4047e83d3fc1eebf52b29c542",
+    "docs/presentation/paired_outcomes.svg": "81299959c942b8a7c90e06efaa89956bc95093e5e0899f1e8d85bb304b6b2cd6",
+    "docs/research/review-rubric.md": "34e3d369ff510d02cf343feb3911ba90f2a079be1ab65b2a94dd9805cfb7f300",
+    "eval_judge.py": "d183628ebf8396a4c6acf846d2ddc17d4d7ced1b632e4fc0488b69f30da17f9f",
+    "evaluate_frozen_holdout.py": "c9b17cac2e9a13a21bdf9a34a0a9173e38d42ba57055036818e1f23d6ea13106",
+    "inspect_outputs.py": "b65a9d319de2dcd1e8226008288c32248fed2bdfbf6f6d5ac7aa7e26041e05e1",
+    "promptops.py": "4b6bf60c6394a30e80b3822e23878b675db728123d702d113821c00d922b8340",
+    "review_sheet.py": "9d8dc67dce3190fd22202c2136eb6a24c49a417ecade90bcc1da363cfc909973",
+    "runs/judge-v4-fresh-holdout-v1-report.json": "c492103bd397967a98aba222d07ac033302fb3b280306277a8bf78209e221cbf",
+    "scripts/coffe_stress_worker.py": "25f6e987c032551c64530f9749192117faf615fa51b79c3114ccf0a1e721965b",
+    "sensitivity.py": "17ab38e2f9630d66479cefeaa388331fdd945932712cf8585ef340f86696d7a0",
+    "study_config.json": "a41c104e1d3246a13c632f1b345f1ce89244ca2072bc630ea05189d3937266be"
+  }
+}

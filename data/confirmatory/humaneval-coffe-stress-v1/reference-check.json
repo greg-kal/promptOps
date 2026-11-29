@@ -1,0 +1,21 @@
+{
+  "task_id": "HumanEval/95",
+  "entry_point": "check_dict_case",
+  "case": 2,
+  "timeout_seconds_per_attempt": 10,
+  "expected_from_task_specification": false,
+  "observed_in_docker": {
+    "reference": {
+      "status": "ok",
+      "answer": true
+    },
+    "original": {
+      "status": "ok",
+      "answer": false
+    },
+    "rewrite": {
+      "status": "ok",
+      "answer": false
+    }
+  }
+}
