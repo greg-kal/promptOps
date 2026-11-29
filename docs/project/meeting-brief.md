@@ -62,7 +62,7 @@ held-out or statistically established general result.
 
 ## A five-minute demonstration
 
-1. From `main`, run `python3 review_gui.py`, then open
+1. From `main`, run `python3 -m scripts.review_gui`, then open
    http://127.0.0.1:8765. Reading saved results needs no model download or extra
    Python packages.
 2. Choose **Greg** or **Max**. The queue and progress count switch to that
@@ -95,7 +95,7 @@ These are discussion points, not additional work started in this handoff.
 PR #1 (`max_work` into `main`) has been merged. Use `main` for the review session.
 
 - [GUI guide](../guides/gui.md): setup, usage, storage and sharing instructions.
-- `verify_week1.py`: one offline command to verify saved evidence without Ollama.
+- `scripts/verify_week1.py`: one offline command to verify saved evidence without Ollama.
 - [Stage 2](../reports/stage-2.md), [Stage 3](../reports/stage-3.md), and [Stage 4](../reports/stage-4.md) reports: detailed measured work.
 - `data/week1_qwen_screened_v3.jsonl`: all 160 outcomes with exclusion reasons.
 - `data/week1_qwen_candidates_v3.jsonl`: 144 screened candidates.

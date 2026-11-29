@@ -188,7 +188,7 @@ additions can change the task or remain too ambiguous to promote.
   human-review adjudication ledger.
 - `data/adjudicated_semantic_labels.jsonl`: the 73-pair human gold set with
   both initial labels and joint-adjudication provenance.
-- `data/judge-v4-fresh-holdout-v1-labeled.csv`: the exact submitted frozen
+- `data/judge-v4-fresh-holdout-v1/labels.csv`: the exact submitted frozen
   two-person-reviewed holdout labels; its source, manifest, predictions, and final
   report are under `runs/`.
 - `docs/guides/coffe-linux-host.md`: Linux-host setup and measurement boundary.

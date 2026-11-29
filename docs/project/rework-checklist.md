@@ -55,7 +55,7 @@ correctness and total pipeline savings are not established. Stopped before GUI.
 - [x] Verify with actual saved results; document setup/launch in an allowed file.
 - [x] Report and stop for review.
 
-Evidence: [the Stage 4 report](../reports/stage-4.md), [the GUI guide](../guides/gui.md), review_gui.py and gui/. Verified
+Evidence: [the Stage 4 report](../reports/stage-4.md), [the GUI guide](../guides/gui.md), scripts/review_gui.py and scripts/gui/. Verified
 browser navigation, saved reviews in an isolated test instance, real custom
 Qwen rewrite + rule result, export and saved history after restart. All 69 tests
 pass. New exploratory usage was 289 input + 8 output tokens. No generated code
@@ -69,7 +69,7 @@ was executed, and no automated test labels were saved to real review data.
 - [x] Prepare meeting brief with actual work/runs/findings, model alignment, locations, unresolved issues/questions, and limits. Do not send automatically.
 - [x] Report completion only for stages supported by saved evidence.
 
-Evidence: [the Stage 5 report](../reports/stage-5.md), [the meeting brief](meeting-brief.md), verify_week1.py and updated draft
+Evidence: [the Stage 5 report](../reports/stage-5.md), [the meeting brief](meeting-brief.md), scripts/verify_week1.py and updated draft
 PR #1. Content commit f7fcb91 was pushed to max_work and verified on GitHub.
 Clean-archive checks passed; protected files and historical labels remain
 unchanged. No merge or message to Greg. Research validation remains pending.

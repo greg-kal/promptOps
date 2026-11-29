@@ -9,7 +9,7 @@ Completes the Week 1 rewrite handoff with live Qwen outputs, full original-versu
 - **93 actual code-generation calls** covering 20 originals and 73 changed texts, supporting 144 comparison records. The 71 unchanged pairs explicitly reuse original measurements.
 - Qwen equivalence-judge execution smoke test, human-label preparation/evaluation tools, and retained historical Llama results. Existing human uncertain labels are unchanged.
 - Local GUI with highlighted comparisons, measured counts, generated code, checks, partial blinding, persistent human reviews, exports and exploratory custom rewrites.
-- Reports, [the meeting brief](meeting-brief.md), [the GUI guide](../guides/gui.md), offline `verify_week1.py`, and artifact integrity hashes.
+- Reports, [the meeting brief](meeting-brief.md), [the GUI guide](../guides/gui.md), offline `scripts/verify_week1.py`, and artifact integrity hashes.
 
 ## Measured findings and limits
 
@@ -25,8 +25,8 @@ From the repository root, Python 3.10+; no extra packages needed for these check
 
 ```sh
 python3 -m unittest discover -s tests
-python3 verify_week1.py
-python3 review_gui.py
+python3 -m scripts.verify_week1
+python3 -m scripts.review_gui
 ```
 
 Open http://127.0.0.1:8765 and select **How to use**. New custom rewrites require local Ollama and the pinned `qwen2.5-coder:14b` model. They generate rewrites only and keep their state separate from benchmarks. Models, caches and personal `runs/gui/` review state are not committed; a shareable real GUI smoke run is included under `data/`.
