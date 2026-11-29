@@ -1,0 +1,447 @@
+{
+  "interpretation": "descriptive; computed from saved files without model calls",
+  "cost_per_correct": [
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "normalize_instruction_v1",
+      "tasks": 358,
+      "passes": [
+        264,
+        267
+      ],
+      "pass_rate_difference_pp": 0.8379888268156425,
+      "ci_90_pp": [
+        -1.5766505561465698,
+        3.292161629392528
+      ],
+      "total_token_change_pct": 1.589070094564294,
+      "tokens_per_correct": [
+        271.9810606060606,
+        273.19850187265916
+      ],
+      "tokens_per_correct_change_pct": 0.4476198687826622
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "humaneval_plus",
+      "variant": "normalize_instruction_v1",
+      "tasks": 163,
+      "passes": [
+        128,
+        131
+      ],
+      "pass_rate_difference_pp": 1.8404907975460123,
+      "ci_90_pp": [
+        -0.8429197464894891,
+        4.847507625971364
+      ],
+      "total_token_change_pct": -11.11234511098066,
+      "tokens_per_correct": [
+        492.4140625,
+        427.67175572519085
+      ],
+      "tokens_per_correct_change_pct": -13.147940261110872
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "normalize_instruction_v1",
+      "tasks": 358,
+      "passes": [
+        220,
+        214
+      ],
+      "pass_rate_difference_pp": -1.675977653631285,
+      "ci_90_pp": [
+        -3.740891695998317,
+        0.2615129073288713
+      ],
+      "total_token_change_pct": 0.10330578512396695,
+      "tokens_per_correct": [
+        184.8,
+        190.17757009345794
+      ],
+      "tokens_per_correct_change_pct": 2.909940526762951
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "compress_prefix_v1",
+      "tasks": 358,
+      "passes": [
+        264,
+        262
+      ],
+      "pass_rate_difference_pp": -0.5586592178770949,
+      "ci_90_pp": [
+        -2.8761414905262486,
+        1.7285008707447072
+      ],
+      "total_token_change_pct": -2.3564475021935016,
+      "tokens_per_correct": [
+        271.9810606060606,
+        267.59923664122135
+      ],
+      "tokens_per_correct_change_pct": -1.6110768724392677
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "scope_limit_v1",
+      "tasks": 358,
+      "passes": [
+        264,
+        265
+      ],
+      "pass_rate_difference_pp": 0.27932960893854747,
+      "ci_90_pp": [
+        -2.4747325006171583,
+        3.042811500768702
+      ],
+      "total_token_change_pct": -10.825452975502417,
+      "tokens_per_correct": [
+        271.9810606060606,
+        241.62264150943398
+      ],
+      "tokens_per_correct_change_pct": -11.161960700123164
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "format_only_v1",
+      "tasks": 358,
+      "passes": [
+        264,
+        264
+      ],
+      "pass_rate_difference_pp": 0.0,
+      "ci_90_pp": [
+        -2.3924579645282322,
+        2.3924579645282322
+      ],
+      "total_token_change_pct": 11.0148601033383,
+      "tokens_per_correct": [
+        271.9810606060606,
+        301.93939393939394
+      ],
+      "tokens_per_correct_change_pct": 11.014860103338291
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "neutral_suffix_v1",
+      "tasks": 358,
+      "passes": [
+        264,
+        262
+      ],
+      "pass_rate_difference_pp": -0.5586592178770949,
+      "ci_90_pp": [
+        -2.4848549295363704,
+        1.3200117340095
+      ],
+      "total_token_change_pct": 5.072211467487431,
+      "tokens_per_correct": [
+        271.9810606060606,
+        287.9580152671756
+      ],
+      "tokens_per_correct_change_pct": 5.874289417620925
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "paraphrase_suffix_v1",
+      "tasks": 358,
+      "passes": [
+        264,
+        262
+      ],
+      "pass_rate_difference_pp": -0.5586592178770949,
+      "ci_90_pp": [
+        -2.3742200280340366,
+        1.2023438354209426
+      ],
+      "total_token_change_pct": 1.1629040569335543,
+      "tokens_per_correct": [
+        271.9810606060606,
+        277.2442748091603
+      ],
+      "tokens_per_correct_change_pct": 1.9351399657650954
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "mbpp_plus",
+      "variant": "verb_swap_v1",
+      "tasks": 358,
+      "passes": [
+        264,
+        262
+      ],
+      "pass_rate_difference_pp": -0.5586592178770949,
+      "ci_90_pp": [
+        -2.4848549295363704,
+        1.3200117340095
+      ],
+      "total_token_change_pct": 0.7757336044454967,
+      "tokens_per_correct": [
+        271.9810606060606,
+        276.1832061068702
+      ],
+      "tokens_per_correct_change_pct": 1.545014013639726
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "compress_prefix_v1",
+      "tasks": 358,
+      "passes": [
+        220,
+        220
+      ],
+      "pass_rate_difference_pp": 0.0,
+      "ci_90_pp": [
+        -1.9037039542678744,
+        1.9037039542678744
+      ],
+      "total_token_change_pct": -2.7621999212908306,
+      "tokens_per_correct": [
+        184.8,
+        179.69545454545454
+      ],
+      "tokens_per_correct_change_pct": -2.7621999212908404
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "scope_limit_v1",
+      "tasks": 358,
+      "passes": [
+        220,
+        215
+      ],
+      "pass_rate_difference_pp": -1.3966480446927374,
+      "ci_90_pp": [
+        -3.403652295986008,
+        0.4978534876947379
+      ],
+      "total_token_change_pct": 4.385576544667454,
+      "tokens_per_correct": [
+        184.8,
+        197.39069767441862
+      ],
+      "tokens_per_correct_change_pct": 6.81314809221786
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "format_only_v1",
+      "tasks": 358,
+      "passes": [
+        220,
+        212
+      ],
+      "pass_rate_difference_pp": -2.2346368715083798,
+      "ci_90_pp": [
+        -4.5869724684871365,
+        -0.00538618383652198
+      ],
+      "total_token_change_pct": 6.896890987800079,
+      "tokens_per_correct": [
+        184.8,
+        205.0
+      ],
+      "tokens_per_correct_change_pct": 10.930735930735924
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "neutral_suffix_v1",
+      "tasks": 358,
+      "passes": [
+        220,
+        209
+      ],
+      "pass_rate_difference_pp": -3.072625698324022,
+      "ci_90_pp": [
+        -5.217102429588401,
+        -1.1556960382853558
+      ],
+      "total_token_change_pct": 7.396202282565919,
+      "tokens_per_correct": [
+        184.8,
+        208.91387559808612
+      ],
+      "tokens_per_correct_change_pct": 13.048633981648328
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "paraphrase_suffix_v1",
+      "tasks": 358,
+      "passes": [
+        220,
+        214
+      ],
+      "pass_rate_difference_pp": -1.675977653631285,
+      "ci_90_pp": [
+        -3.8369576214892156,
+        0.37175318286772996
+      ],
+      "total_token_change_pct": 0.9691066509248327,
+      "tokens_per_correct": [
+        184.8,
+        191.82242990654206
+      ],
+      "tokens_per_correct_change_pct": 3.8000161831937467
+    },
+    {
+      "model": "llama3.1:8b",
+      "dataset": "mbpp_plus",
+      "variant": "verb_swap_v1",
+      "tasks": 358,
+      "passes": [
+        220,
+        215
+      ],
+      "pass_rate_difference_pp": -1.3966480446927374,
+      "ci_90_pp": [
+        -2.9507820105586466,
+        -0.06035601662518642
+      ],
+      "total_token_change_pct": -0.6395120031483668,
+      "tokens_per_correct": [
+        184.8,
+        187.88837209302326
+      ],
+      "tokens_per_correct_change_pct": 1.6711970200342277
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "dataset": "humaneval_plus",
+      "variant": "scope_limit_v1",
+      "tasks": 161,
+      "passes": [
+        127,
+        132
+      ],
+      "pass_rate_difference_pp": 3.1055900621118013,
+      "ci_90_pp": [
+        -1.3542437498603226,
+        7.733174063638478
+      ],
+      "total_token_change_pct": -24.23271691824815,
+      "tokens_per_correct": [
+        486.68503937007875,
+        354.780303030303
+      ],
+      "tokens_per_correct_change_pct": -27.102689762253913
+    }
+  ],
+  "flip_overlap": {
+    "qwen2.5-coder:14b": {
+      "tasks": 358,
+      "arms": [
+        "compress_prefix_v1",
+        "format_only_v1",
+        "neutral_suffix_v1",
+        "normalize_instruction_v1",
+        "paraphrase_suffix_v1",
+        "scope_limit_v1",
+        "verb_swap_v1"
+      ],
+      "tasks_by_number_of_arms_flipping": {
+        "0": 289,
+        "1": 28,
+        "2": 14,
+        "3": 12,
+        "4": 12,
+        "5": 1,
+        "6": 1,
+        "7": 1
+      },
+      "never_flip": 289,
+      "flip_under_any_arm": 69,
+      "flip_under_any_control": 45,
+      "rules": {
+        "normalize_instruction_v1": {
+          "flips": 27,
+          "also_flipped_by_a_control": 21,
+          "not_flipped_by_any_control": 6
+        },
+        "compress_prefix_v1": {
+          "flips": 24,
+          "also_flipped_by_a_control": 18,
+          "not_flipped_by_any_control": 6
+        },
+        "scope_limit_v1": {
+          "flips": 35,
+          "also_flipped_by_a_control": 20,
+          "not_flipped_by_any_control": 15
+        }
+      }
+    },
+    "llama3.1:8b": {
+      "tasks": 358,
+      "arms": [
+        "compress_prefix_v1",
+        "format_only_v1",
+        "neutral_suffix_v1",
+        "normalize_instruction_v1",
+        "paraphrase_suffix_v1",
+        "scope_limit_v1",
+        "verb_swap_v1"
+      ],
+      "tasks_by_number_of_arms_flipping": {
+        "0": 307,
+        "1": 18,
+        "2": 11,
+        "3": 9,
+        "4": 9,
+        "5": 4
+      },
+      "never_flip": 307,
+      "flip_under_any_arm": 51,
+      "flip_under_any_control": 42,
+      "rules": {
+        "normalize_instruction_v1": {
+          "flips": 18,
+          "also_flipped_by_a_control": 18,
+          "not_flipped_by_any_control": 0
+        },
+        "compress_prefix_v1": {
+          "flips": 16,
+          "also_flipped_by_a_control": 9,
+          "not_flipped_by_any_control": 7
+        },
+        "scope_limit_v1": {
+          "flips": 17,
+          "also_flipped_by_a_control": 14,
+          "not_flipped_by_any_control": 3
+        }
+      }
+    }
+  },
+  "humaneval_scope_outcome_breakdown": {
+    "tasks": 161,
+    "interpretation": "descriptive; groups are defined by observed outcomes",
+    "groups": {
+      "pass_pass": {
+        "tasks": 120,
+        "mean_token_change": -92.01666666666667
+      },
+      "fail_pass": {
+        "tasks": 12,
+        "mean_token_change": -126.5
+      },
+      "pass_fail": {
+        "tasks": 7,
+        "mean_token_change": -88.85714285714286
+      },
+      "fail_fail": {
+        "tasks": 22,
+        "mean_token_change": -81.63636363636364
+      }
+    }
+  }
+}
