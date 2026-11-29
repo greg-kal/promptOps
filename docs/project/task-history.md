@@ -73,6 +73,12 @@ What it found:
 
 **11-28** (no runs) `qwen2.5-coder:7b` is pulled on Max's machine: Q4_K_M, digest `dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364`. It is not yet pinned in `study_config.json`.
 
+**11-28** (local) Archived the COFFE large-input results and the HumanEval/95
+reference replay, along with the frozen judge v4 inputs and predictions. The
+offline checker reproduced all 16 paired analyses and the judge holdout
+report. Updated the ignored LaTeX draft and mapped the presentation figures
+to their saved results. [Evidence and commands](../research/final-artifacts.md) · [Presentation figures](../presentation/README.md)
+
 ## Next
 
 1. Greg confirms the final labels; open a pull request and merge `review-sample-59` into main.
