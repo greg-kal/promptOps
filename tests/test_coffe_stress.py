@@ -1,11 +1,26 @@
 import hashlib
+import subprocess
 import unittest
+from unittest.mock import Mock, patch
 
 from scripts.coffe_stress import matched_jobs
-from scripts.coffe_stress_worker import evaluate, summarize
+from scripts.coffe_stress_worker import attempt, evaluate, summarize
 
 
 class CoffeStressTests(unittest.TestCase):
+    def test_timeout_kills_worker_process_group(self):
+        process = Mock(pid=123, returncode=-9)
+        process.communicate.side_effect = [subprocess.TimeoutExpired("worker", 0.01), ("", "")]
+        task = {"cases": ["[1]"], "entry_point": "f", "reference": "", "original": "", "rewrite": ""}
+
+        with patch("scripts.coffe_stress_worker.subprocess.Popen", return_value=process) as popen, \
+             patch("scripts.coffe_stress_worker.os.killpg") as killpg:
+            self.assertEqual(attempt(task, "original", 0, 0.01), {"status": "timeout"})
+
+        self.assertTrue(popen.call_args.kwargs["start_new_session"])
+        killpg.assert_called_once_with(123, 9)
+        self.assertEqual(process.communicate.call_count, 2)
+
     def test_matches_only_joint_passes_with_exact_prompt_identity(self):
         prompt = "def f(x):\n    "
         original = {"task_id": "HumanEval/1", "passed": True, "generated_code": "base",

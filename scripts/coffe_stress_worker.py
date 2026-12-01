@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import random
+import signal
 import subprocess
 import sys
 
@@ -38,17 +39,24 @@ def attempt(task, arm, index, timeout):
         "code": task[arm],
         "seed": 1024 + index,
     }
+    process = subprocess.Popen(
+        [sys.executable, "-B", __file__, "--case"],
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        text=True, start_new_session=True,
+    )
     try:
-        process = subprocess.run(
-            [sys.executable, "-B", __file__, "--case"],
-            input=json.dumps(request), capture_output=True, text=True, timeout=timeout,
-        )
+        stdout, _ = process.communicate(json.dumps(request), timeout=timeout)
     except subprocess.TimeoutExpired:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        process.communicate()
         return {"status": "timeout"}
     if process.returncode:
         return {"status": "error", "error": f"process exit {process.returncode}"}
     try:
-        return json.loads(process.stdout)
+        return json.loads(stdout)
     except ValueError:
         return {"status": "error", "error": "invalid worker output"}
 
