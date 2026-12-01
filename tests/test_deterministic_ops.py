@@ -1,6 +1,6 @@
 import unittest
 
-import deterministic_ops as d
+from scripts import deterministic_ops as d
 
 PROMPT = '"""\nWrite a python function to find the first digit of a given number.\nassert first_Digit(123) == 1\n"""\n'
 

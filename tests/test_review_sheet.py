@@ -4,11 +4,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import deterministic_ops
+from scripts import deterministic_ops
 import promptops
-import review_sheet as rs
+from scripts import review_sheet as rs
 
-CONFIG = json.loads(Path("study_config.json").read_text())
+CONFIG = json.loads(Path("data/study_config.json").read_text())
 
 
 def prompts(count):

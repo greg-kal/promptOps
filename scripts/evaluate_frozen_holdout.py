@@ -13,7 +13,7 @@ from pathlib import Path
 from statistics import mean, median
 import shutil
 
-import calibrate_judge
+from scripts import calibrate_judge
 import judge
 import promptops
 

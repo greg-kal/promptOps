@@ -12,7 +12,7 @@ from pathlib import Path
 import random
 
 import judge
-import operators
+from scripts import operators
 import promptops
 
 

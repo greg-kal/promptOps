@@ -17,9 +17,9 @@ import json
 import math
 from pathlib import Path
 
-import ledger
+from scripts import ledger
 import promptops
-import spec
+from scripts import spec
 
 NOTES = (
     "Dev variants were chosen by hand after inspecting MBPP+ results; that search is not charged to the ledger.",
@@ -185,7 +185,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     r = commands.add_parser("replay")
-    r.add_argument("--config", type=Path, default=Path("study_config.json"))
+    r.add_argument("--config", type=Path, default=Path("data/study_config.json"))
     r.add_argument("--output", type=Path, required=True, help="JSON report; refuses to overwrite")
     args = parser.parse_args()
     try:

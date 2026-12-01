@@ -4,9 +4,9 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-import eval_judge
+from scripts import eval_judge
 import judge
-import make_label_set
+from scripts import make_label_set
 
 ROOT = Path(__file__).resolve().parents[1]
 ROWS = [json.loads(line) for line in (ROOT / 'data/variants.jsonl').read_text().splitlines()]

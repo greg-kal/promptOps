@@ -4,12 +4,12 @@ import hashlib
 import json
 from pathlib import Path
 
-import operators
+from scripts import operators
 import promptops
-import stage3_generation as generation
-import stage3_report
+from scripts import stage3_generation as generation
+from scripts import stage3_report
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 
 
 def rows(name):
@@ -75,7 +75,11 @@ def verify():
     integrity=ROOT/'data/week1_artifact_manifest.json'
     if integrity.exists():
         for item in json.loads(integrity.read_text())['files']:
-            require(hashlib.sha256((ROOT/item['path']).read_bytes()).hexdigest()==item['sha256'],'Artifact changed: '+item['path'])
+            path=ROOT/item['path']
+            if not path.exists():
+                path=ROOT/'scripts'/item['path']
+            require(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==item['sha256'],
+                    'Artifact changed: '+item['path'])
     return {'verified':True,'tasks':20,'operator_outcomes':160,'screened_candidates':144,'excluded_or_rejected':16,
             'unchanged_applicability_reviews':51,'live_generations':93,'paired_records':len(pairs),
             'changed_text_pairs':73,'shared_unchanged_pairs':71,'generation_tokens':17465,'paired_generation_delta':63,

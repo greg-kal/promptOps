@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 import promptops
-import report
+from scripts import report
 
 
 def breakdown(original_rows, rewritten_rows):

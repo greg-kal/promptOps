@@ -5,9 +5,9 @@ import html
 import json
 from pathlib import Path
 
-import operators
+from scripts import operators
 import promptops
-from stage2_rewrites import read
+from scripts.stage2_rewrites import read
 
 
 def build(source, reviews, prefix):

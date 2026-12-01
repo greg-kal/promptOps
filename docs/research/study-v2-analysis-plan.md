@@ -1,6 +1,6 @@
 # Analysis plan: specification preservation and total system cost (v2)
 
-Draft, written before any held-out result exists. Code design is in `docs/project/v2-code-proposal.md`; frozen parameters live in `study_config.json` and are hashed into every report. Anything marked **open** is fixed before the freeze commit, not after.
+Draft, written before any held-out result exists. Code design is in `docs/project/v2-code-proposal.md`; frozen parameters live in `data/study_config.json` and are hashed into every report. Anything marked **open** is fixed before the freeze commit, not after.
 
 ## Question
 
@@ -25,7 +25,7 @@ Models: Qwen 2.5 Coder 14B, Llama 3.1 8B, Qwen 2.5 Coder 7B (digest **open**, pi
 
 ## Specification structure
 
-`spec.py` splits a prompt into imports, signature, requirements, examples, response format, and the byte-exact protected text around the prose. Mutable: `requirements`, `response_format`. Everything else is locked. Constraints and edge cases are not syntactically separable and stay inside `requirements`; keyword tags are used only to stratify.
+`scripts/spec.py` splits a prompt into imports, signature, requirements, examples, response format, and the byte-exact protected text around the prose. Mutable: `requirements`, `response_format`. Everything else is locked. Constraints and edge cases are not syntactically separable and stay inside `requirements`; keyword tags are used only to stratify.
 
 ## Objective and gate (predeclared)
 
@@ -39,7 +39,7 @@ With zero material changes this needs 59 distinct reviewed rewrites per method; 
 
 ## Semantic review
 
-Two reviewers label independently, blinded to method name. Labels: critical, material, uncertain, minor, none. The rubric was frozen on 2026-11-24 ([review-rubric.md](review-rubric.md), hash in `study_config.json`), before any held-out sheet was exported. Critical, material and uncertain labels count in the material-change rate. Raw agreement and Cohen's κ are computed on the pre-adjudication labels. Disagreements are resolved jointly by the same two reviewers. Because they are also the method authors, blinding to method name does not blind them to recognizable edit patterns, and adjudication is not independent. The report says so. Passing tests is behavioral evidence and never downgrades a label.
+Two reviewers label independently, blinded to method name. Labels: critical, material, uncertain, minor, none. The rubric was frozen on 2026-11-24 ([review-rubric.md](review-rubric.md), hash in `data/study_config.json`), before any held-out sheet was exported. Critical, material and uncertain labels count in the material-change rate. Raw agreement and Cohen's κ are computed on the pre-adjudication labels. Disagreements are resolved jointly by the same two reviewers. Because they are also the method authors, blinding to method name does not blind them to recognizable edit patterns, and adjudication is not independent. The report says so. Passing tests is behavioral evidence and never downgrades a label.
 
 ## Cost
 

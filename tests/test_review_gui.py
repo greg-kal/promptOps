@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-import review_gui as gui
+from scripts import review_gui as gui
 
 
 class ReviewGUITests(unittest.TestCase):

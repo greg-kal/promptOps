@@ -8,7 +8,7 @@ from pathlib import Path
 import time
 import urllib.request
 
-import operators
+from scripts import operators
 import promptops
 
 REVIEW_VERSION = 'unchanged-review-v1'

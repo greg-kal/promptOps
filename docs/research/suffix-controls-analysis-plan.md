@@ -9,7 +9,7 @@ explain two earlier observations, not new candidate operators:
    `normalize_instruction_v1` showed +1.6% total (Qwen MBPP+). Which component of
    `normalize_instruction_v1` accounts for the difference?
 
-## Variants (`deterministic_ops.py`, prompts in `data/deterministic/variants-controls.jsonl`)
+## Variants (`scripts/deterministic_ops.py`, prompts in `data/deterministic/variants-controls.jsonl`)
 
 | Variant | Change | Question it answers |
 | --- | --- | --- |

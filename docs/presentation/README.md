@@ -14,6 +14,7 @@
 
 - [Study method flow](method_flow.svg)
 - [Paired correctness and generation-token results](paired_outcomes.svg)
+- [MBPP+ pass-rate and token trade-off](tradeoff.svg)
 
 ## Normalization figure
 
@@ -43,7 +44,7 @@ review, and evaluation costs.
 | HumanEval+ output features | Mean extracted-code length fell from 21.79 to 13.25 lines. Outputs with comments went from 158 to 76 of 161, and with docstrings from 89 to 34 of 160 parseable pairs. | [Output feature analysis](../../data/deterministic/humaneval-qwen-scope-output-features.json) |
 | COFFE large-input check | Both arms passed 99/100 raw cases and 19/20 tasks, with identical case verdicts. A confirmed reference error on HumanEval/95 accounts for the shared failure. Applying that single correction yields 100/100 in both arms. Generation tokens on these 20 jointly passing HumanEval+ pairs went from 7,720 to 5,516 (−28.55%). | [Raw results](../../data/confirmatory/humaneval-coffe-stress-v1/results.json), [case replay](../research/final-artifacts.md#replay-the-coffe-reference-check) |
 | Prefix-compression human review | Five-label agreement was 38/59. One reviewer adjudicated all 21 disagreements alone. All final labels were minor, giving 0/59 counted events and a 4.95% one-sided upper bound conditional on those labels. | [Agreement](../../data/review/compress-prefix-59/agreement.json), [final summary](../../data/review/compress-prefix-59/summary.json) |
-| Judge v4 holdout | Accepted 20/60 pairs and 0/30 human-changed pairs. Of the changed pairs, 29 were constructed controls and one was a natural rewrite. | [Saved report](../../runs/judge-v4-fresh-holdout-v1-report.json), [frozen inputs and predictions](../research/judge-v4-holdout-hashes.md) |
+| Judge v4 holdout | Accepted 20/60 pairs and 0/30 human-changed pairs. Of the changed pairs, 29 were constructed controls and one was a natural rewrite. | [Saved report](../../data/judge-v4-fresh-holdout-v1/report.json), [frozen inputs and predictions](../research/judge-v4-holdout-hashes.md) |
 
 The historical checkpoint deck describes eight operator slots from the earlier
 pilot and refers to roughly 400 MBPP+ tasks. The final deterministic MBPP+

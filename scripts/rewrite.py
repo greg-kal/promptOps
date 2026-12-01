@@ -21,7 +21,7 @@ import json
 from pathlib import Path
 import sys
 
-import operators
+from scripts import operators
 import promptops
 
 DATASET_NAMES = {"mbpp": "mbpp_plus", "humaneval": "humaneval_plus"}

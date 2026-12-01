@@ -4,9 +4,9 @@ import os
 from pathlib import Path
 import unittest
 
-import deterministic_ops
+from scripts import deterministic_ops
 import promptops
-import spec
+from scripts import spec
 
 MBPP = '"""\nWrite a python function to find the first digit of a given number.\nassert first_Digit(123) == 1\n"""\n'
 HUMANEVAL = (

@@ -2,7 +2,7 @@ import io
 import json
 import unittest
 
-import calibrate_judge
+from scripts import calibrate_judge
 import judge
 
 

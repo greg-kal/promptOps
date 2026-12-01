@@ -4,7 +4,7 @@ Completed 2026-10-15. Stopped before Stage 5 (PR verification and meeting handof
 
 ## Delivered
 
-Run `python3 review_gui.py` from the repository and open http://127.0.0.1:8765.
+Run `python3 -m scripts.review_gui` from the repository and open http://127.0.0.1:8765.
 The interface uses Python's standard library and local HTML/CSS/JavaScript.
 No build, additional runtime packages or hosted service is required.
 
@@ -32,9 +32,9 @@ No build, additional runtime packages or hosted service is required.
 - In-app How to use guide plus [the GUI guide](../guides/gui.md) with launch, review, storage, export,
   model requirements, error interpretation and troubleshooting instructions.
 
-New files: review_gui.py, gui/index.html, gui/style.css, gui/app.js,
+New files: scripts/review_gui.py, scripts/gui/index.html, scripts/gui/style.css, scripts/gui/app.js,
 tests/test_review_gui.py and [the GUI guide](../guides/gui.md). A screenshot is in
-gui/review-workspace.jpg. The complexity operator's registry description was
+scripts/gui/review-workspace.jpg. The complexity operator's registry description was
 clarified to describe optional guidance; no rewrite prompt template or saved
 benchmark output was changed in Stage 4.
 
@@ -44,7 +44,7 @@ benchmark output was changed in Stage 4.
 189-versus-184 pilot counts, missing measurement handling, review persistence and
 revision history across App instances, rejected-pair/reviewer validation, custom
 rule/model error separation, and exact diff reconstruction. JavaScript passed
-`node --check gui/app.js`; Python compilation and git diff --check passed.
+`node --check scripts/gui/app.js`; Python compilation and git diff --check passed.
 
 Live browser checks verified:
 

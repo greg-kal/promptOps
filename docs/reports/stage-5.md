@@ -23,7 +23,7 @@ decision. No merge, rebase, push to main, reviewer request, or message was sent.
 
 - Refreshed origin. Main remains `97bd78b`; no upstream merge/rebase was needed.
 - 69 automated tests, JavaScript syntax and diff-formatting checks passed.
-- `python3 verify_week1.py` checks all 160 outcomes, exact originals/protected
+- `python3 -m scripts.verify_week1` checks all 160 outcomes, exact originals/protected
   content, 16 exclusions, 144 candidates, 51 unchanged reviews, 93 generations,
   exact model/decoding settings, provider counts, 144 pair references/arithmetic,
   historical uncertain labels, and 63 source/evidence integrity hashes.
@@ -52,8 +52,8 @@ To review on another machine after checking out max_work:
 
 ```sh
 python3 -m unittest discover -s tests
-python3 verify_week1.py
-python3 review_gui.py
+python3 -m scripts.verify_week1
+python3 -m scripts.review_gui
 ```
 
 Then open http://127.0.0.1:8765 and choose How to use. Viewing saved results needs

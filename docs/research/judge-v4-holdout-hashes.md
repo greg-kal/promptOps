@@ -15,5 +15,5 @@ python3 verify_final_artifacts.py
 | [Freeze manifest](../../data/judge-v4-fresh-holdout-v1/manifest.json) | `6b0e8b401ec1fb80c4e142857c6f7376cd1b48e710dea983f01df5dac731a71e` |
 | [Source pairs](../../data/judge-v4-fresh-holdout-v1/source.jsonl) | `730bef3480e1dbce64f891640e7daf29d1a22701644db634ab3b8b3beebe06ad` |
 | [Predictions](../../data/judge-v4-fresh-holdout-v1/predictions.jsonl) | `9a7b0f3171a8388a4653eca6ddbf8af9e179ec15379d3e1dbd3c21017de0952f` |
-| [Report](../../runs/judge-v4-fresh-holdout-v1-report.json) | `c492103bd397967a98aba222d07ac033302fb3b280306277a8bf78209e221cbf` |
-| [Human labels](../../data/judge-v4-fresh-holdout-v1-labeled.csv) | `29833d886bda7cead1838795e762149a6fdc73361def5473d090c996b97c08b6` |
+| [Report](../../data/judge-v4-fresh-holdout-v1/report.json) | `c492103bd397967a98aba222d07ac033302fb3b280306277a8bf78209e221cbf` |
+| [Human labels](../../data/judge-v4-fresh-holdout-v1/labels.csv) | `29833d886bda7cead1838795e762149a6fdc73361def5473d090c996b97c08b6` |

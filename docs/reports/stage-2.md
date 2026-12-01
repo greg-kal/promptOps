@@ -48,7 +48,7 @@ conflict with its protected nine-coordinate example. Mbpp/299's IO rewrite loses
 the tuple-shaped output, and its complexity suggestion describes a different
 aggregation. Several edge rewrites invent empty-input behavior. Some complexity
 claims ignore variable-length elements. Every exclusion reason is in the
-screened file and screen_stage2.py. These are inspection findings, not tailored
+screened file and scripts/screen_stage2.py. These are inspection findings, not tailored
 rewrite rules.
 
 ## Unchanged-output reviews

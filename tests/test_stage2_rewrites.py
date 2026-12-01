@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import operators
-import build_stage2_report
-import stage2_rewrites
+from scripts import operators
+from scripts import build_stage2_report
+from scripts import stage2_rewrites
 
 
 class CollectionTests(unittest.TestCase):

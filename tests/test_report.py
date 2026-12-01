@@ -3,8 +3,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-import ledger
-import report
+from scripts import ledger
+from scripts import report
 
 OBJECTIVE = {"material_change_ceiling": 0.05, "one_sided_alpha": 0.05, "max_critical_changes": 0, "total_token_budget": 1000}
 
@@ -87,7 +87,7 @@ class CompareTests(unittest.TestCase):
 
 class ReplayTests(unittest.TestCase):
     def test_replay_matches_published_readme_numbers(self):
-        config = json.loads(Path("study_config.json").read_text())
+        config = json.loads(Path("data/study_config.json").read_text())
         result = report.replay(config, Path(config["dev_replay"]["prompts"]))
         qwen = result["models"]["qwen2.5-coder:14b"]["variants"]
         self.assertEqual((qwen["compress_prefix_v1"]["passed_rewritten"], round(qwen["compress_prefix_v1"]["token_change"] * 100, 2)), (262, -2.36))

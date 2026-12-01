@@ -1,6 +1,6 @@
 # Prompt operators
 
-`operators.py` supplies `OPERATORS[name].apply(prompt, dataset)` without changing Greg's harness. Dataset names accepted: `mbpp`, `mbpp_plus`, `humaneval`, and `humaneval_plus`. Outputs can be placed in the existing variant JSONL `prompt` field with a versioned `variant_id`, such as `io_spec_v1`. There is no CLI or automatic harness integration in this module.
+`scripts/operators.py` supplies `OPERATORS[name].apply(prompt, dataset)` without changing Greg's harness. Dataset names accepted: `mbpp`, `mbpp_plus`, `humaneval`, and `humaneval_plus`. Outputs can be placed in the existing variant JSONL `prompt` field with a versioned `variant_id`, such as `io_spec_v1`. There is no CLI or automatic harness integration in this module.
 
 Every operator preserves function names, exact signatures/def lines, imports, helper code and stubs, assertions, and doctest examples. The table uses **P** as shorthand for those protected elements; specified behavior must also remain unchanged.
 
@@ -41,7 +41,7 @@ Run `python -m unittest discover -s tests -p 'test_operators.py' -v` from the re
 
 ## Week 1 rework (2026-10-15)
 
-Stage 2 uses `stage2_rewrites.py` and pins the full Qwen digest from
+Stage 2 uses `scripts/stage2_rewrites.py` and pins the full Qwen digest from
 `data/week1_alignment_config.json`. It verifies the dataset hash and uses exactly
 the task IDs in `data/sample_manifest.json`. All eight operators start from the
 original prompt. It saves rewrite calls and their actual provider-reported
@@ -60,9 +60,9 @@ Reproduce/resume collection (existing records must match the model, template and
 original prompt; existing records are not overwritten):
 
 ```sh
-python3 stage2_rewrites.py --out data/week1_qwen_variants_v3.jsonl
-python3 stage2_rewrites.py --review-source data/week1_qwen_variants_v3.jsonl --out data/week1_unchanged_reviews_v3.jsonl
-python3 build_stage2_report.py --source data/week1_qwen_variants_v3.jsonl --reviews data/week1_unchanged_reviews_v3.jsonl --prefix data/week1_stage2_comparison
+python3 -m scripts.stage2_rewrites --out data/week1_qwen_variants_v3.jsonl
+python3 -m scripts.stage2_rewrites --review-source data/week1_qwen_variants_v3.jsonl --out data/week1_unchanged_reviews_v3.jsonl
+python3 -m scripts.build_stage2_report --source data/week1_qwen_variants_v3.jsonl --reviews data/week1_unchanged_reviews_v3.jsonl --prefix data/week1_stage2_comparison
 ```
 
 Unchanged-output reviews ask a distinct applicability question, not semantic
@@ -74,14 +74,14 @@ HTML is a static artifact; the interactive GUI remains Stage 4.
 
 `operator-validation-v1` additionally rejects newly invented empty/sentinel/error
 conventions in edge-case rewrites. It is a narrow safeguard, not a semantic
-equivalence test. `screen_stage2.py` preserves all 160 raw outcomes and attaches
+equivalence test. `scripts/screen_stage2.py` preserves all 160 raw outcomes and attaches
 Codex inspection findings (not human labels), exporting a separate candidate
 file. The inspection flags are dataset-specific findings, not benchmark-specific
 rewrite rules. Read the candidate status as pending semantic audit.
 
 ```sh
-python3 screen_stage2.py --source data/week1_qwen_variants_v3.jsonl --out data/week1_qwen_screened_v3.jsonl --usable data/week1_qwen_candidates_v3.jsonl
-python3 build_stage2_report.py --source data/week1_qwen_screened_v3.jsonl --reviews data/week1_unchanged_reviews_v3.jsonl --prefix data/week1_stage2_comparison
+python3 -m scripts.screen_stage2 --source data/week1_qwen_variants_v3.jsonl --out data/week1_qwen_screened_v3.jsonl --usable data/week1_qwen_candidates_v3.jsonl
+python3 -m scripts.build_stage2_report --source data/week1_qwen_screened_v3.jsonl --reviews data/week1_unchanged_reviews_v3.jsonl --prefix data/week1_stage2_comparison
 ```
 
 The three v3 additive rejections are retained rather than silently repaired or

@@ -30,10 +30,10 @@ Judge v4 was tuned on development data. Its separate frozen holdout contains 60 
 ### The pivot
 
 1. Routine operators are deterministic and model-free. Their full output population is reviewed instead of sending every pair through a model judge.
-2. The live judge is retired from routine use. `calibrate_judge.py` and `evaluate_frozen_holdout.py` remain as offline audit tools and as a record of the methodology.
+2. The live judge is retired from routine use. `scripts/calibrate_judge.py` and `scripts/evaluate_frozen_holdout.py` remain as offline audit tools and as a record of the methodology.
 3. The paper narrows to correctness preservation and semantic-review methodology. It makes no general efficiency claim.
 
-COFFE/runtime work (RQ4) is dropped from scope. It needs a dedicated Linux host, no runtime result exists, and the load-only evidence remains in `data/coffe_smoke_manifest.json`.
+The COFFE follow-up tests large-input correctness on 20 jointly passing HumanEval+ pairs. Both arms passed 99/100 raw cases. An archived replay confirms an incorrect reference value on the one shared failure. The official COFFE instruction-count experiment remains out of scope. [COFFE results and replay](docs/research/humaneval-scope-preflight.md#coffe-large-input-check)
 
 ### Deterministic operators
 
@@ -67,74 +67,50 @@ These are single runs at temperature 0 on one benchmark, not universal operator 
 
 ## Repository map
 
-Current means part of the narrowed workflow. Audit means retained for offline analysis. Archival means earlier-stage evidence or tooling that should remain reproducible but is not the routine path.
-
 ```text
 promptOps/
-├── Core harness
-│   ├── promptops.py              current CLI: sample, generate, evaluate, analyze
-│   ├── operators.py              shared prompt boundaries plus earlier LLM operators
-│   ├── deterministic_ops.py      current fixed operators and population-review export
-│   ├── sensitivity.py            current tighter margins and paired token intervals
-│   ├── inspect_outputs.py        current model-free generated-code feature comparison
-│   └── compare_usage.py          archival independent-pair usage runner
-├── Judge and audit tools
-│   ├── judge.py                  audit judge implementation
-│   ├── calibrate_judge.py        audit development calibration
-│   ├── eval_judge.py             evaluate saved judge predictions
-│   ├── evaluate_frozen_holdout.py frozen one-shot holdout evaluator
-│   ├── make_label_set.py         create blinded human-review samples
-│   └── stage3_judge_smoke.py     archival judge execution smoke test
-├── Earlier-stage pipeline (archival)
-│   ├── stage2_rewrites.py        collect LLM rewrites
-│   ├── screen_stage2.py          attach explicit inspection flags
-│   ├── build_stage2_report.py    build static Stage 2 reports
-│   ├── stage3_generation.py      collect pinned generation measurements
-│   ├── stage3_report.py          compare Stage 3 usage
-│   └── verify_week1.py           offline Week 1 evidence checks
-├── Human review
-│   ├── review_gui.py             local annotation server
-│   └── gui/                      browser assets for that server
+├── promptops.py                   installed benchmark CLI
+├── judge.py                       semantic judge used by the frozen calibration
+├── report_extras.py                secondary analyses and trade-off plot
+├── verify_final_artifacts.py       offline report evidence checker
+├── scripts/                       experiment, analysis, review, and audit tools
+│   └── gui/                       assets for the local review servers
 ├── data/
-│   ├── confirmatory/             frozen generations, canonical results, analyses
-│   ├── deterministic/            current operator variants, results, controls, review CSVs
-│   └── top-level files           manifests, Stage 2/3 records, judge labels and reports
-├── docs/
-│   ├── guides/                   operating and reproduction guides
-│   ├── project/                  planning, audit and handoff material
-│   ├── proposal/                 proposal PDF and LaTeX source
-│   ├── reports/                  experiment reports; some label counts are stale
-│   ├── research/                 study designs and predeclared analysis plans
-│   └── presentation/             figures and provenance notes
-├── artifacts/
-│   ├── adjudication/             human-label workbooks and re-adjudication export
-│   └── reviews/                  saved reviewer ledgers and static viewers
-├── scripts/                      external-host checks, currently COFFE preflight
-├── tests/                        unit tests and safe evaluator fixtures
-└── runs/                         gitignored local scratch and generated outputs
+│   ├── confirmatory/              frozen generations, canonical results, and COFFE
+│   ├── deterministic/             operator, control, and output analyses
+│   ├── judge-v4-fresh-holdout-v1/  frozen labels, predictions, manifest, and report
+│   └── study_config.json          study settings and rubric fingerprint
+├── docs/                          guides, study designs, reports, and presentation figures
+├── artifacts/                     adjudication exports and saved review viewers
+├── tests/                         unit tests and evaluator fixtures
+└── runs/                          Git-ignored scratch and generated outputs
 ```
 
-`runs/` is scratch space. Only `runs/judge-v4-fresh-holdout-v1-report.json` is tracked. The corresponding holdout manifest, source, and predictions, along with the v4 development ledgers, exist only in the local checkout and are ignored by Git.
+Run tools in `scripts/` as modules from the repository root, for example
+`python3 -m scripts.review_gui`. The report commands work from the root as
+shown in the [evidence guide](docs/research/final-artifacts.md).
 
 ## What not to delete
 
 - The 73-pair gold set in `data/adjudicated_semantic_labels.jsonl` and `artifacts/adjudication/` preserve the human labels, disagreements, and targeted re-adjudication history.
 - The failed `equivalence-v2` predictions and reports in `data/week3_qwen_judge_*` are the evidence for retiring automatic acceptance, not disposable failed runs.
-- The frozen holdout labels in `data/judge-v4-fresh-holdout-v1-labeled.csv`, its tracked report, and the local manifest/source/predictions preserve the only untouched v4 evaluation.
+- The frozen holdout labels, report, manifest, source pairs, and predictions preserve the only untouched v4 evaluation. [Paths and hashes](docs/research/judge-v4-holdout-hashes.md)
 - The Stage 2/3 records in top-level `data/` preserve the LLM-rewrite pilot, screening decisions, exact-text generation reuse, and token accounting.
 - The confirmatory generations, canonical files, analyses, and sensitivity files in `data/confirmatory/` are the primary correctness result and its provenance.
-- `data/coffe_smoke_manifest.json` records the pinned COFFE source and proves that only loading—not instruction measurement—was completed.
+- `data/coffe_smoke_manifest.json` records the load-only smoke check. The separate `data/confirmatory/humaneval-coffe-stress-v1/` archive preserves the large-input check and reference replay.
 
 ## Next steps
 
 - [x] Run the exploratory `scope_limit_v1` HumanEval+ comparison on 161 structurally valid pairs; record the two rejected tasks and limitations in the [preflight note](docs/research/humaneval-scope-preflight.md).
 - [x] Analyze generated-output features for those pairs; the [results and reproduction command](docs/research/humaneval-scope-preflight.md#generated-output-features) describe code size, comments, docstrings, and top-level statements.
-- [x] Add an offline HumanEval+ artifact checker; `python3 verify_humaneval_artifacts.py` checks hashes, task coverage, completion, and reported totals.
+- [x] Add an offline HumanEval+ artifact checker; `python3 -m scripts.verify_humaneval_artifacts` checks hashes, task coverage, completion, and reported totals.
+- [x] Run the [COFFE large-input check](docs/research/humaneval-scope-preflight.md#coffe-large-input-check) on 20 saved HumanEval+ pairs. Both arms had identical outcomes on all 100 cases. The only mismatch was an error in the COFFE reference.
 - [ ] Run the paired outcome breakdown when ready; the [command](docs/research/humaneval-scope-preflight.md#paired-outcome-breakdown) is prepared but has not been run on the experiment.
-- [ ] Include the HumanEval+ result and output-feature analysis in the paper, with the prior dataset use, two exclusions, and lack of full semantic review disclosed.
-- [ ] Make the local judge holdout artifacts available for reproduction; their [hashes](docs/research/judge-v4-holdout-hashes.md) are recorded, but hashes alone do not supply the files.
+- [x] Include the HumanEval+ result, output features, and COFFE follow-up in the local LaTeX report. Distinguish the raw COFFE verdicts from the reference correction.
+- [x] Archive the frozen judge holdout manifest, source, and predictions. [Paths and hashes](docs/research/judge-v4-holdout-hashes.md)
+- [x] Map the paper and presentation numbers to saved artifacts, versions, hashes, and offline reproduction commands. [Artifact guide](docs/research/final-artifacts.md) · [Presentation figures](docs/presentation/README.md)
 - [ ] Check remaining historical docs for stale label counts: the current gold set is 48 equivalent, 14 changed, and 11 uncertain.
-- [ ] Finalize the paper and artifact manifest, including sources, hashes, model and evaluator versions, and reproduction commands.
+- [ ] Prepare the final slides from the verified figures and package the report and evidence for submission.
 
 No further manual diff review or scope-limit relabeling is planned. The 307
 `compress_prefix_v1` population diffs remain without full human review; preserve
@@ -158,6 +134,7 @@ Start with:
 - [Deterministic operator report](docs/reports/deterministic-operators.md)
 - [Deterministic operator analysis plan](docs/research/deterministic-operators-analysis-plan.md)
 - [Suffix-control analysis plan](docs/research/suffix-controls-analysis-plan.md)
+- [Final report evidence and offline verification](docs/research/final-artifacts.md)
 - [Judge guide](docs/guides/judge.md)
 - [Operator guide](docs/guides/operators.md)
 - [Next-direction memo](docs/project/next-direction-memo.tex)
@@ -212,21 +189,21 @@ promptops analyze \
 The following three commands replay the model-free `compress_prefix_v1` transformation, assemble pass-through tasks with the checked-in Qwen canonical rows, and run the tighter sensitivity analysis. They do not call Ollama or Docker.
 
 ```bash
-python3 deterministic_ops.py build \
+python3 -m scripts.deterministic_ops build \
   --source data/confirmatory_mbpp_variants.jsonl \
   --variants runs/compress-prefix-variants.jsonl \
   --review runs/compress-prefix-review.csv \
   --summary runs/compress-prefix-summary.json \
   --operators compress_prefix_v1
 
-python3 deterministic_ops.py assemble \
+python3 -m scripts.deterministic_ops assemble \
   --original data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl \
   --generated data/deterministic/qwen-mbpp-compress_prefix_v1-canonical.jsonl \
   --variants runs/compress-prefix-variants.jsonl \
   --variant-id compress_prefix_v1 \
   --output runs/compress-prefix-assembled.jsonl
 
-python3 sensitivity.py \
+python3 -m scripts.sensitivity \
   --original data/confirmatory/confirmatory-mbpp-qwen-original-canonical.jsonl \
   --rewritten runs/compress-prefix-assembled.jsonl \
   --output runs/compress-prefix-sensitivity.json

@@ -3,7 +3,7 @@
 Run the local annotation app from the repository root:
 
 ```sh
-python3 review_gui.py
+python3 -m scripts.review_gui
 ```
 
 Open the printed local address. Reading and annotating saved pairs does not call
@@ -40,5 +40,5 @@ that reviewer's latest revision. **Export annotations** downloads the selected
 reviewer's file. `runs/` is ignored by Git, so exports or review files must be
 shared deliberately.
 
-If the default port is busy, run `python3 review_gui.py --port 8766`. Stop the
+If the default port is busy, run `python3 -m scripts.review_gui --port 8766`. Stop the
 server with Ctrl+C.

@@ -1,6 +1,6 @@
 import unittest
 
-import inspect_outputs
+from scripts import inspect_outputs
 
 
 class OutputAnalysisTests(unittest.TestCase):

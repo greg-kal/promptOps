@@ -27,11 +27,11 @@ import threading
 from urllib.parse import urlparse
 
 import promptops
-import report
-import review_gui
-import spec
+from scripts import report
+from scripts import review_gui
+from scripts import spec
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("requirements", "response_format", "examples", "signature", "imports")
 JOINT = "joint"
 
@@ -140,7 +140,7 @@ class Handler(review_gui.Handler):
                   "/sheet.css": ("sheet.css", "text/css")}
         if path in assets:
             name, mime = assets[path]
-            return self.send((ROOT / "gui" / name).read_bytes(), content_type=f"{mime}; charset=utf-8")
+            return self.send((review_gui.ASSETS / name).read_bytes(), content_type=f"{mime}; charset=utf-8")
         return self.send({"error": "Not found"}, 404)
 
 
@@ -232,7 +232,7 @@ def merge(folder: Path, config: dict) -> tuple[list[dict], dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--config", type=Path, default=Path("study_config.json"))
+    parser.add_argument("--config", type=Path, default=Path("data/study_config.json"))
     commands = parser.add_subparsers(dest="command", required=True)
     e = commands.add_parser("export")
     e.add_argument("--originals", type=Path, required=True, help="JSONL containing variant_id=original rows")

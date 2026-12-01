@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 import re
 import tokenize
 
-import operators
+from scripts import operators
 
 FIELDS = ("imports", "signature", "requirements", "examples", "response_format", "protected")
 # Trailing response-format sentences only (e.g. the scope_limit and paraphrase directives).

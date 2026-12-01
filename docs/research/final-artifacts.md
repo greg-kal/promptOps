@@ -20,13 +20,16 @@ releases, evaluator image and platform, and the pinned COFFE revision.
 | Frozen normalization, three comparisons | [Analysis plan](../../data/confirmatory_config.json), [MBPP+ Qwen](../../data/confirmatory/confirmatory-mbpp-qwen-analysis.json), [HumanEval+ Qwen](../../data/confirmatory/confirmatory-humaneval-qwen-analysis.json), [MBPP+ Llama](../../data/confirmatory/confirmatory-mbpp-llama3.1-analysis.json) |
 | MBPP+ operators and controls, 12 comparisons | [Deterministic analyses](../../data/deterministic/), with per-arm paths in the manifest |
 | HumanEval+ scope limit, 161 paired tasks | [Frozen run](../../data/confirmatory/humaneval-scope-qwen-v1/), [paired analysis](../../data/confirmatory/humaneval-scope-qwen-v1/analysis.json), [sensitivity](../../data/confirmatory/humaneval-scope-qwen-v1/sensitivity.json), [output features](../../data/deterministic/humaneval-qwen-scope-output-features.json), [preflight and reproduction](humaneval-scope-preflight.md) |
+| Secondary analyses: tokens per pass, control overlap, and HumanEval+ outcome groups | [Saved analysis](../../data/deterministic/report-extras.json), [trade-off plot](../presentation/tradeoff.svg) |
 | Pilot semantic review and judge v2 | [Adjudicated labels with initial labels](../../data/adjudicated_semantic_labels.jsonl), [judge predictions](../../data/week3_qwen_judge_predictions.jsonl), [first reviewer comparison](../../data/week3_qwen_judge_evaluation.json), [initial adjudicated comparison](../../data/week3_qwen_judge_evaluation_adjudicated.json) |
 | Prefix-compression review, 59 changed pairs | [Agreement](../../data/review/compress-prefix-59/agreement.json), [final labels](../../data/review/compress-prefix-59/final.jsonl), [adjudication summary](../../data/review/compress-prefix-59/summary.json) |
-| Judge v4 holdout, 60 pairs | [Frozen labels, inputs, predictions, and hashes](judge-v4-holdout-hashes.md), [saved report](../../runs/judge-v4-fresh-holdout-v1-report.json) |
+| Judge v4 holdout, 60 pairs | [Frozen labels, inputs, predictions, and hashes](judge-v4-holdout-hashes.md), [saved report](../../data/judge-v4-fresh-holdout-v1/report.json) |
 | COFFE, 20 jointly passing pairs and 100 large inputs | [Sample](../../data/confirmatory/humaneval-coffe-stress-v1/sample.json), [raw results](../../data/confirmatory/humaneval-coffe-stress-v1/results.json), [reference diagnosis](../../data/confirmatory/humaneval-coffe-stress-v1/reference-check.json) |
 
 The [presentation evidence](../presentation/README.md) maps the headline values
 to these sources and identifies the scope of the historical checkpoint deck.
+Run `python3 report_extras.py --output-dir runs/report-extras` with a fresh
+output directory to regenerate the secondary analyses and trade-off plot.
 
 ## Replay the COFFE reference check
 
@@ -46,10 +49,11 @@ from shutil import copyfile
 import subprocess
 from tempfile import TemporaryDirectory
 
-from coffe_stress import docker_command
 from promptops import docker_cli
+from scripts.coffe_stress import docker_command
 
 archive = Path("data/confirmatory/humaneval-coffe-stress-v1")
+Path("runs").mkdir(exist_ok=True)
 with TemporaryDirectory(dir="runs") as scratch:
     work = Path(scratch)
     work.chmod(0o755)

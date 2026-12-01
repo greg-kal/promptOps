@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 import promptops
-import stage3_generation as gen
+from scripts import stage3_generation as gen
 
 
 def compare(row, records):

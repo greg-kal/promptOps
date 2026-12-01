@@ -24,7 +24,7 @@ and incomplete outputs. With Docker running and the pinned EvalPlus image
 installed, evaluate the changed variants with `promptops evaluate` using
 `--dataset humaneval_plus`, `--variant-id scope_limit_v1`, `--memory 4g`,
 `--pids-limit 512`, and `--batch-size 50`. Compare the resulting canonical
-rows with `baseline.jsonl` using `promptops analyze` and `sensitivity.py`.
+rows with `baseline.jsonl` using `promptops analyze` and `scripts/sensitivity.py`.
 Keep failures visible and do not substitute baseline rows for rejected tasks.
 Report the exclusions, paired correctness interval, token changes, and the
 limits of automated checks alongside any result.
@@ -74,7 +74,7 @@ analysis script `b65a9d319de2dcd1e8226008288c32248fed2bdfbf6f6d5ac7aa7e26041e05e
 Reproduce the analysis to a new file, since existing outputs are never overwritten:
 
 ```bash
-python3 inspect_outputs.py \
+python3 -m scripts.inspect_outputs \
   --original data/confirmatory/humaneval-scope-qwen-v1/baseline.jsonl \
   --variant data/confirmatory/humaneval-scope-qwen-v1/canonical-evaluated.jsonl \
   --output runs/humaneval-scope-output-features-reproduced.json
@@ -114,7 +114,7 @@ token changes for pass/pass, fail/pass, pass/fail, and fail/fail pairs. These
 groups are defined by observed outcomes and are descriptive, not causal.
 
 ```bash
-python3 outcome_breakdown.py \
+python3 -m scripts.outcome_breakdown \
   --original data/confirmatory/humaneval-scope-qwen-v1/baseline.jsonl \
   --rewritten data/confirmatory/humaneval-scope-qwen-v1/canonical-evaluated.jsonl \
   --output runs/humaneval-scope-outcome-breakdown.json
@@ -122,7 +122,7 @@ python3 outcome_breakdown.py \
 
 ## Offline artifact check
 
-Run `python3 verify_humaneval_artifacts.py` to check the frozen files against
+Run `python3 -m scripts.verify_humaneval_artifacts` to check the frozen files against
 their recorded hashes, task coverage, completed generations, evaluation errors,
 and the pass and token totals in the saved analysis. The check verifies internal
 consistency; it does not establish semantic equivalence or authenticate the manifest.

@@ -1,6 +1,6 @@
 # Deterministic operators (Qwen, MBPP+)
 
-Model-free operators from `deterministic_ops.py`, applied to the 358 fresh MBPP+
+Model-free operators from `scripts/deterministic_ops.py`, applied to the 358 fresh MBPP+
 tasks of the confirmatory set and run with `qwen2.5-coder:14b` (digest
 `9ec8897f…6849`), temperature 0, seed 0, 1,024-token cap, order seed 20261024.
 Originals are the saved confirmatory run (264/358 pass). Tasks whose prompt an

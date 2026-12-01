@@ -17,7 +17,7 @@ digest, output budget, dataset hash, system instruction, and run settings.
 - Correctness: separate EvalPlus execution; a completed generation is not proof
   that the generated code is correct.
 - Total pipeline savings: include rewrite and judge usage as well as generation.
-  compare_usage.py measures generation only and must not be reported as total
+  scripts/compare_usage.py measures generation only and must not be reported as total
   pipeline savings.
 - Judge accuracy: definite human labels and comparison against predictions.
 
@@ -46,14 +46,14 @@ handoff; see [the Stage 5 report](stage-5.md).
 The completed Stage 3 collection uses the screened eight-operator dataset and
 exact-text measurement reuse:
 
-    python3 stage3_generation.py
-    python3 stage3_report.py
+    python3 -m scripts.stage3_generation
+    python3 -m scripts.stage3_report
 
 The collector resumes existing records without repeating saved calls. The
 report refuses incomplete generation coverage. See [the Stage 3 reproduction guide](../guides/stage-3-reproduction.md) for the
 fixed design and [the Stage 3 report](stage-3.md) for actual results.
 
-The older compare_usage.py remains an independent-pair utility for separate
+The older scripts/compare_usage.py remains an independent-pair utility for separate
 experiments. Its default budget is 1024, matching Greg's saved configurations;
 it is not the collector used for the completed Stage 3 dataset.
 
@@ -187,5 +187,5 @@ human-equivalent row was. It does not prove semantic equivalence or production
 readiness. With 0/30 false acceptances, the one-sided 95% upper bound remains
 approximately 9.5%, so this sample cannot establish a sub-5% rate. The controls'
 easy detectability does not imply equal performance on natural semantic drift.
-The exact imported labels are in `data/judge-v4-fresh-holdout-v1-labeled.csv`;
+The exact imported labels are in `data/judge-v4-fresh-holdout-v1/labels.csv`;
 the manifest, source, predictions, and report are under `runs/`.

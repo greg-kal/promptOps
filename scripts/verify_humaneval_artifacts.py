@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 import promptops
-import report
+from scripts import report
 
 DEFAULT = Path("data/confirmatory/humaneval-scope-qwen-v1")
 REQUIRED = {"manifest.json", "baseline.jsonl", "generations.jsonl", "canonical-evaluated.jsonl", "analysis.json"}

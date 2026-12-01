@@ -9,14 +9,14 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 
-import eval_judge
-import evaluate_frozen_holdout as holdout
-import inspect_outputs
+from scripts import eval_judge
+from scripts import evaluate_frozen_holdout as holdout
+from scripts import inspect_outputs
 import promptops
-import review_sheet
+from scripts import review_sheet
 from scripts.coffe_stress_worker import summarize
-import sensitivity
-import verify_humaneval_artifacts
+from scripts import sensitivity
+from scripts import verify_humaneval_artifacts
 
 
 MANIFEST = Path("data/final_artifact_manifest.json")
@@ -58,7 +58,7 @@ def verify_reviews():
         pilot_counts[saved] = dict(Counter(row["label"] for row in earlier))
 
     folder = Path("data/review/compress-prefix-59")
-    config = read_json("study_config.json")
+    config = read_json("data/study_config.json")
     agreement, _ = review_sheet.agree(folder, config)
     final, summary = review_sheet.merge(folder, config)
     require(agreement == read_json(folder / "agreement.json"), "prefix agreement differs")
@@ -66,14 +66,14 @@ def verify_reviews():
     require(final == promptops.read_jsonl(folder / "final.jsonl"), "prefix final labels differ")
 
     folder = Path("data/judge-v4-fresh-holdout-v1")
-    labels_path = Path("data/judge-v4-fresh-holdout-v1-labeled.csv")
+    labels_path = folder / "labels.csv"
     labels, source, freeze = holdout.validate_integrity(labels_path, folder / "source.jsonl", folder / "manifest.json")
     predictions = promptops.read_jsonl(folder / "predictions.jsonl")
     require(Counter(row["pair_id"] for row in predictions) == Counter(row["id"] for row in source),
             "holdout prediction coverage differs")
     rebuilt = holdout.build_report(labels, source, predictions, freeze,
                                    holdout.sha256_file(labels_path), freeze["rewrite_model_digest"])
-    require(rebuilt == read_json("runs/judge-v4-fresh-holdout-v1-report.json"), "judge v4 report differs")
+    require(rebuilt == read_json(folder / "report.json"), "judge v4 report differs")
     return {"pilot_labels": pilot_counts["evaluation_adjudicated"],
             "pilot_labels_after_targeted_review": dict(Counter(row["label"] for row in pilot_labels)),
             "holdout_pairs": len(predictions), "prefix_reviews": agreement["items"]}

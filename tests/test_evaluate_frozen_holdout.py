@@ -7,8 +7,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import calibrate_judge
-import evaluate_frozen_holdout as holdout
+from scripts import calibrate_judge
+from scripts import evaluate_frozen_holdout as holdout
 import judge
 
 
@@ -152,7 +152,7 @@ class FrozenHoldoutTests(unittest.TestCase):
     def test_output_overwrite_protection_precedes_inference(self):
         predictions = self.root / "predictions.jsonl"
         predictions.write_text("occupied", encoding="utf-8")
-        with patch("evaluate_frozen_holdout.promptops.ollama_model_info") as preflight:
+        with patch("scripts.evaluate_frozen_holdout.promptops.ollama_model_info") as preflight:
             with self.assertRaisesRegex(FileExistsError, "refusing to overwrite"):
                 holdout.execute(self.labels_path, self.source_path, self.manifest_path,
                                 self.root / "copy.csv", predictions, self.root / "report.json")
@@ -165,8 +165,8 @@ class FrozenHoldoutTests(unittest.TestCase):
                 holdout.validate_integrity(self.labels_path, self.source_path, self.manifest_path)
         with self.subTest("model digest"):
             self._write_manifest()
-            with patch("evaluate_frozen_holdout.promptops.ollama_model_info", return_value={"digest": "wrong"}), \
-                    patch("evaluate_frozen_holdout.evaluate") as inference:
+            with patch("scripts.evaluate_frozen_holdout.promptops.ollama_model_info", return_value={"digest": "wrong"}), \
+                    patch("scripts.evaluate_frozen_holdout.evaluate") as inference:
                 with self.assertRaisesRegex(RuntimeError, "model digest"):
                     holdout.execute(self.labels_path, self.source_path, self.manifest_path,
                                     self.root / "copy.csv", self.root / "predictions.jsonl", self.root / "report.json")

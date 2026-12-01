@@ -19,7 +19,7 @@ import argparse
 import json
 from pathlib import Path
 
-import outcome_breakdown
+from scripts import outcome_breakdown
 import promptops
 
 MANIFEST = Path("data/final_artifact_manifest.json")

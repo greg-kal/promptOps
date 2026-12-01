@@ -5,8 +5,8 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-import stage3_generation as generation
-import stage3_judge_smoke as judge_smoke
+from scripts import stage3_generation as generation
+from scripts import stage3_judge_smoke as judge_smoke
 
 
 class GenerationTests(unittest.TestCase):
@@ -59,7 +59,7 @@ class JudgeSmokeTests(unittest.TestCase):
 
 class ComparisonTests(unittest.TestCase):
     def test_reuse_is_explicit_and_truncated_pairs_have_no_delta(self):
-        import stage3_report
+        from scripts import stage3_report
         row={'task_id':'t','operator':'identity','dataset':'mbpp','original':'same','rewritten':'same'}
         key=generation.digest('same')
         record={'input_tokens':10,'output_tokens':20,'total_tokens':30,'complete':True,'error':None}
@@ -71,7 +71,7 @@ class ComparisonTests(unittest.TestCase):
         self.assertIsNone(result['delta_rewritten_minus_original'])
 
     def test_report_refuses_to_overwrite_outputs(self):
-        import stage3_report
+        from scripts import stage3_report
         with tempfile.TemporaryDirectory() as directory:
             pairs = Path(directory) / 'pairs.jsonl'
             pairs.write_text('keep me')

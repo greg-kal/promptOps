@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Apply explicit Codex inspection flags; these are not human gold labels."""
 import argparse
-import operators
+from scripts import operators
 from pathlib import Path
 import promptops
-from stage2_rewrites import read
+from scripts.stage2_rewrites import read
 
 # Findings from reading exact original/output/protected-example pairs.
 ISSUES = {

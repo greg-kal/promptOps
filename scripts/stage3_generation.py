@@ -10,7 +10,7 @@ import random
 import time
 import urllib.request
 
-import operators
+from scripts import operators
 import promptops
 
 VERSION='stage3-generation-v1'

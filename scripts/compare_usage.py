@@ -16,7 +16,7 @@ from pathlib import Path
 import random
 import time
 
-import operators
+from scripts import operators
 import promptops
 
 VERSION = "paired-usage-v1"

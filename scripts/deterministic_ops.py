@@ -22,7 +22,7 @@ from pathlib import Path
 import re
 import tokenize
 
-import operators
+from scripts import operators
 import promptops
 
 VERSION = "deterministic-ops-v1"

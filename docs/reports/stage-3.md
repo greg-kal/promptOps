@@ -86,10 +86,10 @@ Local Ollama tokens are usage counts, not monetary charges.
 - data/stage3_ollama_residency_observation.json: point-in-time local runtime observation.
 - [Stage 3 reproduction guide](../guides/stage-3-reproduction.md): commands, fixed design, reuse rules and interpretation.
 
-The canonical collector is stage3_generation.py. It pins the digest and dataset,
+The canonical collector is scripts/stage3_generation.py. It pins the digest and dataset,
 verifies exact originals, saves resumable prompt-level results and rejects
-incompatible resume files. The older compare_usage.py remains an independent-pair
-utility; it now rejects explicitly excluded inputs. stage3_report.py produces
+incompatible resume files. The older scripts/compare_usage.py remains an independent-pair
+utility; it now rejects explicitly excluded inputs. scripts/stage3_report.py produces
 comparisons only after the complete generation plan is present.
 
 ## Verification and limits

@@ -1,7 +1,7 @@
 import hashlib
 import unittest
 
-from coffe_stress import matched_jobs
+from scripts.coffe_stress import matched_jobs
 from scripts.coffe_stress_worker import evaluate, summarize
 
 

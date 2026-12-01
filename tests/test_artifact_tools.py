@@ -4,10 +4,10 @@ from pathlib import Path
 import tempfile
 import unittest
 
-import outcome_breakdown
+from scripts import outcome_breakdown
 import promptops
-import report
-import verify_humaneval_artifacts
+from scripts import report
+from scripts import verify_humaneval_artifacts
 
 
 def row(task, passed, tokens):

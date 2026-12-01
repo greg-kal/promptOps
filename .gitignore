@@ -8,7 +8,7 @@ __pycache__/
 .codex/
 .impeccable/config.local.json
 .impeccable/hook.cache.json
-runs/*
-!runs/judge-v4-fresh-holdout-v1-report.json
+runs/
 .DS_Store
 docs/presentation/project_checkpoint_presentation_GM.pdf
+/docs/project/final-report.tex

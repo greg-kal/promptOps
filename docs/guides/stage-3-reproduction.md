@@ -6,25 +6,25 @@ Do not change historical label files or protected harness files.
 
 ## Execution paths
 
-`stage3_judge_smoke.py` is the small live judge execution check. It uses
+`scripts/stage3_judge_smoke.py` is the small live judge execution check. It uses
 `equivalence-v2`, five actual model calls and two shortcuts. It saves exact
 requests/responses and does not calculate accuracy. Existing output is never
 overwritten; use a new output name in the script for an intentional new smoke run.
 Malformed responses, all verdict handling, truncation and network failures are
 covered separately by automated tests with simulated responses.
 
-`stage3_generation.py` is the canonical Stage 3 collector. It reuses Greg's
+`scripts/stage3_generation.py` is the canonical Stage 3 collector. It reuses Greg's
 `promptops.call_ollama`, preserving the full provider response via an opener
 wrapper. It verifies model digest, dataset hash, exact originals, screened input,
 and resume metadata. No token estimates or one-token probes are involved.
 
 ```sh
 python3 -m unittest discover -s tests
-python3 stage3_judge_smoke.py
-python3 stage3_generation.py --max-calls 2
+python3 -m scripts.stage3_judge_smoke
+python3 -m scripts.stage3_generation --max-calls 2
 # Inspect the saved original/compress_doc pilot pair before continuing:
-python3 stage3_generation.py
-python3 stage3_report.py
+python3 -m scripts.stage3_generation
+python3 -m scripts.stage3_report
 ```
 
 The collector is resumable. Already recorded calls, including failures, are not

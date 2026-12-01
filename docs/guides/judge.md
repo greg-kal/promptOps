@@ -14,9 +14,9 @@ The Week 1 implementation now includes operator definitions, a rewrite generator
 
 `--force-llm` sends identical pairs through Ollama as well, so calibration speed/accuracy cannot be artificially improved by the identity shortcut. Signature violations still stop at the structural gate. No generated code is executed. Response-scope instructions are treated as separate from required function behavior; new mandatory runtime constraints can change the specification.
 
-`make_label_set.py` makes a reproducible seed-0 sample and deduplicates identical pairs. Operator names and model decisions are excluded from the review rows to reduce reviewer bias. The `sample_kind` field still reveals whether a pair is synthetic, so this is partial blinding. Optional synthetic controls add a contradictory requirement to the description while leaving protected code intact. They remain **unlabeled** and are not evidence about performance on natural rewrites.
+`scripts/make_label_set.py` makes a reproducible seed-0 sample and deduplicates identical pairs. Operator names and model decisions are excluded from the review rows to reduce reviewer bias. The `sample_kind` field still reveals whether a pair is synthetic, so this is partial blinding. Optional synthetic controls add a contradictory requirement to the description while leaving protected code intact. They remain **unlabeled** and are not evidence about performance on natural rewrites.
 
-`eval_judge.py` joins saved predictions to the exact reviewed pairs and reports coverage, conditional accuracy, confusion counts, precision/recall/F1, false acceptance of changed pairs, and measured mean/median/p95 latency. It rejects duplicate/mismatched pairs and gold labels without a human reviewer. Unlabeled or human-uncertain examples do not enter binary accuracy. Missing predictions, abstentions, and errors are reported. Shortcut and Ollama latencies are separated. The first model call can include model loading; report it rather than calling it steady-state speed.
+`scripts/eval_judge.py` joins saved predictions to the exact reviewed pairs and reports coverage, conditional accuracy, confusion counts, precision/recall/F1, false acceptance of changed pairs, and measured mean/median/p95 latency. It rejects duplicate/mismatched pairs and gold labels without a human reviewer. Unlabeled or human-uncertain examples do not enter binary accuracy. Missing predictions, abstentions, and errors are reported. Shortcut and Ollama latencies are separated. The first model call can include model loading; report it rather than calling it steady-state speed.
 
 ## Setup and run
 
@@ -25,7 +25,7 @@ Run from the repository root with Python 3.10+. The three judge scripts use the 
 ```bash
 ollama pull qwen2.5-coder:14b
 # Start ollama serve if the local server is not already running.
-python make_label_set.py --variants data/variants.jsonl \
+python -m scripts.make_label_set --variants data/variants.jsonl \
   --limit 20 --controls 5 --seed 0 --out runs/judge-review.jsonl
 python judge.py --variants runs/judge-review.jsonl --force-llm \
   --out runs/judge-predictions.jsonl
@@ -41,12 +41,12 @@ Copy the review file into another new file, then manually fill each row's fields
 Use `uncertain` when you cannot defend either binary label. Do not copy the model's answer into the gold-label field. To reduce bias, label before inspecting predictions, preferably with two independent reviewers and adjudication of disagreement.
 
 ```bash
-python eval_judge.py --labels runs/judge-review-labeled.jsonl \
+python -m scripts.eval_judge --labels runs/judge-review-labeled.jsonl \
   --predictions runs/judge-predictions.jsonl --out runs/judge-report.json
 python -m unittest discover -s tests -v
 ```
 
-For an already-frozen CSV holdout, use `evaluate_frozen_holdout.py` instead of
+For an already-frozen CSV holdout, use `scripts/evaluate_frozen_holdout.py` instead of
 the calibration splitter. It verifies the locked source and judge hashes,
 checks immutable fields by pair ID, requires matching `label` and `final_label`,
 preflights the pinned model digest, and refuses to overwrite any output. It
@@ -58,7 +58,7 @@ The completed `judge-v4-fresh-holdout-v1` run used
 `ledger-counterexample-audit-v4` and `qwen2.5-coder:14b` digest
 `9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849`.
 The exact submitted CSV is preserved as
-`data/judge-v4-fresh-holdout-v1-labeled.csv`; duplicate review-column names in
+`data/judge-v4-fresh-holdout-v1/labels.csv`; duplicate review-column names in
 that export are resolved by taking the final occurrence. The duplicated reviewer
 columns preserve `G` and `M`, and the final label is attributed to their combined
 two-person review (`GM`). The evaluator accepted 20/60 rows and 0/30 human-changed rows, with no

@@ -11,7 +11,7 @@ From the PromptOps root with Docker Desktop running and the pinned EvalPlus
 image installed, run:
 
 ```bash
-python3 coffe_stress.py --output-dir runs/coffe-humaneval-stress-v1
+python3 -m scripts.coffe_stress --output-dir runs/coffe-humaneval-stress-v1
 ```
 
 The runner verifies the frozen Qwen HumanEval+ artifacts, then matches tasks

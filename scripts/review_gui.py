@@ -13,7 +13,8 @@ import threading
 from urllib.parse import parse_qs, urlparse
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = Path(__file__).with_name("gui")
 REVIEW_FILES = {'Greg': 'reviews-greg.jsonl', 'Max': 'reviews-max.jsonl'}
 
 
@@ -140,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
             assets = {'/': ('index.html', 'text/html; charset=utf-8'), '/app.js': ('app.js', 'text/javascript; charset=utf-8'), '/style.css': ('style.css', 'text/css; charset=utf-8')}
             if path.path in assets:
                 name, mime = assets[path.path]
-                return self.send((ROOT / 'gui' / name).read_bytes(), content_type=mime)
+                return self.send((ASSETS / name).read_bytes(), content_type=mime)
             return self.send({'error': 'Not found'}, 404)
         except ValueError as exc:
             return self.send({'error': str(exc)}, 400)

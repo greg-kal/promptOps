@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-import compare_usage
+from scripts import compare_usage
 
 
 class UsageTests(unittest.TestCase):
@@ -28,9 +28,9 @@ class AlignmentTests(unittest.TestCase):
     def test_defaults_match_gregs_checked_in_pilot(self):
         import json
         from pathlib import Path
-        import operators
+        from scripts import operators
         import judge
-        import rewrite
+        from scripts import rewrite
         config = json.loads((Path(__file__).resolve().parents[1] / 'data/pilot_config.json').read_text())
         args = compare_usage.parser().parse_args(['--variants', 'input.jsonl', '--out', 'output.jsonl'])
         self.assertEqual(args.model, config['model']['name'])

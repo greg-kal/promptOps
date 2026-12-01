@@ -10,7 +10,7 @@ import tempfile
 from urllib.request import urlopen
 
 import promptops
-import verify_humaneval_artifacts
+from scripts import verify_humaneval_artifacts
 
 
 COFFE_FILES = {
@@ -18,7 +18,7 @@ COFFE_FILES = {
     "stressful_testcases.json": "0fcefc0e69fba1aac29ee95e737e6df4b32a57b6712586aeb337de140672fd0b",
 }
 CACHE = Path(".cache/coffe") / promptops.COFFE_REVISION
-WORKER = Path(__file__).resolve().parent / "scripts/coffe_stress_worker.py"
+WORKER = Path(__file__).with_name("coffe_stress_worker.py")
 SEED = 0
 TIMEOUT_SECONDS = 10
 
