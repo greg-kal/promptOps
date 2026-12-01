@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small Phase 1 harness for sampling, generation, logging, and safe evaluation."""
+"""Chat with a local model, preview prompt edits, or run the PromptOps benchmark harness."""
 
 from __future__ import annotations
 
@@ -822,8 +822,12 @@ def command_preview(args) -> None:
 
 
 def parser() -> argparse.ArgumentParser:
+    from scripts import agent_chat
+
     root = argparse.ArgumentParser(description=__doc__)
     commands = root.add_subparsers(dest="command", required=True)
+
+    agent_chat.add_command(commands)
 
     preview = commands.add_parser("preview", help="preview deterministic edits; no model call")
     preview.add_argument("--model", choices=("qwen2.5-coder:14b", "llama3.1:8b"), required=True)

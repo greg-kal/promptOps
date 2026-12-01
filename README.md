@@ -2,6 +2,46 @@
 
 PromptOps is the Kalman–Kemper CS 329M project on a machine-programming question: can a code-generation prompt be treated as a specification, rewritten by a simple fixed “pass,” and still produce code with equivalent correctness while using fewer tokens? The repository contains the prompt transforms, local generation and EvalPlus harness, human-review evidence, semantic-judge experiments, and paired analyses used to answer that question.
 
+## Talk to an agent from the terminal
+
+Install from this checkout with Python 3.10+ in a virtual environment. The installed `chat` command works from any directory. For live replies, start Ollama (`ollama serve` if it is not already running) and use an installed model. Run `ollama list` to see your models or `ollama pull qwen2.5-coder:14b` to download the default.
+
+```bash
+python -m pip install -e .
+promptops chat "Help me plan a small CLI project."
+promptops chat --task python "Write a function to count unique words."
+promptops chat --task explain "Why does list.sort() return None?"
+promptops chat --task review --file my_function.py
+cat my_function.py | promptops chat --task explain
+promptops chat --model llama3.1:8b
+```
+
+The last command opens an interactive conversation. Type follow-ups, `/reset` to clear the conversation, or `/exit` to leave. History lives in memory for that session. For multiline input, pipe text or use `--file`. Answers go to stdout and status goes to stderr, so `promptops chat --task review --file my_function.py > review.md` saves just the answer. The CLI sends messages to the configured Ollama server and displays its text replies. Files are included only when supplied as input. Set `PROMPTOPS_OLLAMA_BASE_URL` to use another Ollama server.
+
+To see exactly what a model would receive offline:
+
+```bash
+promptops chat --dry-run --task python "Write a function to count unique words."
+```
+
+This prints `Count unique words.` to stdout and shows the system instruction, model, and applied rule on stderr.
+
+### Which tasks have evidence?
+
+| Task | Live CLI behavior | Evidence |
+| --- | --- | --- |
+| Single-turn Python function writing | For the two studied model names, the Python mode can shorten an initial “Write a [Python] function to …” instruction. It preserves the rest of the request. | Over 358 paired MBPP+ tasks, prefix compression reduced total generation tokens by 2.36% on Qwen 2.5 Coder 14B and 2.76% on Llama 3.1 8B. Pass counts moved from 264 to 262 and from 220 to 220. The prefix applied to 307 tasks. |
+| Code explanation and code review | Sends the user's wording with an explanation or review instruction. Replies may include prose, examples, and code. | These tasks need their own quality and token evaluations. |
+| General questions, later chat turns, or other model names | Sends the user's wording as supplied. | The study measured single-turn Python function generation. Multi-turn quality, context retention, and transfer to other models remain open. |
+
+The benchmark used pinned model builds, fixed decoding settings, and a code-only generation instruction. Live conversations use chat messages and task-specific instructions that allow the requested output. Token savings on an individual chat are unmeasured. The function-only suffix stays in the experimental benchmark preview. From the repository root, run `promptops preview --model qwen2.5-coder:14b --task MBPP/100 --experimental-selection` to replay its saved code, usage, and test verdicts. The separate HumanEval+ suffix result was exploratory, Qwen-only, with 161 matched tasks and no human semantic review.
+
+### What would make live chat robust?
+
+1. **Evaluate the actual chat path.** Pin the model digests and generation settings, freeze fresh tasks, and compare original and edited requests through the chat endpoint. Measure input and output tokens, truncation, and paired test results. Include prompts asking for helpers, tests, or an explanation. The existing human review covers 59 prefix edits, with one reviewer resolving all 21 disagreements.
+2. **Define success for each task.** Use executable tests for Python functions, known defects and false-positive counts for reviews, and a factual-accuracy and coverage rubric for explanations. Enable new edits only after they clear task-specific quality and meaning-preservation checks.
+3. **Exercise real conversations.** Test multiple installed model versions, unavailable servers, slow replies, and long histories against live Ollama. Add a context-budget policy with visible truncation or rejection before promising reliable long sessions.
+
 ## Where we are and why we pivoted
 
 ### Confirmatory result
