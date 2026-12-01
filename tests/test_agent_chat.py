@@ -61,7 +61,8 @@ class ChatTests(unittest.TestCase):
         self.assertEqual(output, body["message"]["content"] + "\n")
 
     def test_interactive_history_success_failure_and_reset(self):
-        with patch.object(agent_chat, "reply", side_effect=["first", RuntimeError("offline"), "third", "fresh"]) as send:
+        with patch.object(agent_chat, "reply", side_effect=[agent_chat.Reply("first", 1, 2, "stop"), RuntimeError("offline"),
+                                                        agent_chat.Reply("third", 1, 2, "stop"), agent_chat.Reply("fresh", 1, 2, "stop")]) as send:
             output, errors = self.invoke(["--task", "python"],
                 "Write a function to count.\nfailed\nWrite a function to explain.\n/reset\nWrite a function to restart.\n/exit\n", True)
         self.assertEqual(output, "first\nthird\nfresh\n")
@@ -69,6 +70,27 @@ class ChatTests(unittest.TestCase):
         self.assertEqual([m["content"] for m in send.call_args_list[2].args[1][1:]],
                          ["Count.", "first", "Write a function to explain."])
         self.assertEqual([m["content"] for m in send.call_args_list[3].args[1][1:]], ["Restart."])
+
+    def test_compare_matches_settings_and_uses_reported_counts(self):
+        with patch.object(agent_chat, "reply", side_effect=[
+            agent_chat.Reply("a", 12, 23, "stop"), agent_chat.Reply("b", 9, 29, "stop"),
+        ]) as send:
+            out, err = self.invoke(["--compare", "--task", "python", "--deliver", "function+tests",
+                                    "Write a function to count words."])
+        first, second = [entry.args for entry in send.call_args_list]
+        self.assertEqual(first[2], second[2])
+        self.assertEqual(first[1][0], second[1][0])
+        self.assertIn("executable tests", first[1][0]["content"])
+        self.assertEqual(second[1][-1]["content"], "Count words.")
+        self.assertIn("Prepared reply", out)
+        self.assertIn("+3 total tokens", err)
+
+    def test_comparison_reuses_unchanged_prompt_and_reports_missing_stats(self):
+        with patch.object(agent_chat, "reply", return_value=agent_chat.Reply("a", None, 2, "stop")) as send:
+            _, err = self.invoke(["--compare", "Hello"])
+        send.assert_called_once()
+        self.assertIn("total=unavailable", err)
+        self.assertIn("reused original", err)
 
     def test_invalid_backend_reply_fails_single_request(self):
         with patch("urllib.request.urlopen", return_value=io.BytesIO(b'{"message": {}}')):

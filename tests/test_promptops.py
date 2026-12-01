@@ -128,11 +128,22 @@ class HarnessTests(unittest.TestCase):
         self.assertNotEqual(promptops.seeded_shuffle(rows, 42), promptops.seeded_shuffle(rows, 43))
         self.assertEqual(sorted(promptops.seeded_shuffle(rows, 42)), rows)
 
-    def test_progress_format(self):
+    def test_progress_prints_at_start_interval_and_finish(self):
         output = io.StringIO()
         with redirect_stdout(output):
-            promptops.print_progress(10, 20, 2)
-        self.assertEqual(output.getvalue(), "\r50% complete | 2/20 failed")
+            promptops.print_progress(0, 500, 0)
+            promptops.print_progress(10, 500, 2)
+            promptops.print_progress(250, 500, 2)
+            promptops.print_progress(500, 500, 3)
+        self.assertEqual(output.getvalue(),
+                         "\r0% complete | 0/500 failed\r50% complete | 2/500 failed\r100% complete | 3/500 failed\n")
+
+    def test_progress_reports_a_batch_crossing_an_interval(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            promptops.print_progress(260, 358, 2, previous=240)
+            promptops.print_progress(280, 358, 3, previous=260)
+        self.assertEqual(output.getvalue(), "\r73% complete | 2/358 failed")
 
     def test_extract_code_removes_markdown_fence(self):
         self.assertEqual(promptops.extract_code("```python\ndef f():\n    return 1\n```"), "def f():\n    return 1")
@@ -369,6 +380,19 @@ class HarnessTests(unittest.TestCase):
             self.assertIn("permission denied", promptops.read_jsonl(args.output)[0]["execution_error"])
 
     def test_unbatched_worker_crash_recovers_both_halves(self):
+        self.check_worker_crash_recovery(stalled=False)
+
+    def test_worker_crash_in_logs_triggers_recovery_before_eof(self):
+        self.check_worker_crash_recovery(stalled=True)
+
+    def check_worker_crash_recovery(self, *, stalled):
+        class StalledLogs(io.StringIO):
+            def __next__(self):
+                line = self.readline()
+                if not line:
+                    raise AssertionError("waited for more output after the worker crashed")
+                return line
+
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)
             runs = folder / "runs.jsonl"
@@ -377,6 +401,15 @@ class HarnessTests(unittest.TestCase):
                 for i in (1, 2)
             ])
             calls = []
+            stopped = []
+
+            def fake_run(command, **_):
+                if command[1] == "kill":
+                    self.assertTrue(stalled)
+                    self.assertEqual(len(calls), 1)
+                    self.assertEqual(command[2], calls[0][calls[0].index("--name") + 1])
+                    stopped.append(command[2])
+                return Mock(returncode=0)
 
             def fake_popen(command, **_):
                 calls.append(command)
@@ -386,6 +419,14 @@ class HarnessTests(unittest.TestCase):
                     result = {"eval": {row["task_id"]: [{"base_status": "pass", "plus_status": "pass"}]
                                        for row in samples}}
                     (batch_dir / "samples_eval_results.json").write_text(json.dumps(result))
+                elif stalled:
+                    def wait(timeout):
+                        self.assertTrue(stopped, "Docker was not stopped before waiting")
+                        self.assertEqual(timeout, 10)
+                        return 137
+
+                    return Mock(stdout=StalledLogs("concurrent.futures.process.BrokenProcessPool: worker died\n"),
+                                wait=wait)
                 return Mock(stdout=io.StringIO(""), wait=Mock(return_value=137 if len(calls) == 1 else 0))
 
             args = promptops.parser().parse_args([
@@ -393,14 +434,15 @@ class HarnessTests(unittest.TestCase):
                 "--work-dir", str(folder / "work"), "--output", str(folder / "out.jsonl"),
             ])
             with patch("promptops.docker_cli", return_value="docker"), \
-                 patch("promptops.subprocess.run", return_value=Mock(returncode=0)), \
+                 patch("promptops.subprocess.run", side_effect=fake_run), \
                  patch("promptops.subprocess.Popen", side_effect=fake_popen), \
                  patch("promptops.load_dataset"), patch("promptops.write_dataset_subset"):
                 with redirect_stdout(io.StringIO()):
                     promptops.command_evaluate(args)
             self.assertEqual(len(calls), 3)
-            self.assertEqual({row["task_id"] for row in promptops.read_jsonl(folder / "out.jsonl")},
-                             {"Mbpp/1", "Mbpp/2"})
+            self.assertEqual(len(stopped), int(stalled))
+            self.assertEqual([(row["task_id"], row["passed"]) for row in promptops.read_jsonl(args.output)],
+                             [("Mbpp/1", True), ("Mbpp/2", True)])
 
     def test_docker_evaluation_disables_network(self):
         command = promptops.docker_eval_command(

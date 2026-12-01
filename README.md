@@ -26,6 +26,34 @@ promptops chat --dry-run --task python "Write a function to count unique words."
 
 This prints `Count unique words.` to stdout and shows the system instruction, model, and applied rule on stderr.
 
+### Measure a live request
+
+```bash
+promptops chat --task python --deliver function+tests --stats "Write a function to count words."
+promptops chat --task python --deliver function --compare "Write a function to count words."
+```
+
+`--stats` reports Ollama's input, output, and total tokens to stderr. `--compare` runs the original and prepared text separately with the same system instruction, model, seed 0, temperature 0, and 1,024-token output cap. It prints both replies and the signed token difference. If the messages match, it sends one request. A truncated reply is flagged. The optional Python deliverables are `function`, `function+tests`, and `function+explanation`. Live comparisons measure cost and display the answers. The batch evaluator below tests generated functions.
+
+### Replicate on three more models and evaluate chat
+
+From the repo root, with Ollama, Docker, and the project's pinned EvalPlus image available:
+
+```bash
+python3 -m scripts.model_expansion --pull
+python3 -m scripts.model_expansion --protocol chat
+```
+
+The first command runs Qwen2.5-Coder 7B, Gemma 2 2B, and Mistral 7B sequentially. It fetches missing weights, records the installed digest, and uses the archived prompts for all 358 MBPP+ tasks: original, guarded prefix, function-only suffix, and the four historical controls. It makes 2,449 generation calls per model, reusing baseline verdicts on unchanged prompts. Models can be run separately with `--model TAG`. To install the evaluator image if missing:
+
+```bash
+docker pull --platform linux/amd64 "$(python3 -c 'import promptops; print(promptops.DEFAULT_EVALPLUS_IMAGE)')"
+```
+
+The second command evaluates the chat comparison on Qwen 14B and Llama 8B, the two models currently eligible for the live prefix policy. It uses 24 seeded tasks from the existing MBPP+ development pool, removes only the outer benchmark wrapper and surrounding whitespace, and sends the function-only deliverable using the same preparation, message builder, chat transport, and decoding settings as the interactive tool's one-shot comparison. It tests the extracted programs with EvalPlus and retains the full chat replies. This is a transfer check from the benchmark endpoint to chat on familiar tasks. Quality of user-requested explanations or tests needs a separate evaluation.
+
+Add `--plan` to either command to verify the archived inputs and print call counts offline. Run the same command again to resume. Per-model checkpoints and outputs live under `runs/model-expansion/{generate,chat}/`. Each `summary.json` reports baseline and variant passes, improvements, regressions, the paired 90% correctness interval, and token changes with paired bootstrap intervals. The original ±10 percentage-point correctness margin is unchanged. Comparisons are within model. Experimental results do not automatically change the chat policy.
+
 ### Which tasks have evidence?
 
 | Task | Live CLI behavior | Evidence |
