@@ -649,7 +649,7 @@ def bisect_batch(batch):
     return batch[:middle], batch[middle:]
 
 
-def command_evaluate(args) -> None:
+def command_evaluate(args, *, show_progress: bool = True) -> None:
     if args.output.exists():
         raise FileExistsError(f"refusing to overwrite {args.output}")
     records = variant_records(args.runs, args.variant_id, args.dataset)
@@ -683,8 +683,9 @@ def command_evaluate(args) -> None:
     pending = deque((batch, f"{number:04d}") for number, batch in enumerate(batches, 1))
     batched = args.batch_size is not None
     canonical = []
-    print_progress(0, len(records), 0)
-    print()
+    if show_progress:
+        print_progress(0, len(records), 0)
+        print()
 
     while pending:
         batch, batch_label = pending.popleft()
@@ -698,8 +699,9 @@ def command_evaluate(args) -> None:
         ]
         if not batch_samples:
             canonical.extend(canonical_records(batch))
-            print_progress(len(canonical), len(records), sum(row["passed"] is not True for row in canonical),
-                           previous=previous)
+            if show_progress:
+                print_progress(len(canonical), len(records), sum(row["passed"] is not True for row in canonical),
+                               previous=previous)
             continue
         samples_path = batch_dir / "samples.jsonl"
         write_jsonl(samples_path, batch_samples)
@@ -773,11 +775,13 @@ def command_evaluate(args) -> None:
                 raise RuntimeError(error)
             evaluation = json.loads(result_path.read_text(encoding="utf-8"))
             canonical.extend(canonical_records(batch, evaluation=evaluation))
-        print_progress(len(canonical), len(records), sum(row["passed"] is not True for row in canonical),
-                       previous=previous)
+        if show_progress:
+            print_progress(len(canonical), len(records), sum(row["passed"] is not True for row in canonical),
+                           previous=previous)
 
     write_jsonl(args.output, canonical)
-    print(f"Wrote {len(records)} canonical records to {args.output}")
+    if show_progress:
+        print(f"Wrote {len(records)} canonical records to {args.output}")
 
 
 def command_preview(args) -> None:

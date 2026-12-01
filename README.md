@@ -54,6 +54,16 @@ The second command evaluates the chat comparison on Qwen 14B and Llama 8B, the t
 
 Add `--plan` to either command to verify the archived inputs and print call counts offline. Run the same command again to resume. Per-model checkpoints and outputs live under `runs/model-expansion/{generate,chat}/`. Each `summary.json` reports baseline and variant passes, improvements, regressions, the paired 90% correctness interval, and token changes with paired bootstrap intervals. The original ±10 percentage-point correctness margin is unchanged. Comparisons are within model. Experimental results do not automatically change the chat policy.
 
+To run just Gemma and Mistral overnight on macOS with the laptop plugged in and open:
+
+```bash
+mkdir -p runs/model-expansion
+caffeinate -i python3 -u -m scripts.model_expansion --pull \
+  --model gemma2:2b --model mistral:7b 2>&1 | tee -a runs/model-expansion/overnight.log
+```
+
+The patched evaluator stops a container when EvalPlus reports a broken worker pool and retries in smaller batches. Each generation is committed to `calls.sqlite` and each completed 50-sample scoring batch is saved under `<arm>-batches/`. A restart with the same command reuses those files and any complete `*-canonical.jsonl` arms. The model is done when its `summary.json` path appears. Keep the per-model directories under `runs/model-expansion/generate/` to resume or reproduce the results. Git ignores `runs/`; publishing results requires copying them to a tracked location.
+
 ### Which tasks have evidence?
 
 | Task | Live CLI behavior | Evidence |

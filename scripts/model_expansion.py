@@ -18,6 +18,7 @@ from scripts import agent_chat, deterministic_ops, report, sensitivity
 
 MODELS = ("qwen2.5-coder:7b", "gemma2:2b", "mistral:7b")
 SEED = 161803
+SCORE_BATCH_SIZE = 50
 MANIFEST = Path("data/confirmatory_mbpp_manifest.json")
 DATA = Path("data/deterministic")
 
@@ -111,32 +112,50 @@ def collect(protocol, model, digest, dataset_hash, jobs, folder, system):
         db.close()
 
 
+def score_batch(rows, arm, path):
+    expected = {r["task_id"] for r in rows}
+    if not path.exists():
+        with tempfile.TemporaryDirectory(dir=path.parent) as scratch:
+            temp = Path(scratch)
+            promptops.write_jsonl(temp / "rows.jsonl", rows)
+            args = promptops.parser().parse_args([
+                "evaluate", "--dataset", "mbpp_plus", "--variant-id", arm, "--runs", str(temp / "rows.jsonl"),
+                "--output", str(temp / "scores.jsonl"), "--work-dir", str(temp / "eval"),
+                "--memory", "4g", "--pids-limit", "512", "--batch-size", str(SCORE_BATCH_SIZE),
+            ])
+            args.run(args, show_progress=False)
+            scores = promptops.read_jsonl(args.output)
+            validate_scores(scores, expected)
+            args.output.replace(path)
+            return scores
+    scores = promptops.read_jsonl(path)
+    validate_scores(scores, expected)
+    return scores
+
+
 def score(rows, arm, folder):
     path = folder / f"{arm}-canonical.jsonl"
     expected = {r["task_id"] for r in rows}
     if not expected:
         return []
     if not path.exists():
+        usable = [r for r in rows if r["generated_code"]]
+        scores = [{**r, "base_status": "empty_output", "plus_status": "empty_output",
+                   "base_passed": False, "passed": False} for r in rows if not r["generated_code"]]
+        checkpoints = folder / f"{arm}-batches"
+        checkpoints.mkdir(exist_ok=True)
+        print(f"Scoring {arm}: {len(rows)} tasks", flush=True)
+        for start in range(0, len(usable), SCORE_BATCH_SIZE):
+            previous = len(scores)
+            batch = usable[start:start + SCORE_BATCH_SIZE]
+            scores.extend(score_batch(batch, arm, checkpoints / f"{start // SCORE_BATCH_SIZE + 1:04d}.jsonl"))
+            promptops.print_progress(len(scores), len(rows), sum(not r["passed"] for r in scores),
+                                     previous=previous)
+        if not usable:
+            promptops.print_progress(len(scores), len(rows), len(scores))
+        validate_scores(scores, expected)
         with tempfile.TemporaryDirectory(dir=folder) as scratch:
-            temp = Path(scratch)
-            usable = [r for r in rows if r["generated_code"]]
-            promptops.write_jsonl(temp / "rows.jsonl", usable)
-            args = promptops.parser().parse_args([
-                "evaluate", "--dataset", "mbpp_plus", "--variant-id", arm, "--runs", str(temp / "rows.jsonl"),
-                "--output", str(temp / "scores.jsonl"), "--work-dir", str(temp / "eval"),
-                "--memory", "4g", "--pids-limit", "512", "--batch-size", "50",
-            ])
-            scores = []
-            if usable:
-                args.run(args)
-                scores = promptops.read_jsonl(args.output)
-            for row in rows:
-                if not row["generated_code"]:
-                    scores.append({**row, "base_status": "empty_output", "plus_status": "empty_output",
-                                   "base_passed": False, "passed": False})
-
-            validate_scores(scores, expected)
-            complete = temp / "complete.jsonl"
+            complete = Path(scratch) / "complete.jsonl"
             promptops.write_jsonl(complete, scores)
             complete.replace(path)
     scores = promptops.read_jsonl(path)

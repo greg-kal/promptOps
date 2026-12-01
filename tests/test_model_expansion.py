@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import promptops
 from scripts import agent_chat, model_expansion as expansion
 
 
@@ -38,6 +39,30 @@ class ModelExpansionTests(unittest.TestCase):
             scores = expansion.score([row], "original", Path(temp))
             self.assertFalse(scores[0]["passed"])
             self.assertEqual(scores[0]["total_tokens"], 14)
+
+    def test_interrupted_scoring_reuses_completed_batches(self):
+        rows = [{"task_id": f"Mbpp/{i}", "variant_id": "original", "generated_code": "pass"}
+                for i in range(expansion.SCORE_BATCH_SIZE + 1)]
+        evaluated = []
+
+        def evaluate(args, *, show_progress):
+            batch = promptops.read_jsonl(args.runs)
+            evaluated.append([r["task_id"] for r in batch])
+            if len(evaluated) == 2:
+                raise KeyboardInterrupt
+            promptops.write_jsonl(args.output, [{**r, "passed": True} for r in batch])
+
+        with tempfile.TemporaryDirectory() as temp, patch.object(promptops, "command_evaluate", evaluate):
+            folder = Path(temp)
+            with self.assertRaises(KeyboardInterrupt):
+                expansion.score(rows, "original", folder)
+            self.assertTrue((folder / "original-batches" / "0001.jsonl").exists())
+            self.assertFalse((folder / "original-canonical.jsonl").exists())
+            scores = expansion.score(rows, "original", folder)
+            self.assertEqual(evaluated, [[r["task_id"] for r in rows[:-1]],
+                                         [rows[-1]["task_id"]], [rows[-1]["task_id"]]])
+            self.assertEqual(len(scores), len(rows))
+            self.assertTrue((folder / "original-canonical.jsonl").exists())
 
     def test_score_requires_a_verdict_for_every_record(self):
         with tempfile.TemporaryDirectory() as temp:
