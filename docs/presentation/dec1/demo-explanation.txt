@@ -1,0 +1,5 @@
+Write a function that returns the square of an integer. Return the function and a short explanation of how it works.
+def square(n: int) -> int:
+    pass
+assert square(3) == 9
+assert square(-2) == 4

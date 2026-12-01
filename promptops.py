@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import difflib
 from collections import defaultdict, deque
 import gzip
 import hashlib
@@ -16,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import time
+import tokenize
 import urllib.error
 import urllib.request
 import uuid
@@ -748,9 +750,92 @@ def command_evaluate(args) -> None:
     print(f"Wrote {len(records)} canonical records to {args.output}")
 
 
+def command_preview(args) -> None:
+    from scripts import deterministic_ops, operators, preview_selection as selection
+
+    ranking, sources, rows = {}, {}, {}
+    if args.dataset == "mbpp_plus" and not args.experimental_function_only:
+        ranking, sources, rows = selection.load_evidence(args.model)
+    task_id = None
+    if args.task:
+        task_id = "Mbpp/" + args.task.split("/", 1)[1] if args.task.lower().startswith("mbpp/") else args.task
+        if task_id not in sources:
+            raise ValueError(f"no saved MBPP+ task: {args.task}")
+        prompt = sources[task_id]
+    elif args.prompt_file is not None:
+        prompt = sys.stdin.read() if str(args.prompt_file) == "-" else args.prompt_file.read_text(encoding="utf-8")
+    else:
+        prompt = args.prompt
+    if not prompt.strip():
+        raise ValueError("prompt must not be empty")
+    if args.experimental_selection and args.dataset != "mbpp_plus":
+        raise ValueError("experimental selection requires MBPP+ evidence")
+    extra_output = selection.EXTRA_OUTPUT.search(prompt)
+    try:
+        rewritten = deterministic_ops.apply_compress_prefix(prompt, args.dataset)
+        reason = "Guarded prefix removed." if rewritten != prompt else "Unchanged: description does not start with 'Write a (python) function to '."
+    except (ValueError, SyntaxError, tokenize.TokenError, StopIteration):
+        rewritten = prompt
+        reason = "Unchanged: could not locate a safe editable description."
+    rule = selection.PREFIX if rewritten != prompt else "original"
+    candidates = {"original": prompt}
+    if args.experimental_function_only:
+        rewritten = deterministic_ops.apply_scope_limit(rewritten, args.dataset)
+        rule = selection.SUFFIX
+        reason = "Experimental: scope_limit_v1 was explicitly requested and may conflict with output requirements."
+    elif ranking and rule != "original":
+        candidates[selection.PREFIX] = rewritten
+        if args.experimental_selection and not extra_output:
+            suffix = deterministic_ops.apply_scope_limit(prompt, args.dataset)
+            if suffix != prompt:
+                candidates[selection.SUFFIX] = suffix
+        rule = next(rule for rule, (_, _, _, _, equivalent) in ranking.items()
+                    if rule in candidates and (rule == "original" or equivalent))
+        rewritten = candidates[rule]
+        reason = "Lowest aggregate tokens among eligible rules under the MBPP+ paired ±10 percentage-point correctness margin."
+    if not operators.check_signature_preserved(prompt, rewritten, args.dataset):
+        raise ValueError("rewrite changed protected content")
+    print(f"Model: {args.model}\nSelected rule: {rule}\n{reason}")
+    if ranking:
+        review = "Original retained." if rule == "original" else (
+            "Experimental suffix." if rule == selection.SUFFIX else "Guarded prefix with incomplete population review.")
+        print(f"Semantic eligibility: {review}")
+        if args.experimental_selection and extra_output:
+            print("Suffix excluded by the wording heuristic for additional output.")
+    if extra_output:
+        print(f'Generation system instruction: "{INSTRUCTIONS}"')
+        if not args.experimental_function_only:
+            print("The preview preserves the task's output request in the prompt.")
+        print("The code-only system instruction can suppress separate prose. If requested, generation of an explanation is unverified.")
+    for line in difflib.unified_diff(prompt.splitlines(), rewritten.splitlines(), fromfile="original", tofile="rewritten", lineterm=""):
+        print(line)
+    if ranking and task_id is None:
+        task_id = next((key for key, value in sources.items() if value == prompt), None)
+    if task_id:
+        print("\nAggregate MBPP+ ranking by input + output tokens (358 paired tasks, 90% CI, ±10 pp margin):")
+        for name, (total, passed, low, high, equivalent) in ranking.items():
+            print(f"  {name}: {total:,} tokens, {passed}/358, CI [{low * 100:+.2f}, {high * 100:+.2f}] pp, "
+                  f"within margin: {'yes' if equivalent else 'no'}, "
+                  f"eligible for preview: {'yes' if name in candidates else 'no'}")
+        selection.print_replay(args.model, task_id, rule, prompt, rewritten, rows)
+    print("\nResult:\n" + rewritten)
+
+
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(description=__doc__)
     commands = root.add_subparsers(dest="command", required=True)
+
+    preview = commands.add_parser("preview", help="preview deterministic edits; no model call")
+    preview.add_argument("--model", choices=("qwen2.5-coder:14b", "llama3.1:8b"), required=True)
+    source = preview.add_mutually_exclusive_group(required=True)
+    source.add_argument("--prompt")
+    source.add_argument("--prompt-file", type=Path, help="UTF-8 prompt file, or - for multiline stdin")
+    source.add_argument("--task", help="replay a saved MBPP+ task such as MBPP/100")
+    preview.add_argument("--dataset", choices=("mbpp_plus", "humaneval_plus"), default="mbpp_plus")
+    mode = preview.add_mutually_exclusive_group()
+    mode.add_argument("--experimental-selection", action="store_true", help="let the selector consider the function-only suffix")
+    mode.add_argument("--experimental-function-only", action="store_true", help="explicitly append the suffix after prefix preview")
+    preview.set_defaults(run=command_preview)
 
     sample = commands.add_parser("sample", help="create a deterministic task manifest")
     sample.add_argument("--dataset", choices=("mbpp_plus", "humaneval_plus"), default="mbpp_plus")
