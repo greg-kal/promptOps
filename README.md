@@ -2,6 +2,84 @@
 
 PromptOps is the Kalman–Kemper CS 329M project on a machine-programming question: can a code-generation prompt be treated as a specification, rewritten by a simple fixed “pass,” and still produce code with equivalent correctness while using fewer tokens? The repository contains the prompt transforms, local generation and EvalPlus harness, human-review evidence, semantic-judge experiments, and paired analyses used to answer that question.
 
+## Talk to an agent from the terminal
+
+Install from this checkout with Python 3.10+ in a virtual environment. The installed `chat` command works from any directory. For live replies, start Ollama (`ollama serve` if it is not already running) and use an installed model. Run `ollama list` to see your models or `ollama pull qwen2.5-coder:14b` to download the default.
+
+```bash
+python -m pip install -e .
+promptops chat "Help me plan a small CLI project."
+promptops chat --task python "Write a function to count unique words."
+promptops chat --task explain "Why does list.sort() return None?"
+promptops chat --task review --file my_function.py
+cat my_function.py | promptops chat --task explain
+promptops chat --model llama3.1:8b
+```
+
+The last command opens an interactive conversation. Type follow-ups, `/reset` to clear the conversation, or `/exit` to leave. History lives in memory for that session. For multiline input, pipe text or use `--file`. Answers go to stdout and status goes to stderr, so `promptops chat --task review --file my_function.py > review.md` saves just the answer. The CLI sends messages to the configured Ollama server and displays its text replies. Files are included only when supplied as input. Set `PROMPTOPS_OLLAMA_BASE_URL` to use another Ollama server.
+
+To see exactly what a model would receive offline:
+
+```bash
+promptops chat --dry-run --task python "Write a function to count unique words."
+```
+
+This prints `Count unique words.` to stdout and shows the system instruction, model, and applied rule on stderr.
+
+### Measure a live request
+
+```bash
+promptops chat --task python --deliver function+tests --stats "Write a function to count words."
+promptops chat --task python --deliver function --compare "Write a function to count words."
+```
+
+`--stats` reports Ollama's input, output, and total tokens to stderr. `--compare` runs the original and prepared text separately with the same system instruction, model, seed 0, temperature 0, and 1,024-token output cap. It prints both replies and the signed token difference. If the messages match, it sends one request. A truncated reply is flagged. The optional Python deliverables are `function`, `function+tests`, and `function+explanation`. Live comparisons measure cost and display the answers. The batch evaluator below tests generated functions.
+
+### Replicate on three more models and evaluate chat
+
+From the repo root, with Ollama, Docker, and the project's pinned EvalPlus image available:
+
+```bash
+python3 -m scripts.model_expansion --pull
+python3 -m scripts.model_expansion --protocol chat
+```
+
+The first command runs Qwen2.5-Coder 7B, Gemma 2 2B, and Mistral 7B sequentially. It fetches missing weights, records the installed digest, and uses the archived prompts for all 358 MBPP+ tasks: original, guarded prefix, function-only suffix, and the four historical controls. It makes 2,449 generation calls per model, reusing baseline verdicts on unchanged prompts. Models can be run separately with `--model TAG`. To install the evaluator image if missing:
+
+```bash
+docker pull --platform linux/amd64 "$(python3 -c 'import promptops; print(promptops.DEFAULT_EVALPLUS_IMAGE)')"
+```
+
+The second command evaluates the chat comparison on Qwen 14B and Llama 8B, the two models currently eligible for the live prefix policy. It uses 24 seeded tasks from the existing MBPP+ development pool, removes only the outer benchmark wrapper and surrounding whitespace, and sends the function-only deliverable using the same preparation, message builder, chat transport, and decoding settings as the interactive tool's one-shot comparison. It tests the extracted programs with EvalPlus and retains the full chat replies. This is a transfer check from the benchmark endpoint to chat on familiar tasks. Quality of user-requested explanations or tests needs a separate evaluation.
+
+Add `--plan` to either command to verify the archived inputs and print call counts offline. Run the same command again to resume. Per-model checkpoints and outputs live under `runs/model-expansion/{generate,chat}/`. Each `summary.json` reports baseline and variant passes, improvements, regressions, the paired 90% correctness interval, and token changes with paired bootstrap intervals. The original ±10 percentage-point correctness margin is unchanged. Comparisons are within model. Experimental results do not automatically change the chat policy.
+
+To run just Gemma and Mistral overnight on macOS with the laptop plugged in and open:
+
+```bash
+mkdir -p runs/model-expansion
+caffeinate -i python3 -u -m scripts.model_expansion --pull \
+  --model gemma2:2b --model mistral:7b 2>&1 | tee -a runs/model-expansion/overnight.log
+```
+
+The patched evaluator stops a container when EvalPlus reports a broken worker pool and retries in smaller batches. Each generation is committed to `calls.sqlite` and each completed 50-sample scoring batch is saved under `<arm>-batches/`. A restart with the same command reuses those files and any complete `*-canonical.jsonl` arms. The model is done when its `summary.json` path appears. Keep the per-model directories under `runs/model-expansion/generate/` to resume or reproduce the results. Git ignores `runs/`; publishing results requires copying them to a tracked location.
+
+### Which tasks have evidence?
+
+| Task | Live CLI behavior | Evidence |
+| --- | --- | --- |
+| Single-turn Python function writing | For the two studied model names, the Python mode can shorten an initial “Write a [Python] function to …” instruction. It preserves the rest of the request. | Over 358 paired MBPP+ tasks, prefix compression reduced total generation tokens by 2.36% on Qwen 2.5 Coder 14B and 2.76% on Llama 3.1 8B. Pass counts moved from 264 to 262 and from 220 to 220. The prefix applied to 307 tasks. |
+| Code explanation and code review | Sends the user's wording with an explanation or review instruction. Replies may include prose, examples, and code. | These tasks need their own quality and token evaluations. |
+| General questions, later chat turns, or other model names | Sends the user's wording as supplied. | The study measured single-turn Python function generation. Multi-turn quality, context retention, and transfer to other models remain open. |
+
+The benchmark used pinned model builds, fixed decoding settings, and a code-only generation instruction. Live conversations use chat messages and task-specific instructions that allow the requested output. Token savings on an individual chat are unmeasured. The function-only suffix stays in the experimental benchmark preview. From the repository root, run `promptops preview --model qwen2.5-coder:14b --task MBPP/100 --experimental-selection` to replay its saved code, usage, and test verdicts. The separate HumanEval+ suffix result was exploratory, Qwen-only, with 161 matched tasks and no human semantic review.
+
+### What would make live chat robust?
+
+1. **Evaluate the actual chat path.** Pin the model digests and generation settings, freeze fresh tasks, and compare original and edited requests through the chat endpoint. Measure input and output tokens, truncation, and paired test results. Include prompts asking for helpers, tests, or an explanation. The existing human review covers 59 prefix edits, with one reviewer resolving all 21 disagreements.
+2. **Define success for each task.** Use executable tests for Python functions, known defects and false-positive counts for reviews, and a factual-accuracy and coverage rubric for explanations. Enable new edits only after they clear task-specific quality and meaning-preservation checks.
+3. **Exercise real conversations.** Test multiple installed model versions, unavailable servers, slow replies, and long histories against live Ollama. Add a context-budget policy with visible truncation or rejection before promising reliable long sessions.
+
 ## Where we are and why we pivoted
 
 ### Confirmatory result

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small Phase 1 harness for sampling, generation, logging, and safe evaluation."""
+"""Chat with a local model, preview prompt edits, or run the PromptOps benchmark harness."""
 
 from __future__ import annotations
 
@@ -103,7 +103,13 @@ def seeded_shuffle(rows, seed: int) -> list:
     return rows
 
 
-def print_progress(completed: int, total: int, failed: int) -> None:
+PROGRESS_INTERVAL = 250
+
+
+def print_progress(completed: int, total: int, failed: int, *, previous: int | None = None) -> None:
+    previous = completed - 1 if previous is None else previous
+    if 0 < completed < total and previous // PROGRESS_INTERVAL == completed // PROGRESS_INTERVAL:
+        return
     percent = round(completed / total * 100)
     print(f"\r{percent}% complete | {failed}/{total} failed", end="\n" if completed == total else "", flush=True)
 
@@ -278,7 +284,7 @@ def ollama_model_info(model: str, opener=urllib.request.urlopen) -> dict:
     return info
 
 
-def call_ollama(prompt: str, model: str, max_output_tokens: int, opener=urllib.request.urlopen):
+def call_ollama(prompt: str, model: str, max_output_tokens: int, opener=urllib.request.urlopen, *, retain_empty=False):
     payload = {
         "model": model,
         "system": INSTRUCTIONS,
@@ -303,10 +309,10 @@ def call_ollama(prompt: str, model: str, max_output_tokens: int, opener=urllib.r
         raise RuntimeError(f"could not reach Ollama at {request.full_url}: {exc.reason}") from exc
 
     text = response.get("response", "")
-    if not text:
+    if not text and not retain_empty:
         raise RuntimeError("Ollama response contained no output text")
     generated_code = extract_code(text)
-    if not generated_code:
+    if not generated_code and not retain_empty:
         raise RuntimeError("Ollama response contained no code")
     input_tokens = response.get("prompt_eval_count")
     output_tokens = response.get("eval_count")
@@ -620,10 +626,13 @@ def docker_eval_command(
     docker: str = "docker",
     memory: str = "2g",
     pids_limit: int = 256,
+    *,
+    container_name: str | None = None,
 ) -> list[str]:
     evalplus_name = {"mbpp_plus": "mbpp", "humaneval_plus": "humaneval"}[dataset]
+    name_flags = ["--name", container_name] if container_name else []
     return [
-        docker, "run", "--rm", "--pull=never", "--platform=linux/amd64",
+        docker, "run", "--rm", *name_flags, "--pull=never", "--platform=linux/amd64",
         "--network=none", "--read-only", "--tmpfs", "/tmp:rw,nosuid,size=512m",
         "--cap-drop=ALL", "--security-opt=no-new-privileges",
         f"--memory={memory}", "--cpus=1", f"--pids-limit={pids_limit}",
@@ -640,7 +649,7 @@ def bisect_batch(batch):
     return batch[:middle], batch[middle:]
 
 
-def command_evaluate(args) -> None:
+def command_evaluate(args, *, show_progress: bool = True) -> None:
     if args.output.exists():
         raise FileExistsError(f"refusing to overwrite {args.output}")
     records = variant_records(args.runs, args.variant_id, args.dataset)
@@ -674,11 +683,13 @@ def command_evaluate(args) -> None:
     pending = deque((batch, f"{number:04d}") for number, batch in enumerate(batches, 1))
     batched = args.batch_size is not None
     canonical = []
-    print_progress(0, len(records), 0)
-    print()
+    if show_progress:
+        print_progress(0, len(records), 0)
+        print()
 
     while pending:
         batch, batch_label = pending.popleft()
+        previous = len(canonical)
         batch_dir = args.work_dir if not batched else args.work_dir / f"batch-{batch_label}"
         if batched:
             batch_dir.mkdir()
@@ -688,28 +699,48 @@ def command_evaluate(args) -> None:
         ]
         if not batch_samples:
             canonical.extend(canonical_records(batch))
-            print_progress(len(canonical), len(records), sum(row["passed"] is not True for row in canonical))
+            if show_progress:
+                print_progress(len(canonical), len(records), sum(row["passed"] is not True for row in canonical),
+                               previous=previous)
             continue
         samples_path = batch_dir / "samples.jsonl"
         write_jsonl(samples_path, batch_samples)
         run_cache = batch_dir / "evalplus-cache"
         run_cache.mkdir()
         write_dataset_subset(dataset_path, samples_path, run_cache / dataset_filename)
+        container_name = f"promptops-eval-{uuid.uuid4().hex}"
         process = subprocess.Popen(
-            docker_eval_command(args.dataset, batch_dir, args.image, docker, args.memory, args.pids_limit),
+            docker_eval_command(args.dataset, batch_dir, args.image, docker, args.memory, args.pids_limit,
+                                container_name=container_name),
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
         )
         process_output = []
+        worker_crash = False
         assert process.stdout is not None
-        while chunk := process.stdout.read(1):
-            if not batched:
-                print(chunk, end="", flush=True)
-            process_output.append(chunk)
-        returncode = process.wait()
+        with process.stdout:
+            for line in process.stdout:
+                if not batched:
+                    print(line, end="", flush=True)
+                process_output.append(line)
+                if line.startswith("concurrent.futures.process.BrokenProcessPool:"):
+                    # EvalPlus's progress thread can keep the container alive after this traceback.
+                    worker_crash = True
+                    try:
+                        stop = subprocess.run([docker, "kill", container_name], capture_output=True,
+                                              text=True, timeout=10)
+                    except subprocess.TimeoutExpired as exc:
+                        raise RuntimeError(f"timed out stopping evaluator container {container_name}") from exc
+                    if stop.returncode and "No such container" not in stop.stderr:
+                        raise RuntimeError(f"could not stop evaluator container {container_name}: {stop.stderr.strip()}")
+                    break
+        try:
+            returncode = process.wait(timeout=10) if worker_crash else process.wait()
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(f"Docker client did not exit after stopping evaluator container {container_name}") from exc
         error = "".join(process_output).strip()
-        if returncode:
+        if returncode or worker_crash:
             error = error or f"Docker exited with status {returncode}"
             worker_crash = "BrokenProcessPool" in error or returncode in (137, 139)
             if worker_crash and len(batch) > 1:
@@ -744,10 +775,13 @@ def command_evaluate(args) -> None:
                 raise RuntimeError(error)
             evaluation = json.loads(result_path.read_text(encoding="utf-8"))
             canonical.extend(canonical_records(batch, evaluation=evaluation))
-        print_progress(len(canonical), len(records), sum(row["passed"] is not True for row in canonical))
+        if show_progress:
+            print_progress(len(canonical), len(records), sum(row["passed"] is not True for row in canonical),
+                           previous=previous)
 
     write_jsonl(args.output, canonical)
-    print(f"Wrote {len(records)} canonical records to {args.output}")
+    if show_progress:
+        print(f"Wrote {len(records)} canonical records to {args.output}")
 
 
 def command_preview(args) -> None:
@@ -822,8 +856,12 @@ def command_preview(args) -> None:
 
 
 def parser() -> argparse.ArgumentParser:
+    from scripts import agent_chat
+
     root = argparse.ArgumentParser(description=__doc__)
     commands = root.add_subparsers(dest="command", required=True)
+
+    agent_chat.add_command(commands)
 
     preview = commands.add_parser("preview", help="preview deterministic edits; no model call")
     preview.add_argument("--model", choices=("qwen2.5-coder:14b", "llama3.1:8b"), required=True)
