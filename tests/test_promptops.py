@@ -19,6 +19,62 @@ class FakeResponse(io.BytesIO):
 
 
 class HarnessTests(unittest.TestCase):
+    def test_preview_preserves_demo_contracts_for_both_models(self):
+        folder = Path("docs/presentation/dec1")
+        for model in ("qwen2.5-coder:14b", "llama3.1:8b"):
+            for name in ("demo-prefix.txt", "demo-explanation.txt"):
+                path = folder / name
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    args = promptops.parser().parse_args(["preview", "--model", model, "--prompt-file", str(path)])
+                    args.run(args)
+                result = output.getvalue().split("\nResult:\n", 1)[1].rstrip("\n")
+                original = path.read_text().rstrip("\n")
+                if name == "demo-prefix.txt":
+                    self.assertEqual(result, original.replace("Write a function to find", "Find", 1))
+                    self.assertIn("returned as an integer.", result)
+                    self.assertIn("assert next_smallest_palindrome(99)==101", result)
+                else:
+                    self.assertEqual(result, original)
+                    self.assertIn("Unchanged:", output.getvalue())
+
+    def test_preview_stdin_and_experimental_suffix(self):
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO("Write a function to double an integer.")), redirect_stdout(output):
+            args = promptops.parser().parse_args(["preview", "--model", "llama3.1:8b", "--prompt-file", "-", "--experimental-function-only"])
+            args.run(args)
+        self.assertIn("Experimental: scope_limit_v1", output.getvalue())
+        self.assertIn("Return only the function, no explanation.", output.getvalue())
+
+    def test_preview_discloses_system_conflict_without_replay_for_explanation_prompt(self):
+        path = Path("docs/presentation/dec1/demo-explanation.txt")
+        for model in ("qwen2.5-coder:14b", "llama3.1:8b"):
+            for mode in ([], ["--experimental-selection"]):
+                output = io.StringIO()
+                with self.subTest(model=model, mode=mode), redirect_stdout(output):
+                    args = promptops.parser().parse_args(["preview", "--model", model, "--prompt-file", str(path), *mode])
+                    args.run(args)
+                    preview = output.getvalue()
+                    self.assertIn("Selected rule: original", preview)
+                    self.assertIn("preserves the task's output request", preview)
+                    self.assertIn(f'Generation system instruction: "{promptops.INSTRUCTIONS}"', preview)
+                    self.assertIn("generation of an explanation is unverified", preview)
+                    self.assertNotIn("Saved tokens:", preview)
+                    self.assertNotIn("Saved verdicts:", preview)
+                    self.assertEqual(preview.split("\nResult:\n", 1)[1], path.read_text() + "\n")
+
+    def test_preview_keeps_a_prose_request_when_prefix_applies(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            args = promptops.parser().parse_args([
+                "preview", "--model", "qwen2.5-coder:14b", "--experimental-selection",
+                "--prompt", "Write a function to double an integer. Include a short paragraph about the approach.",
+            ])
+            args.run(args)
+        self.assertIn("Selected rule: compress_prefix_v1", output.getvalue())
+        self.assertEqual(output.getvalue().split("\nResult:\n", 1)[1],
+                         "Double an integer. Include a short paragraph about the approach.\n")
+
     def test_load_dataset_uses_cached_jsonl_without_evalplus(self):
         with tempfile.TemporaryDirectory() as directory:
             row = {"task_id": "Mbpp/1", "prompt": "write code"}
