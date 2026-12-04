@@ -1,0 +1,94 @@
+{
+  "plan": {
+    "protocol": "humaneval-scope",
+    "model": "mistral:7b",
+    "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+    "dataset_hash": "fe585eb4df8c88d844eeb463ea4d0302",
+    "jobs_sha256": "e3b6429e940951a319400426d9e335405b2f6311187a5cb53733bcc451aa6812",
+    "order_seed": 42,
+    "options": {
+      "temperature": 0,
+      "seed": 0,
+      "num_predict": 1024
+    },
+    "system": "Return only complete Python code that satisfies the requested function and tests.",
+    "eval_image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740"
+  },
+  "comparisons": {
+    "scope_limit_v1": {
+      "changed": 160,
+      "tasks": 160,
+      "passed_original": 57,
+      "passed_rewritten": 50,
+      "improvements": 13,
+      "regressions": 20,
+      "risk_difference": -0.04375,
+      "ci90": [
+        -0.10360741462241284,
+        0.015282267208289416
+      ],
+      "tokens_original": 78724,
+      "tokens_rewritten": 62181,
+      "token_change": -0.21013922056806056,
+      "unknown_token_rows": 0,
+      "by_stage_rewritten": {
+        "rewrite": 0,
+        "search": 0,
+        "review": 0,
+        "generation": 62181
+      },
+      "sensitivity": {
+        "tasks": 160,
+        "improvements": 13,
+        "regressions": 20,
+        "discordant_fraction": 0.20625,
+        "risk_difference": -0.04375,
+        "confidence_interval_90": [
+          -0.10360741462241284,
+          0.015282267208289416
+        ],
+        "equivalent_within": {
+          "0.10": false,
+          "0.05": false,
+          "0.03": false
+        },
+        "tokens": {
+          "input_tokens": {
+            "mean_difference_per_task": 10.39375,
+            "bootstrap_95_ci_per_task": [
+              10.25,
+              10.5625
+            ],
+            "relative_change": 0.06012292118582791,
+            "ci_excludes_zero": true
+          },
+          "output_tokens": {
+            "mean_difference_per_task": -113.7875,
+            "bootstrap_95_ci_per_task": [
+              -128.8,
+              -99.41875
+            ],
+            "relative_change": -0.3565329782234059,
+            "ci_excludes_zero": true
+          },
+          "total_tokens": {
+            "mean_difference_per_task": -103.39375,
+            "bootstrap_95_ci_per_task": [
+              -118.55625,
+              -88.85625
+            ],
+            "relative_change": -0.21013922056806056,
+            "ci_excludes_zero": true
+          }
+        }
+      }
+    }
+  },
+  "incomplete_generations": [
+    {
+      "task_id": "HumanEval/111",
+      "variant_id": "original",
+      "done_reason": null
+    }
+  ]
+}

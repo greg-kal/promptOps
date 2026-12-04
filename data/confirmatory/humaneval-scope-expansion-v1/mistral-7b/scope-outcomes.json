@@ -1,0 +1,22 @@
+{
+  "tasks": 160,
+  "interpretation": "descriptive; groups are defined by observed outcomes",
+  "groups": {
+    "pass_pass": {
+      "tasks": 37,
+      "mean_token_change": -63.08108108108108
+    },
+    "fail_pass": {
+      "tasks": 13,
+      "mean_token_change": -88.23076923076923
+    },
+    "pass_fail": {
+      "tasks": 20,
+      "mean_token_change": -103.2
+    },
+    "fail_fail": {
+      "tasks": 90,
+      "mean_token_change": -122.2
+    }
+  }
+}

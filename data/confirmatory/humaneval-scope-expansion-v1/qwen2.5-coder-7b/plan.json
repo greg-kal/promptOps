@@ -1,0 +1,15 @@
+{
+  "protocol": "humaneval-scope",
+  "model": "qwen2.5-coder:7b",
+  "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "dataset_hash": "fe585eb4df8c88d844eeb463ea4d0302",
+  "jobs_sha256": "e3b6429e940951a319400426d9e335405b2f6311187a5cb53733bcc451aa6812",
+  "order_seed": 42,
+  "options": {
+    "temperature": 0,
+    "seed": 0,
+    "num_predict": 1024
+  },
+  "system": "Return only complete Python code that satisfies the requested function and tests.",
+  "eval_image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740"
+}

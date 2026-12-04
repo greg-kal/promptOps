@@ -200,6 +200,17 @@ def validate_scores(scores, expected):
         raise ValueError("missing evaluator verdict; see evaluator diagnostics")
 
 
+def freeze_plan(folder, plan):
+    pin = folder / "plan.json"
+    if pin.exists():
+        if json.loads(pin.read_text()) != plan:
+            raise ValueError(f"frozen configuration changed in {folder}; use a new output directory")
+    else:
+        temp_pin = folder / "plan.tmp"
+        temp_pin.write_text(json.dumps(plan, indent=2))
+        temp_pin.replace(pin)
+
+
 def run_model(args, model, dataset, dataset_hash, arms, jobs):
     folder = args.output / args.protocol / model.replace(":", "-")
     with exclusive(folder):
@@ -223,14 +234,7 @@ def run_model(args, model, dataset, dataset_hash, arms, jobs):
                 "jobs_sha256": signature(jobs), "order_seed": order_seed, "options": agent_chat.PAIRED_OPTIONS,
                 "system": system["content"] if system else promptops.INSTRUCTIONS,
                 "eval_image": promptops.DEFAULT_EVALPLUS_IMAGE}
-        pin = folder / "plan.json"
-        if pin.exists():
-            if json.loads(pin.read_text()) != plan:
-                raise ValueError(f"frozen configuration changed in {folder}; use a new output directory")
-        else:
-            temp_pin = folder / "plan.tmp"
-            temp_pin.write_text(json.dumps(plan, indent=2))
-            temp_pin.replace(pin)
+        freeze_plan(folder, plan)
         rows = collect(args.protocol, model, digest, dataset_hash, jobs, folder, system, dataset=dataset)
         if promptops.ollama_model_info(model)["digest"] != digest:
             raise ValueError("model tag changed during collection; quarantine this run")

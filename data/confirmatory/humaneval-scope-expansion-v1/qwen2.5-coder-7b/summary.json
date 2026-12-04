@@ -1,0 +1,87 @@
+{
+  "plan": {
+    "protocol": "humaneval-scope",
+    "model": "qwen2.5-coder:7b",
+    "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "dataset_hash": "fe585eb4df8c88d844eeb463ea4d0302",
+    "jobs_sha256": "e3b6429e940951a319400426d9e335405b2f6311187a5cb53733bcc451aa6812",
+    "order_seed": 42,
+    "options": {
+      "temperature": 0,
+      "seed": 0,
+      "num_predict": 1024
+    },
+    "system": "Return only complete Python code that satisfies the requested function and tests.",
+    "eval_image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740"
+  },
+  "comparisons": {
+    "scope_limit_v1": {
+      "changed": 161,
+      "tasks": 161,
+      "passed_original": 131,
+      "passed_rewritten": 130,
+      "improvements": 7,
+      "regressions": 8,
+      "risk_difference": -0.006211180124223602,
+      "ci90": [
+        -0.04733587343758663,
+        0.03445676688628902
+      ],
+      "tokens_original": 46934,
+      "tokens_rewritten": 38416,
+      "token_change": -0.18148889930540757,
+      "unknown_token_rows": 0,
+      "by_stage_rewritten": {
+        "rewrite": 0,
+        "search": 0,
+        "review": 0,
+        "generation": 38416
+      },
+      "sensitivity": {
+        "tasks": 161,
+        "improvements": 7,
+        "regressions": 8,
+        "discordant_fraction": 0.09316770186335403,
+        "risk_difference": -0.006211180124223602,
+        "confidence_interval_90": [
+          -0.04733587343758663,
+          0.03445676688628902
+        ],
+        "equivalent_within": {
+          "0.10": true,
+          "0.05": true,
+          "0.03": false
+        },
+        "tokens": {
+          "input_tokens": {
+            "mean_difference_per_task": 9.304347826086957,
+            "bootstrap_95_ci_per_task": [
+              9.180124223602485,
+              9.459627329192546
+            ],
+            "relative_change": 0.059034482758620686,
+            "ci_excludes_zero": true
+          },
+          "output_tokens": {
+            "mean_difference_per_task": -62.2111801242236,
+            "bootstrap_95_ci_per_task": [
+              -72.45962732919254,
+              -52.50931677018634
+            ],
+            "relative_change": -0.46458555591632267,
+            "ci_excludes_zero": true
+          },
+          "total_tokens": {
+            "mean_difference_per_task": -52.90683229813665,
+            "bootstrap_95_ci_per_task": [
+              -63.192546583850934,
+              -43.2111801242236
+            ],
+            "relative_change": -0.1814888993054076,
+            "ci_excludes_zero": true
+          }
+        }
+      }
+    }
+  }
+}
