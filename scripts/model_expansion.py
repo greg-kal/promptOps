@@ -1,4 +1,4 @@
-"""Reproduce the six MBPP+ conditions on new models, or evaluate the chat CLI."""
+"""Evaluate the expanded models on MBPP+ or HumanEval+, or check the chat CLI."""
 
 import argparse
 from collections import Counter
@@ -17,6 +17,14 @@ import promptops
 from scripts import agent_chat, deterministic_ops, report, sensitivity
 
 MODELS = ("qwen2.5-coder:7b", "gemma2:2b", "mistral:7b")
+HUMANEVAL_PROTOCOL = "humaneval-scope"
+HUMANEVAL_RUN = Path("data/confirmatory/humaneval-scope-qwen-v1")
+HUMANEVAL_SEED = 42
+HUMANEVAL_DIGESTS = {
+    "qwen2.5-coder:7b": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "gemma2:2b": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+    "mistral:7b": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+}
 SEED = 161803
 SCORE_BATCH_SIZE = 50
 MANIFEST = Path("data/confirmatory_mbpp_manifest.json")
@@ -24,6 +32,23 @@ DATA = Path("data/deterministic")
 
 
 def jobs_for(protocol, model):
+    if protocol == HUMANEVAL_PROTOCOL:
+        manifest = json.loads((HUMANEVAL_RUN / "manifest.json").read_text())
+        task_ids = set(manifest["task_ids"])
+        originals = [
+            row for row in promptops.read_jsonl(Path("data/confirmatory_humaneval_variants.jsonl"))
+            if row["variant_id"] == "original" and row["task_id"] in task_ids
+        ]
+        rewritten = promptops.read_jsonl(HUMANEVAL_RUN / "variants.jsonl")
+        if (len(task_ids) != 161
+                or any(len(rows) != 161 or {row["task_id"] for row in rows} != task_ids
+                for rows in (originals, rewritten))
+                or {row["variant_id"] for row in rewritten} != {"scope_limit_v1"}):
+            raise ValueError("HumanEval+ inputs do not match the frozen 161-task pairs")
+        return manifest["dataset_hash"], ["scope_limit_v1"], promptops.seeded_shuffle(
+            originals + rewritten, HUMANEVAL_SEED
+        )
+
     manifest = json.loads(MANIFEST.read_text())
     tasks = manifest["task_ids"]
     originals = [r for r in promptops.read_jsonl(Path("data/confirmatory_mbpp_variants.jsonl"))
@@ -76,7 +101,7 @@ def exclusive(folder):
         yield
 
 
-def collect(protocol, model, digest, dataset_hash, jobs, folder, system):
+def collect(protocol, model, digest, dataset_hash, jobs, folder, system, *, dataset="mbpp_plus"):
     # Commit each successful request before starting the next one. An interrupted
     # request can be repeated, while earlier completed calls stay on disk.
     db = sqlite3.connect(folder / "calls.sqlite")
@@ -89,17 +114,21 @@ def collect(protocol, model, digest, dataset_hash, jobs, folder, system):
                 continue
             text = job["prompt"]
             started = time.monotonic()
-            if protocol == "generate":
+            if protocol != "chat":
                 result = promptops.call_ollama(text, model, 1024, retain_empty=True)
             else:
                 response = agent_chat.reply(model, [system, {"role": "user", "content": text}], agent_chat.PAIRED_OPTIONS, retain_empty=True)
                 result = {"generated_code": promptops.extract_code(response.content), "raw_reply": response.content,
                           "input_tokens": response.input_tokens, "output_tokens": response.output_tokens,
                           "total_tokens": response.total, "done_reason": response.done_reason}
-            if result.get("model", model) != model or result["total_tokens"] is None:
-                raise ValueError(f"missing usage or changed model on {key}; previous calls are checkpointed")
+            if result.get("model", model) != model:
+                raise ValueError(f"changed model on {key}; previous calls are checkpointed")
+            if result["total_tokens"] is None:
+                if protocol != HUMANEVAL_PROTOCOL:
+                    raise ValueError(f"missing usage on {key}; previous calls are checkpointed")
+                print(f"{model} {key}: missing token counts; recording incomplete generation", flush=True)
             row = {**result, "task_id": key[0], "variant_id": key[1], "operator": job["operator"],
-                   "model": model, "model_digest": digest, "dataset": "mbpp_plus", "dataset_hash": dataset_hash,
+                   "model": model, "model_digest": digest, "dataset": dataset, "dataset_hash": dataset_hash,
                    "prompt_sha256": hashlib.sha256(text.encode()).hexdigest(),
                    "latency_ms": round((time.monotonic() - started) * 1000)}
             with db:
@@ -112,14 +141,14 @@ def collect(protocol, model, digest, dataset_hash, jobs, folder, system):
         db.close()
 
 
-def score_batch(rows, arm, path):
+def score_batch(rows, arm, path, dataset):
     expected = {r["task_id"] for r in rows}
     if not path.exists():
         with tempfile.TemporaryDirectory(dir=path.parent) as scratch:
             temp = Path(scratch)
             promptops.write_jsonl(temp / "rows.jsonl", rows)
             args = promptops.parser().parse_args([
-                "evaluate", "--dataset", "mbpp_plus", "--variant-id", arm, "--runs", str(temp / "rows.jsonl"),
+                "evaluate", "--dataset", dataset, "--variant-id", arm, "--runs", str(temp / "rows.jsonl"),
                 "--output", str(temp / "scores.jsonl"), "--work-dir", str(temp / "eval"),
                 "--memory", "4g", "--pids-limit", "512", "--batch-size", str(SCORE_BATCH_SIZE),
             ])
@@ -133,7 +162,7 @@ def score_batch(rows, arm, path):
     return scores
 
 
-def score(rows, arm, folder):
+def score(rows, arm, folder, *, dataset="mbpp_plus"):
     path = folder / f"{arm}-canonical.jsonl"
     expected = {r["task_id"] for r in rows}
     if not expected:
@@ -148,7 +177,8 @@ def score(rows, arm, folder):
         for start in range(0, len(usable), SCORE_BATCH_SIZE):
             previous = len(scores)
             batch = usable[start:start + SCORE_BATCH_SIZE]
-            scores.extend(score_batch(batch, arm, checkpoints / f"{start // SCORE_BATCH_SIZE + 1:04d}.jsonl"))
+            batch_path = checkpoints / f"{start // SCORE_BATCH_SIZE + 1:04d}.jsonl"
+            scores.extend(score_batch(batch, arm, batch_path, dataset))
             promptops.print_progress(len(scores), len(rows), sum(not r["passed"] for r in scores),
                                      previous=previous)
         if not usable:
@@ -170,7 +200,7 @@ def validate_scores(scores, expected):
         raise ValueError("missing evaluator verdict; see evaluator diagnostics")
 
 
-def run_model(args, model, dataset_hash, arms, jobs):
+def run_model(args, model, dataset, dataset_hash, arms, jobs):
     folder = args.output / args.protocol / model.replace(":", "-")
     with exclusive(folder):
         if args.pull:
@@ -183,9 +213,14 @@ def run_model(args, model, dataset_hash, arms, jobs):
                     raise
                 subprocess.run(["ollama", "pull", model], env=env, check=True)
         digest = promptops.ollama_model_info(model)["digest"]
+        order_seed = SEED
+        if args.protocol == HUMANEVAL_PROTOCOL:
+            if digest != HUMANEVAL_DIGESTS[model]:
+                raise ValueError(f"{model} digest differs from the MBPP+ expansion run")
+            order_seed = HUMANEVAL_SEED
         system = agent_chat.system_message("python", "function") if args.protocol == "chat" else None
         plan = {"protocol": args.protocol, "model": model, "digest": digest, "dataset_hash": dataset_hash,
-                "jobs_sha256": signature(jobs), "order_seed": SEED, "options": agent_chat.PAIRED_OPTIONS,
+                "jobs_sha256": signature(jobs), "order_seed": order_seed, "options": agent_chat.PAIRED_OPTIONS,
                 "system": system["content"] if system else promptops.INSTRUCTIONS,
                 "eval_image": promptops.DEFAULT_EVALPLUS_IMAGE}
         pin = folder / "plan.json"
@@ -196,19 +231,30 @@ def run_model(args, model, dataset_hash, arms, jobs):
             temp_pin = folder / "plan.tmp"
             temp_pin.write_text(json.dumps(plan, indent=2))
             temp_pin.replace(pin)
-        rows = collect(args.protocol, model, digest, dataset_hash, jobs, folder, system)
+        rows = collect(args.protocol, model, digest, dataset_hash, jobs, folder, system, dataset=dataset)
         if promptops.ollama_model_info(model)["digest"] != digest:
             raise ValueError("model tag changed during collection; quarantine this run")
-        base = score([r for r in rows if r["variant_id"] == "original"], "original", folder)
+        incomplete = [
+            {"task_id": row["task_id"], "variant_id": row["variant_id"], "done_reason": row["done_reason"]}
+            for row in rows if row["total_tokens"] is None
+        ]
+        excluded = {row["task_id"] for row in incomplete}
+        if excluded:
+            rows = [row for row in rows if row["task_id"] not in excluded]
+            print(f"{model}: excluding {len(excluded)} incomplete pairs", flush=True)
+        base = score([r for r in rows if r["variant_id"] == "original"], "original", folder, dataset=dataset)
         summary = {}
         for arm in arms:
             subset = [r for r in rows if r["variant_id"] == arm]
-            scored = score(subset, arm, folder)
+            scored = score(subset, arm, folder, dataset=dataset)
             paired = deterministic_ops.assemble(base, scored, arm, {r["task_id"] for r in subset})
             summary[arm] = {"changed": len(subset), **report.compare(base, paired),
                             "sensitivity": sensitivity.analyze(base, paired)}
         temp = folder / "summary.tmp"
-        temp.write_text(json.dumps({"plan": plan, "comparisons": summary}, indent=2))
+        result = {"plan": plan, "comparisons": summary}
+        if incomplete:
+            result["incomplete_generations"] = incomplete
+        temp.write_text(json.dumps(result, indent=2))
         temp.replace(folder / "summary.json")
         for arm, result in summary.items():
             print(f"{model} {arm}: {result['passed_original']} -> {result['passed_rewritten']} passes, "
@@ -218,13 +264,16 @@ def run_model(args, model, dataset_hash, arms, jobs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--protocol", choices=("generate", "chat"), default="generate")
+    parser.add_argument("--protocol", choices=("generate", "chat", HUMANEVAL_PROTOCOL), default="generate")
     parser.add_argument("--model", action="append", choices=(*MODELS, *sorted(agent_chat.STUDIED_MODELS)))
     parser.add_argument("--plan", action="store_true", help="verify frozen inputs and count calls offline")
     parser.add_argument("--pull", action="store_true", help="pull each missing model before its run")
     parser.add_argument("--output", type=Path, default=Path("runs/model-expansion"))
     args = parser.parse_args()
-    models = args.model or (MODELS if args.protocol == "generate" else sorted(agent_chat.STUDIED_MODELS))
+    models = args.model or (sorted(agent_chat.STUDIED_MODELS) if args.protocol == "chat" else MODELS)
+    dataset = "humaneval_plus" if args.protocol == HUMANEVAL_PROTOCOL else "mbpp_plus"
+    if args.protocol == HUMANEVAL_PROTOCOL and any(model not in HUMANEVAL_DIGESTS for model in models):
+        parser.error("humaneval-scope requires a model from the MBPP+ expansion")
     if not args.plan:
         # Detect unreachable Ollama before downloading data or starting the evaluator.
         try:
@@ -234,14 +283,14 @@ def main():
                 raise
         subprocess.run([promptops.docker_cli(), "image", "inspect", promptops.DEFAULT_EVALPLUS_IMAGE],
                        stdout=subprocess.DEVNULL, check=True)
-        _, local_hash = promptops.load_dataset("mbpp_plus")
+        _, local_hash = promptops.load_dataset(dataset)
     for model in models:
         dataset_hash, arms, jobs = jobs_for(args.protocol, model)
         print(model, dict(Counter(r["variant_id"] for r in jobs)), f"= {len(jobs)} calls", flush=True)
         if not args.plan:
             if local_hash != dataset_hash:
                 raise ValueError("dataset release hash differs from frozen manifest")
-            run_model(args, model, dataset_hash, arms, jobs)
+            run_model(args, model, dataset, dataset_hash, arms, jobs)
 
 
 if __name__ == "__main__":
